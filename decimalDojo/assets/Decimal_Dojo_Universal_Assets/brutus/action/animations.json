@@ -1,0 +1,681 @@
+{
+  "schema_version": "1.0",
+  "character": "brutus",
+  "set": "action",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1280,
+    1280
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 4,
+    "cell_width": 320,
+    "cell_height": 320
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "punch_guard",
+      "index": 0,
+      "file": "frames/brutus_action_00_punch_guard.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        68,
+        49,
+        252,
+        301
+      ],
+      "source_rect": [
+        0,
+        0,
+        313,
+        314
+      ],
+      "source_ground_y": 303,
+      "placement": {
+        "x": 68,
+        "y": 49,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "punch_windup",
+      "index": 1,
+      "file": "frames/brutus_action_01_punch_windup.png",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        60,
+        51,
+        259,
+        301
+      ],
+      "source_rect": [
+        313,
+        0,
+        602,
+        314
+      ],
+      "source_ground_y": 301,
+      "placement": {
+        "x": 60,
+        "y": 51,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "punch_strike",
+      "index": 2,
+      "file": "frames/brutus_action_02_punch_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        21,
+        50,
+        262,
+        301
+      ],
+      "source_rect": [
+        602,
+        0,
+        940,
+        314
+      ],
+      "source_ground_y": 302,
+      "placement": {
+        "x": 21,
+        "y": 50,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "punch_recover",
+      "index": 3,
+      "file": "frames/brutus_action_03_punch_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        66,
+        49,
+        255,
+        301
+      ],
+      "source_rect": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "source_ground_y": 303,
+      "placement": {
+        "x": 66,
+        "y": 49,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_knee_up",
+      "index": 4,
+      "file": "frames/brutus_action_04_kick_knee_up.png",
+      "rect": {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        74,
+        35,
+        241,
+        301
+      ],
+      "source_rect": [
+        0,
+        314,
+        313,
+        627
+      ],
+      "source_ground_y": 303,
+      "placement": {
+        "x": 74,
+        "y": 35,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_chamber",
+      "index": 5,
+      "file": "frames/brutus_action_05_kick_chamber.png",
+      "rect": {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        44,
+        36,
+        236,
+        301
+      ],
+      "source_rect": [
+        313,
+        314,
+        602,
+        627
+      ],
+      "source_ground_y": 303,
+      "placement": {
+        "x": 44,
+        "y": 36,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_strike",
+      "index": 6,
+      "file": "frames/brutus_action_06_kick_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        7,
+        37,
+        249,
+        301
+      ],
+      "source_rect": [
+        602,
+        314,
+        940,
+        627
+      ],
+      "source_ground_y": 303,
+      "placement": {
+        "x": 7,
+        "y": 37,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_recover",
+      "index": 7,
+      "file": "frames/brutus_action_07_kick_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        64,
+        37,
+        256,
+        301
+      ],
+      "source_rect": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "source_ground_y": 301,
+      "placement": {
+        "x": 64,
+        "y": 37,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "board_burst_setup",
+      "index": 8,
+      "file": "frames/brutus_action_08_board_burst_setup.png",
+      "rect": {
+        "x": 0,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        60,
+        90,
+        257,
+        302
+      ],
+      "source_rect": [
+        0,
+        627,
+        313,
+        940
+      ],
+      "source_ground_y": 280,
+      "placement": {
+        "x": 60,
+        "y": 90,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "board_burst_build",
+      "index": 9,
+      "file": "frames/brutus_action_09_board_burst_build.png",
+      "rect": {
+        "x": 320,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        53,
+        70,
+        259,
+        301
+      ],
+      "source_rect": [
+        313,
+        627,
+        600,
+        940
+      ],
+      "source_ground_y": 282,
+      "placement": {
+        "x": 53,
+        "y": 70,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "board_burst_strike",
+      "index": 10,
+      "file": "frames/brutus_action_10_board_burst_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        22,
+        96,
+        277,
+        301
+      ],
+      "source_rect": [
+        600,
+        627,
+        940,
+        940
+      ],
+      "source_ground_y": 281,
+      "placement": {
+        "x": 22,
+        "y": 96,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "board_burst_recover",
+      "index": 11,
+      "file": "frames/brutus_action_11_board_burst_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        63,
+        61,
+        253,
+        301
+      ],
+      "source_rect": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "source_ground_y": 282,
+      "placement": {
+        "x": 63,
+        "y": 61,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "block",
+      "index": 12,
+      "file": "frames/brutus_action_12_block.png",
+      "rect": {
+        "x": 0,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        64,
+        54,
+        256,
+        301
+      ],
+      "source_rect": [
+        0,
+        940,
+        313,
+        1254
+      ],
+      "source_ground_y": 285,
+      "placement": {
+        "x": 64,
+        "y": 54,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "hit",
+      "index": 13,
+      "file": "frames/brutus_action_13_hit.png",
+      "rect": {
+        "x": 320,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        36,
+        46,
+        273,
+        301
+      ],
+      "source_rect": [
+        313,
+        940,
+        602,
+        1254
+      ],
+      "source_ground_y": 287,
+      "placement": {
+        "x": 36,
+        "y": 46,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "defeat",
+      "index": 14,
+      "file": "frames/brutus_action_14_defeat.png",
+      "rect": {
+        "x": 640,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        60,
+        96,
+        262,
+        301
+      ],
+      "source_rect": [
+        602,
+        940,
+        940,
+        1254
+      ],
+      "source_ground_y": 289,
+      "placement": {
+        "x": 60,
+        "y": 96,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "victory",
+      "index": 15,
+      "file": "frames/brutus_action_15_victory.png",
+      "rect": {
+        "x": 960,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        64,
+        44,
+        256,
+        301
+      ],
+      "source_rect": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "source_ground_y": 287,
+      "placement": {
+        "x": 64,
+        "y": 44,
+        "uniform_scale": 0.94
+      },
+      "facing": "left",
+      "mirrored": false
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": [
+        "punch_guard"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": true,
+      "timing_status": "suggested; adjust in game"
+    },
+    "punch": {
+      "frames": [
+        "punch_guard",
+        "punch_windup",
+        "punch_strike",
+        "punch_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "kick": {
+      "frames": [
+        "kick_knee_up",
+        "kick_chamber",
+        "kick_strike",
+        "kick_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "board_burst": {
+      "frames": [
+        "board_burst_setup",
+        "board_burst_build",
+        "board_burst_strike",
+        "board_burst_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "block": {
+      "frames": [
+        "block"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "hit": {
+      "frames": [
+        "hit"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "defeat": {
+      "frames": [
+        "defeat"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "victory": {
+      "frames": [
+        "victory"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  },
+  "belt_range": "Brown and Black"
+}

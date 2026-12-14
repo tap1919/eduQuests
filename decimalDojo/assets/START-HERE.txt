@@ -1,0 +1,7 @@
+DECIMAL DOJO  |  MASTER ART COLLECTION
+
+Decimal_Dojo_Universal_Assets/    16 normalized sprite sheets, 168 individual frames, original sheets, animations.json files, ending backdrop and reviews. Use sheet.png for slicing.
+decimal-dojo/cutscene/    15 opening PNGs. See decimal-dojo/cutscene-manifest.json for placement.
+Sources/    Original cutscene renders, opening brief, three supplied reference sheets and the earlier Ryo version. Reference sheets are supplied as received.
+
+The two existing folder trees retain their original paths. Each earlier README and validation report applies to its own batch. This is an artwork archive. In-game timing and playback remain untested.

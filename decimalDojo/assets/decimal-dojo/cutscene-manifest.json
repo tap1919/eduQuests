@@ -1,0 +1,214 @@
+{
+  "source": "Original Decimal Dojo cutscene illustrations",
+  "stage": [
+    960,
+    440
+  ],
+  "indoor_ground_y": 408,
+  "panel_backgrounds": [
+    "dojo-night",
+    "scroll-hall",
+    "doors-burst",
+    "scroll-hall-messy",
+    "rooftop-moon",
+    "scroll-hall-messy"
+  ],
+  "notes": "Panel 6 reuses the empty hall. Add warmth, silhouettes, motion, captions and audio in game. Static PNGs reviewed on contrasting backgrounds. Playback untested.",
+  "files": [
+    {
+      "file": "sensei-worried.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        256,
+        512
+      ],
+      "sha256": "12039aabf2583b449dfd0c95844493b3310f037f0b987dc401aa75a40428eedd"
+    },
+    {
+      "file": "rooftop-moon.png",
+      "size": [
+        1920,
+        880
+      ],
+      "mode": "RGB",
+      "anchor": [
+        0,
+        0
+      ],
+      "sha256": "05c27ef0a05f671fdd408f526bb9afce52f9cfb7c16df16292655d1da46ebc85"
+    },
+    {
+      "file": "sensei-front.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        256,
+        512
+      ],
+      "sha256": "b265d4b2a48b1fb180d2dcd67878d7d29cff3013e0a8daf45fd301cf8b607143"
+    },
+    {
+      "file": "vex-run.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        256,
+        512
+      ],
+      "sha256": "e48de6309891a350b7438111d0a04ad83a16c779815da25b938c0a4d9d3e41c1"
+    },
+    {
+      "file": "sensei-invite.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        256,
+        512
+      ],
+      "sha256": "c305a8504fc0d08333f8980a323228209f501fb8615514e0cd2c93e0d17b4fa9"
+    },
+    {
+      "file": "scroll-hall.png",
+      "size": [
+        1920,
+        880
+      ],
+      "mode": "RGB",
+      "anchor": [
+        0,
+        0
+      ],
+      "sha256": "04c1d0a70053cd59d4fd7ddf209ebade54f026e889fc7d659cc1a59b9c007a4b"
+    },
+    {
+      "file": "kage-leap.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        256,
+        512
+      ],
+      "sha256": "5d5af1163911c09aa846f4660281330cac7eb251ec41580a43e6496e0ed9f753"
+    },
+    {
+      "file": "brutus-run.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        256,
+        512
+      ],
+      "sha256": "34cf3d2223caff2da8e706a90caca0f22d77b88bd8dfe845404ab9e7180993a6"
+    },
+    {
+      "file": "kage-scroll.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        256,
+        512
+      ],
+      "sha256": "06c9bec333cabbb35917427f0d112608d9e4b92ad109459c21d0bd90b110a9f0"
+    },
+    {
+      "file": "doors-burst.png",
+      "size": [
+        1920,
+        880
+      ],
+      "mode": "RGB",
+      "anchor": [
+        0,
+        0
+      ],
+      "sha256": "64c46a1807b74633e67464914c9b0a9bae1b6a307b53f0bcd46d94a33856fb56"
+    },
+    {
+      "file": "scroll.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        128,
+        128
+      ],
+      "sha256": "ebc9d7a173f8414acc4c393540629263bc9bb97404cc13aa0d91d1bf13c432e0"
+    },
+    {
+      "file": "dojo-night.png",
+      "size": [
+        1920,
+        880
+      ],
+      "mode": "RGB",
+      "anchor": [
+        0,
+        0
+      ],
+      "sha256": "7a7f0c2907bfd0d7031121179448699977eb4f2ce1b0ff145214647954104efb"
+    },
+    {
+      "file": "rocco-run.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        256,
+        512
+      ],
+      "sha256": "91679f9811e3882d383d81f064f6f0de87ebe0cc32133b8eacc76769fbd76b79"
+    },
+    {
+      "file": "scroll-hall-messy.png",
+      "size": [
+        1920,
+        880
+      ],
+      "mode": "RGB",
+      "anchor": [
+        0,
+        0
+      ],
+      "sha256": "e6873283101fb4fe6c04559c44c19f68990852fc4404ade9d51a1357e5bda91a"
+    },
+    {
+      "file": "sensei-present.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        256,
+        512
+      ],
+      "sha256": "d75c1f34d92149bf953e7164f15f268ec9c17cfa65d4860536662c06e369c743"
+    }
+  ]
+}

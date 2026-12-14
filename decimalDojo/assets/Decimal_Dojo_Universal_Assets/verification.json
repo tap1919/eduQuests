@@ -1,0 +1,254 @@
+{
+  "checks": [
+    {
+      "set": "ryo/action",
+      "frame_count": 16,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 1.1483253588516746,
+      "ground_anchor": [
+        160.0,
+        300
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "ryo/turnaround",
+      "frame_count": 8,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 0.8454106280193237,
+      "ground_anchor": [
+        224.0,
+        428
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "blaze/action",
+      "frame_count": 16,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 1.095890410958904,
+      "ground_anchor": [
+        160.0,
+        300
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "blaze/turnaround",
+      "frame_count": 8,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 0.8663366336633663,
+      "ground_anchor": [
+        224.0,
+        428
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "master_ninja/action",
+      "frame_count": 16,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 0.9688581314878892,
+      "ground_anchor": [
+        160.0,
+        300
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "master_ninja/turnaround",
+      "frame_count": 8,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 0.875,
+      "ground_anchor": [
+        224.0,
+        428
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "master_ninja/teleport",
+      "frame_count": 4,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 0.4918032786885246,
+      "ground_anchor": [
+        160.0,
+        300
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "master_ninja/ending",
+      "frame_count": 4,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 0.4444444444444444,
+      "ground_anchor": [
+        160.0,
+        300
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "karate_hero/ending",
+      "frame_count": 8,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 0.5853658536585366,
+      "ground_anchor": [
+        160.0,
+        300
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "ninja_hero/ending",
+      "frame_count": 8,
+      "rgba_transparency": "pass",
+      "transparent_outer_margin_min_px": 10,
+      "atlas_frame_pixel_equality": "pass",
+      "metadata_names_and_references": "pass",
+      "uniform_scale_within_set": 0.6030150753768844,
+      "ground_anchor": [
+        160.0,
+        300
+      ],
+      "source_boundary_warnings": []
+    },
+    {
+      "set": "rocco/action",
+      "frame_count": 16,
+      "grid_alignment": 9,
+      "readability": 9,
+      "consistency": 9,
+      "animation_quality": "UNTESTED",
+      "game_and_kid_ready": 9,
+      "overall": null,
+      "review": "128px alternating light/dark. Distinct silhouettes and clear props. Engine integration unverified.",
+      "review_notes": [
+        "Check strike holds in game",
+        "Check transitions to idle",
+        "Check scale against player"
+      ]
+    },
+    {
+      "set": "rocco/turnaround",
+      "frame_count": 8,
+      "grid_alignment": 9,
+      "readability": 9,
+      "consistency": 9,
+      "animation_quality": "N/A static views",
+      "game_and_kid_ready": 9,
+      "overall": null,
+      "review": "128px alternating light/dark. Distinct silhouettes and clear props. Engine integration unverified.",
+      "review_notes": [
+        "View selections only",
+        "Use normalized order",
+        "No required corrections"
+      ]
+    },
+    {
+      "set": "vex/action",
+      "frame_count": 16,
+      "grid_alignment": 9,
+      "readability": 9,
+      "consistency": 9,
+      "animation_quality": "UNTESTED",
+      "game_and_kid_ready": 9,
+      "overall": null,
+      "review": "128px alternating light/dark. Distinct silhouettes and clear props. Engine integration unverified.",
+      "review_notes": [
+        "Check strike holds in game",
+        "Check transitions to idle",
+        "Check scale against player"
+      ]
+    },
+    {
+      "set": "vex/turnaround",
+      "frame_count": 8,
+      "grid_alignment": 9,
+      "readability": 9,
+      "consistency": 9,
+      "animation_quality": "N/A static views",
+      "game_and_kid_ready": 9,
+      "overall": null,
+      "review": "128px alternating light/dark. Distinct silhouettes and clear props. Engine integration unverified.",
+      "review_notes": [
+        "View selections only",
+        "Use normalized order",
+        "No required corrections"
+      ]
+    },
+    {
+      "set": "brutus/action",
+      "frame_count": 16,
+      "grid_alignment": 9,
+      "readability": 9,
+      "consistency": 9,
+      "animation_quality": "UNTESTED",
+      "game_and_kid_ready": 9,
+      "overall": null,
+      "review": "128px alternating light/dark. Distinct silhouettes and clear props. Engine integration unverified.",
+      "review_notes": [
+        "Check strike holds in game",
+        "Check transitions to idle",
+        "Check scale against player"
+      ]
+    },
+    {
+      "set": "brutus/turnaround",
+      "frame_count": 8,
+      "grid_alignment": 9,
+      "readability": 9,
+      "consistency": 9,
+      "animation_quality": "N/A static views",
+      "game_and_kid_ready": 9,
+      "overall": null,
+      "review": "128px alternating light/dark. Distinct silhouettes and clear props. Engine integration unverified.",
+      "review_notes": [
+        "View selections only",
+        "Use normalized order",
+        "Back-left mirrored from back-right"
+      ]
+    }
+  ],
+  "notes": [
+    "Source sheets preserved unchanged; use sheet.png and frames/ for cleaned aligned exports.",
+    "Low alpha noise <=8 removed; tiny disconnected components <12 source pixels removed; near-opaque alpha >=248 set to255.",
+    "Uniform scale per set; ground positions aligned to shared pivot. Source drawings retain hand-drawn shape variation.",
+    "Timings are suggested, not gameplay-tested. Ending sets are sequential story poses, not interpolated motion.",
+    "Opaque scenic background is intentional."
+  ],
+  "source_boundary_check": "pass",
+  "original_batch": {
+    "status": "pass",
+    "opaque_ground_frames": 94,
+    "maximum_offset_pixels": 0,
+    "teleport_virtual_anchor_frames": 2
+  }
+}

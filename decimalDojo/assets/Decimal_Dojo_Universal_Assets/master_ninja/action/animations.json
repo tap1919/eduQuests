@@ -1,0 +1,664 @@
+{
+  "schema_version": "1.0",
+  "character": "master_ninja",
+  "set": "action",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1280,
+    1280
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 4,
+    "cell_width": 320,
+    "cell_height": 320
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "punch_guard",
+      "index": 0,
+      "file": "frames/master_ninja_action_00_punch_guard.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        84,
+        80,
+        258,
+        301
+      ],
+      "source_rect": [
+        0,
+        0,
+        314,
+        314
+      ],
+      "source_ground_y": 280,
+      "placement": {
+        "x": 84,
+        "y": 80,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "punch_windup",
+      "index": 1,
+      "file": "frames/master_ninja_action_01_punch_windup.png",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        70,
+        81,
+        256,
+        301
+      ],
+      "source_rect": [
+        314,
+        0,
+        627,
+        314
+      ],
+      "source_ground_y": 280,
+      "placement": {
+        "x": 70,
+        "y": 81,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "punch_strike",
+      "index": 2,
+      "file": "frames/master_ninja_action_02_punch_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        52,
+        83,
+        268,
+        301
+      ],
+      "source_rect": [
+        627,
+        0,
+        940,
+        314
+      ],
+      "source_ground_y": 280,
+      "placement": {
+        "x": 52,
+        "y": 83,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "punch_recover",
+      "index": 3,
+      "file": "frames/master_ninja_action_03_punch_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        81,
+        81,
+        254,
+        302
+      ],
+      "source_rect": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "source_ground_y": 280,
+      "placement": {
+        "x": 81,
+        "y": 81,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "kick_knee_up",
+      "index": 4,
+      "file": "frames/master_ninja_action_04_kick_knee_up.png",
+      "rect": {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        92,
+        71,
+        263,
+        301
+      ],
+      "source_rect": [
+        0,
+        314,
+        314,
+        627
+      ],
+      "source_ground_y": 280,
+      "placement": {
+        "x": 92,
+        "y": 71,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "kick_chamber",
+      "index": 5,
+      "file": "frames/master_ninja_action_05_kick_chamber.png",
+      "rect": {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        59,
+        73,
+        263,
+        301
+      ],
+      "source_rect": [
+        314,
+        314,
+        627,
+        627
+      ],
+      "source_ground_y": 278,
+      "placement": {
+        "x": 59,
+        "y": 73,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "kick_strike",
+      "index": 6,
+      "file": "frames/master_ninja_action_06_kick_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        35,
+        74,
+        266,
+        301
+      ],
+      "source_rect": [
+        627,
+        314,
+        940,
+        627
+      ],
+      "source_ground_y": 278,
+      "placement": {
+        "x": 35,
+        "y": 74,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "kick_recover",
+      "index": 7,
+      "file": "frames/master_ninja_action_07_kick_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        88,
+        73,
+        262,
+        301
+      ],
+      "source_rect": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "source_ground_y": 278,
+      "placement": {
+        "x": 88,
+        "y": 73,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "thousand_shadows_setup",
+      "index": 8,
+      "file": "frames/master_ninja_action_08_thousand_shadows_setup.png",
+      "rect": {
+        "x": 0,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        76,
+        83,
+        264,
+        302
+      ],
+      "source_rect": [
+        0,
+        627,
+        314,
+        940
+      ],
+      "source_ground_y": 268,
+      "placement": {
+        "x": 76,
+        "y": 83,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "thousand_shadows_build",
+      "index": 9,
+      "file": "frames/master_ninja_action_09_thousand_shadows_build.png",
+      "rect": {
+        "x": 320,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        38,
+        86,
+        277,
+        301
+      ],
+      "source_rect": [
+        314,
+        627,
+        627,
+        940
+      ],
+      "source_ground_y": 268,
+      "placement": {
+        "x": 38,
+        "y": 86,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "thousand_shadows_strike",
+      "index": 10,
+      "file": "frames/master_ninja_action_10_thousand_shadows_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        12,
+        97,
+        292,
+        302
+      ],
+      "source_rect": [
+        627,
+        627,
+        940,
+        940
+      ],
+      "source_ground_y": 264,
+      "placement": {
+        "x": 12,
+        "y": 97,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "thousand_shadows_recover",
+      "index": 11,
+      "file": "frames/master_ninja_action_11_thousand_shadows_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        73,
+        100,
+        251,
+        301
+      ],
+      "source_rect": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "source_ground_y": 264,
+      "placement": {
+        "x": 73,
+        "y": 100,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "block",
+      "index": 12,
+      "file": "frames/master_ninja_action_12_block.png",
+      "rect": {
+        "x": 0,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        78,
+        82,
+        263,
+        301
+      ],
+      "source_rect": [
+        0,
+        940,
+        314,
+        1254
+      ],
+      "source_ground_y": 265,
+      "placement": {
+        "x": 78,
+        "y": 82,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "hit",
+      "index": 13,
+      "file": "frames/master_ninja_action_13_hit.png",
+      "rect": {
+        "x": 320,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        52,
+        87,
+        261,
+        301
+      ],
+      "source_rect": [
+        314,
+        940,
+        627,
+        1254
+      ],
+      "source_ground_y": 267,
+      "placement": {
+        "x": 52,
+        "y": 87,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "defeat",
+      "index": 14,
+      "file": "frames/master_ninja_action_14_defeat.png",
+      "rect": {
+        "x": 640,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        87,
+        106,
+        257,
+        301
+      ],
+      "source_rect": [
+        627,
+        940,
+        940,
+        1254
+      ],
+      "source_ground_y": 268,
+      "placement": {
+        "x": 87,
+        "y": 106,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    },
+    {
+      "id": "victory",
+      "index": 15,
+      "file": "frames/master_ninja_action_15_victory.png",
+      "rect": {
+        "x": 960,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        71,
+        78,
+        264,
+        301
+      ],
+      "source_rect": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "source_ground_y": 267,
+      "placement": {
+        "x": 71,
+        "y": 78,
+        "uniform_scale": 0.9688581314878892
+      },
+      "facing": "left"
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": [
+        "punch_guard"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": true,
+      "timing_status": "suggested; adjust in game"
+    },
+    "punch": {
+      "frames": [
+        "punch_guard",
+        "punch_windup",
+        "punch_strike",
+        "punch_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "kick": {
+      "frames": [
+        "kick_knee_up",
+        "kick_chamber",
+        "kick_strike",
+        "kick_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "thousand_shadows": {
+      "frames": [
+        "thousand_shadows_setup",
+        "thousand_shadows_build",
+        "thousand_shadows_strike",
+        "thousand_shadows_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "block": {
+      "frames": [
+        "block"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "hit": {
+      "frames": [
+        "hit"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "defeat": {
+      "frames": [
+        "defeat"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "victory": {
+      "frames": [
+        "victory"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  }
+}

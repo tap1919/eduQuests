@@ -1,0 +1,681 @@
+{
+  "schema_version": "1.0",
+  "character": "rocco",
+  "set": "action",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1280,
+    1280
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 4,
+    "cell_width": 320,
+    "cell_height": 320
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "punch_guard",
+      "index": 0,
+      "file": "frames/rocco_action_00_punch_guard.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        88,
+        99,
+        252,
+        301
+      ],
+      "source_rect": [
+        0,
+        0,
+        313,
+        314
+      ],
+      "source_ground_y": 308,
+      "placement": {
+        "x": 88,
+        "y": 99,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "punch_windup",
+      "index": 1,
+      "file": "frames/rocco_action_01_punch_windup.png",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        84,
+        101,
+        253,
+        301
+      ],
+      "source_rect": [
+        313,
+        0,
+        602,
+        314
+      ],
+      "source_ground_y": 307,
+      "placement": {
+        "x": 84,
+        "y": 101,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "punch_strike",
+      "index": 2,
+      "file": "frames/rocco_action_02_punch_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        45,
+        103,
+        253,
+        301
+      ],
+      "source_rect": [
+        602,
+        0,
+        940,
+        314
+      ],
+      "source_ground_y": 309,
+      "placement": {
+        "x": 45,
+        "y": 103,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "punch_recover",
+      "index": 3,
+      "file": "frames/rocco_action_03_punch_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        89,
+        99,
+        247,
+        301
+      ],
+      "source_rect": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "source_ground_y": 308,
+      "placement": {
+        "x": 89,
+        "y": 99,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_knee_up",
+      "index": 4,
+      "file": "frames/rocco_action_04_kick_knee_up.png",
+      "rect": {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        87,
+        85,
+        245,
+        301
+      ],
+      "source_rect": [
+        0,
+        314,
+        313,
+        627
+      ],
+      "source_ground_y": 306,
+      "placement": {
+        "x": 87,
+        "y": 85,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_chamber",
+      "index": 5,
+      "file": "frames/rocco_action_05_kick_chamber.png",
+      "rect": {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        64,
+        87,
+        239,
+        301
+      ],
+      "source_rect": [
+        313,
+        314,
+        602,
+        627
+      ],
+      "source_ground_y": 303,
+      "placement": {
+        "x": 64,
+        "y": 87,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_strike",
+      "index": 6,
+      "file": "frames/rocco_action_06_kick_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        38,
+        89,
+        252,
+        301
+      ],
+      "source_rect": [
+        602,
+        314,
+        940,
+        627
+      ],
+      "source_ground_y": 305,
+      "placement": {
+        "x": 38,
+        "y": 89,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_recover",
+      "index": 7,
+      "file": "frames/rocco_action_07_kick_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        88,
+        89,
+        258,
+        301
+      ],
+      "source_rect": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "source_ground_y": 302,
+      "placement": {
+        "x": 88,
+        "y": 89,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "rice_rush_setup",
+      "index": 8,
+      "file": "frames/rocco_action_08_rice_rush_setup.png",
+      "rect": {
+        "x": 0,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        71,
+        137,
+        239,
+        301
+      ],
+      "source_rect": [
+        0,
+        627,
+        313,
+        940
+      ],
+      "source_ground_y": 264,
+      "placement": {
+        "x": 71,
+        "y": 137,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "rice_rush_build",
+      "index": 9,
+      "file": "frames/rocco_action_09_rice_rush_build.png",
+      "rect": {
+        "x": 320,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        7,
+        139,
+        191,
+        301
+      ],
+      "source_rect": [
+        313,
+        627,
+        590,
+        940
+      ],
+      "source_ground_y": 266,
+      "placement": {
+        "x": 7,
+        "y": 139,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "rice_rush_strike",
+      "index": 10,
+      "file": "frames/rocco_action_10_rice_rush_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        12,
+        142,
+        267,
+        301
+      ],
+      "source_rect": [
+        590,
+        627,
+        940,
+        940
+      ],
+      "source_ground_y": 262,
+      "placement": {
+        "x": 12,
+        "y": 142,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "rice_rush_recover",
+      "index": 11,
+      "file": "frames/rocco_action_11_rice_rush_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        62,
+        137,
+        269,
+        301
+      ],
+      "source_rect": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "source_ground_y": 259,
+      "placement": {
+        "x": 62,
+        "y": 137,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "block",
+      "index": 12,
+      "file": "frames/rocco_action_12_block.png",
+      "rect": {
+        "x": 0,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        82,
+        96,
+        252,
+        301
+      ],
+      "source_rect": [
+        0,
+        940,
+        313,
+        1254
+      ],
+      "source_ground_y": 269,
+      "placement": {
+        "x": 82,
+        "y": 96,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "hit",
+      "index": 13,
+      "file": "frames/rocco_action_13_hit.png",
+      "rect": {
+        "x": 320,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        76,
+        95,
+        266,
+        301
+      ],
+      "source_rect": [
+        313,
+        940,
+        602,
+        1254
+      ],
+      "source_ground_y": 268,
+      "placement": {
+        "x": 76,
+        "y": 95,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "defeat",
+      "index": 14,
+      "file": "frames/rocco_action_14_defeat.png",
+      "rect": {
+        "x": 640,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        56,
+        135,
+        255,
+        301
+      ],
+      "source_rect": [
+        602,
+        940,
+        940,
+        1254
+      ],
+      "source_ground_y": 269,
+      "placement": {
+        "x": 56,
+        "y": 135,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "victory",
+      "index": 15,
+      "file": "frames/rocco_action_15_victory.png",
+      "rect": {
+        "x": 960,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        80,
+        98,
+        257,
+        301
+      ],
+      "source_rect": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "source_ground_y": 270,
+      "placement": {
+        "x": 80,
+        "y": 98,
+        "uniform_scale": 0.86
+      },
+      "facing": "left",
+      "mirrored": false
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": [
+        "punch_guard"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": true,
+      "timing_status": "suggested; adjust in game"
+    },
+    "punch": {
+      "frames": [
+        "punch_guard",
+        "punch_windup",
+        "punch_strike",
+        "punch_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "kick": {
+      "frames": [
+        "kick_knee_up",
+        "kick_chamber",
+        "kick_strike",
+        "kick_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "rice_rush": {
+      "frames": [
+        "rice_rush_setup",
+        "rice_rush_build",
+        "rice_rush_strike",
+        "rice_rush_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "block": {
+      "frames": [
+        "block"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "hit": {
+      "frames": [
+        "hit"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "defeat": {
+      "frames": [
+        "defeat"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "victory": {
+      "frames": [
+        "victory"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  },
+  "belt_range": "White to Orange"
+}
