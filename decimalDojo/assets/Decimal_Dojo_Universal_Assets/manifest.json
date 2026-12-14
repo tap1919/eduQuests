@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "game": "decimal_dojo",
+  "coordinate_system": "pixels; origin top-left; x right, y down",
+  "sets": [
+    {
+      "id": "ryo/action",
+      "metadata": "ryo/action/animations.json",
+      "frame_count": 16
+    },
+    {
+      "id": "ryo/turnaround",
+      "metadata": "ryo/turnaround/animations.json",
+      "frame_count": 8
+    },
+    {
+      "id": "blaze/action",
+      "metadata": "blaze/action/animations.json",
+      "frame_count": 16
+    },
+    {
+      "id": "blaze/turnaround",
+      "metadata": "blaze/turnaround/animations.json",
+      "frame_count": 8
+    },
+    {
+      "id": "master_ninja/action",
+      "metadata": "master_ninja/action/animations.json",
+      "frame_count": 16
+    },
+    {
+      "id": "master_ninja/turnaround",
+      "metadata": "master_ninja/turnaround/animations.json",
+      "frame_count": 8
+    },
+    {
+      "id": "master_ninja/teleport",
+      "metadata": "master_ninja/teleport/animations.json",
+      "frame_count": 4
+    },
+    {
+      "id": "master_ninja/ending",
+      "metadata": "master_ninja/ending/animations.json",
+      "frame_count": 4
+    },
+    {
+      "id": "karate_hero/ending",
+      "metadata": "karate_hero/ending/animations.json",
+      "frame_count": 8
+    },
+    {
+      "id": "ninja_hero/ending",
+      "metadata": "ninja_hero/ending/animations.json",
+      "frame_count": 8
+    },
+    {
+      "id": "rocco/action",
+      "metadata": "rocco/action/animations.json",
+      "frame_count": 16,
+      "source": "Original illustrated poses",
+      "sheet_size": [
+        1280,
+        1280
+      ],
+      "belt_range": "White to Orange",
+      "validation": "PNG, grid, pivot and metadata verified. Playback untested."
+    },
+    {
+      "id": "rocco/turnaround",
+      "metadata": "rocco/turnaround/animations.json",
+      "frame_count": 8,
+      "source": "Original illustrated poses",
+      "sheet_size": [
+        1792,
+        896
+      ],
+      "belt_range": "White to Orange",
+      "validation": "PNG, grid, pivot and metadata verified. Playback untested."
+    },
+    {
+      "id": "vex/action",
+      "metadata": "vex/action/animations.json",
+      "frame_count": 16,
+      "source": "Original illustrated poses",
+      "sheet_size": [
+        1280,
+        1280
+      ],
+      "belt_range": "Green to Purple",
+      "validation": "PNG, grid, pivot and metadata verified. Playback untested."
+    },
+    {
+      "id": "vex/turnaround",
+      "metadata": "vex/turnaround/animations.json",
+      "frame_count": 8,
+      "source": "Original illustrated poses",
+      "sheet_size": [
+        1792,
+        896
+      ],
+      "belt_range": "Green to Purple",
+      "validation": "PNG, grid, pivot and metadata verified. Playback untested."
+    },
+    {
+      "id": "brutus/action",
+      "metadata": "brutus/action/animations.json",
+      "frame_count": 16,
+      "source": "Original illustrated poses",
+      "sheet_size": [
+        1280,
+        1280
+      ],
+      "belt_range": "Brown and Black",
+      "validation": "PNG, grid, pivot and metadata verified. Playback untested."
+    },
+    {
+      "id": "brutus/turnaround",
+      "metadata": "brutus/turnaround/animations.json",
+      "frame_count": 8,
+      "source": "Original illustrated poses",
+      "sheet_size": [
+        1792,
+        896
+      ],
+      "belt_range": "Brown and Black",
+      "validation": "PNG, grid, pivot and metadata verified. Playback untested."
+    }
+  ],
+  "total_sprite_frames": 168,
+  "background": "ending_background/metadata.json"
+}

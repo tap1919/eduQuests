@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "character": "master_ninja",
+  "set": "teleport",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1280,
+    320
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 1,
+    "cell_width": 320,
+    "cell_height": 320
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "standing",
+      "index": 0,
+      "file": "frames/master_ninja_teleport_00_standing.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        72,
+        60,
+        269,
+        301
+      ],
+      "source_rect": [
+        0,
+        0,
+        543,
+        724
+      ],
+      "source_ground_y": 599,
+      "placement": {
+        "x": 72,
+        "y": 60,
+        "uniform_scale": 0.4918032786885246
+      },
+      "facing": "left"
+    },
+    {
+      "id": "dissolving",
+      "index": 1,
+      "file": "frames/master_ninja_teleport_01_dissolving.png",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        53,
+        47,
+        288,
+        308
+      ],
+      "source_rect": [
+        543,
+        0,
+        1086,
+        724
+      ],
+      "source_ground_y": 599,
+      "placement": {
+        "x": 53,
+        "y": 47,
+        "uniform_scale": 0.4918032786885246
+      },
+      "facing": "left"
+    },
+    {
+      "id": "smoke",
+      "index": 2,
+      "file": "frames/master_ninja_teleport_02_smoke.png",
+      "rect": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        67,
+        90,
+        252,
+        284
+      ],
+      "source_rect": [
+        1086,
+        0,
+        1629,
+        724
+      ],
+      "source_ground_y": 599,
+      "placement": {
+        "x": 67,
+        "y": 90,
+        "uniform_scale": 0.4918032786885246
+      },
+      "facing": "left"
+    },
+    {
+      "id": "reappear",
+      "index": 3,
+      "file": "frames/master_ninja_teleport_03_reappear.png",
+      "rect": {
+        "x": 960,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        65,
+        91,
+        264,
+        300
+      ],
+      "source_rect": [
+        1629,
+        0,
+        2172,
+        724
+      ],
+      "source_ground_y": 602,
+      "placement": {
+        "x": 65,
+        "y": 91,
+        "uniform_scale": 0.4918032786885246
+      },
+      "facing": "left"
+    }
+  ],
+  "animations": {
+    "teleport": {
+      "frames": [
+        "standing",
+        "dissolving",
+        "smoke",
+        "reappear"
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  }
+}

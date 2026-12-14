@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "character": "master_ninja",
+  "set": "ending",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1280,
+    320
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 1,
+    "cell_width": 320,
+    "cell_height": 320
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "defeated",
+      "index": 0,
+      "file": "frames/master_ninja_ending_00_defeated.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        107,
+        120,
+        271,
+        300
+      ],
+      "source_rect": [
+        0,
+        0,
+        543,
+        724
+      ],
+      "source_ground_y": 657,
+      "placement": {
+        "x": 107,
+        "y": 120,
+        "uniform_scale": 0.4444444444444444
+      },
+      "facing": "left"
+    },
+    {
+      "id": "bow",
+      "index": 1,
+      "file": "frames/master_ninja_ending_01_bow.png",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        81,
+        77,
+        240,
+        301
+      ],
+      "source_rect": [
+        543,
+        0,
+        1086,
+        724
+      ],
+      "source_ground_y": 650,
+      "placement": {
+        "x": 81,
+        "y": 77,
+        "uniform_scale": 0.4444444444444444
+      },
+      "facing": "left"
+    },
+    {
+      "id": "offer_scroll",
+      "index": 2,
+      "file": "frames/master_ninja_ending_02_offer_scroll.png",
+      "rect": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        53,
+        61,
+        257,
+        301
+      ],
+      "source_rect": [
+        1086,
+        0,
+        1629,
+        724
+      ],
+      "source_ground_y": 650,
+      "placement": {
+        "x": 53,
+        "y": 61,
+        "uniform_scale": 0.4444444444444444
+      },
+      "facing": "left"
+    },
+    {
+      "id": "nod",
+      "index": 3,
+      "file": "frames/master_ninja_ending_03_nod.png",
+      "rect": {
+        "x": 960,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        87,
+        60,
+        236,
+        301
+      ],
+      "source_rect": [
+        1629,
+        0,
+        2172,
+        724
+      ],
+      "source_ground_y": 650,
+      "placement": {
+        "x": 87,
+        "y": 60,
+        "uniform_scale": 0.4444444444444444
+      },
+      "facing": "left"
+    }
+  ],
+  "animations": {
+    "ending": {
+      "frames": [
+        "defeated",
+        "bow",
+        "offer_scroll",
+        "nod"
+      ],
+      "durations_ms": [
+        900,
+        900,
+        900,
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  }
+}

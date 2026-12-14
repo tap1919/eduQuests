@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "character": "master_ninja",
+  "set": "turnaround",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1792,
+    896
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "cell_width": 448,
+    "cell_height": 448
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "front",
+      "index": 0,
+      "file": "frames/master_ninja_turnaround_00_front.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        132,
+        78,
+        316,
+        429
+      ],
+      "source_rect": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "source_ground_y": 421,
+      "placement": {
+        "x": 132,
+        "y": 78,
+        "uniform_scale": 0.875
+      },
+      "facing": "front"
+    },
+    {
+      "id": "front_left",
+      "index": 1,
+      "file": "frames/master_ninja_turnaround_01_front_left.png",
+      "rect": {
+        "x": 448,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        120,
+        77,
+        338,
+        429
+      ],
+      "source_rect": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "source_ground_y": 421,
+      "placement": {
+        "x": 120,
+        "y": 77,
+        "uniform_scale": 0.875
+      },
+      "facing": "front_left"
+    },
+    {
+      "id": "left",
+      "index": 2,
+      "file": "frames/master_ninja_turnaround_02_left.png",
+      "rect": {
+        "x": 896,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        134,
+        80,
+        326,
+        430
+      ],
+      "source_rect": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "source_ground_y": 421,
+      "placement": {
+        "x": 134,
+        "y": 80,
+        "uniform_scale": 0.875
+      },
+      "facing": "left"
+    },
+    {
+      "id": "back_left",
+      "index": 3,
+      "file": "frames/master_ninja_turnaround_03_back_left.png",
+      "rect": {
+        "x": 1344,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        116,
+        79,
+        335,
+        429
+      ],
+      "source_rect": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "source_ground_y": 422,
+      "placement": {
+        "x": 116,
+        "y": 79,
+        "uniform_scale": 0.875
+      },
+      "facing": "back_left"
+    },
+    {
+      "id": "back",
+      "index": 4,
+      "file": "frames/master_ninja_turnaround_04_back.png",
+      "rect": {
+        "x": 0,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        124,
+        80,
+        325,
+        431
+      ],
+      "source_rect": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "source_ground_y": 420,
+      "placement": {
+        "x": 124,
+        "y": 80,
+        "uniform_scale": 0.875
+      },
+      "facing": "back"
+    },
+    {
+      "id": "back_right",
+      "index": 5,
+      "file": "frames/master_ninja_turnaround_05_back_right.png",
+      "rect": {
+        "x": 448,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        119,
+        80,
+        327,
+        431
+      ],
+      "source_rect": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "source_ground_y": 420,
+      "placement": {
+        "x": 119,
+        "y": 80,
+        "uniform_scale": 0.875
+      },
+      "facing": "back_right"
+    },
+    {
+      "id": "right",
+      "index": 6,
+      "file": "frames/master_ninja_turnaround_06_right.png",
+      "rect": {
+        "x": 896,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        119,
+        78,
+        311,
+        430
+      ],
+      "source_rect": [
+        887,
+        444,
+        1330,
+        887
+      ],
+      "source_ground_y": 421,
+      "placement": {
+        "x": 119,
+        "y": 78,
+        "uniform_scale": 0.875
+      },
+      "facing": "right"
+    },
+    {
+      "id": "front_right",
+      "index": 7,
+      "file": "frames/master_ninja_turnaround_07_front_right.png",
+      "rect": {
+        "x": 1344,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        116,
+        82,
+        329,
+        429
+      ],
+      "source_rect": [
+        1330,
+        444,
+        1774,
+        887
+      ],
+      "source_ground_y": 422,
+      "placement": {
+        "x": 116,
+        "y": 82,
+        "uniform_scale": 0.875
+      },
+      "facing": "front_right"
+    }
+  ],
+  "animations": {
+    "front": {
+      "frames": [
+        "front"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "front_left": {
+      "frames": [
+        "front_left"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "left": {
+      "frames": [
+        "left"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "back_left": {
+      "frames": [
+        "back_left"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "back": {
+      "frames": [
+        "back"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "back_right": {
+      "frames": [
+        "back_right"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "right": {
+      "frames": [
+        "right"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "front_right": {
+      "frames": [
+        "front_right"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  }
+}

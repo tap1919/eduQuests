@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "character": "karate_hero",
+  "set": "ending",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1280,
+    640
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "cell_width": 320,
+    "cell_height": 320
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "tired",
+      "index": 0,
+      "file": "frames/karate_hero_ending_00_tired.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        103,
+        65,
+        251,
+        301
+      ],
+      "source_rect": [
+        0,
+        0,
+        444,
+        430
+      ],
+      "source_ground_y": 421,
+      "placement": {
+        "x": 103,
+        "y": 65,
+        "uniform_scale": 0.5853658536585366
+      },
+      "facing": "right"
+    },
+    {
+      "id": "bow",
+      "index": 1,
+      "file": "frames/karate_hero_ending_01_bow.png",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        86,
+        84,
+        270,
+        301
+      ],
+      "source_rect": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "source_ground_y": 416,
+      "placement": {
+        "x": 86,
+        "y": 84,
+        "uniform_scale": 0.5853658536585366
+      },
+      "facing": "right"
+    },
+    {
+      "id": "receive_belt",
+      "index": 2,
+      "file": "frames/karate_hero_ending_02_receive_belt.png",
+      "rect": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        62,
+        84,
+        246,
+        301
+      ],
+      "source_rect": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "source_ground_y": 416,
+      "placement": {
+        "x": 62,
+        "y": 84,
+        "uniform_scale": 0.5853658536585366
+      },
+      "facing": "right"
+    },
+    {
+      "id": "master_belt",
+      "index": 3,
+      "file": "frames/karate_hero_ending_03_master_belt.png",
+      "rect": {
+        "x": 960,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        60,
+        60,
+        223,
+        301
+      ],
+      "source_rect": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "source_ground_y": 421,
+      "placement": {
+        "x": 60,
+        "y": 60,
+        "uniform_scale": 0.5853658536585366
+      },
+      "facing": "right"
+    },
+    {
+      "id": "raise_scroll",
+      "index": 4,
+      "file": "frames/karate_hero_ending_04_raise_scroll.png",
+      "rect": {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        60,
+        46,
+        263,
+        301
+      ],
+      "source_rect": [
+        0,
+        430,
+        444,
+        887
+      ],
+      "source_ground_y": 446,
+      "placement": {
+        "x": 60,
+        "y": 46,
+        "uniform_scale": 0.5853658536585366
+      },
+      "facing": "right"
+    },
+    {
+      "id": "celebrate",
+      "index": 5,
+      "file": "frames/karate_hero_ending_05_celebrate.png",
+      "rect": {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        64,
+        49,
+        260,
+        300
+      ],
+      "source_rect": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "source_ground_y": 431,
+      "placement": {
+        "x": 64,
+        "y": 49,
+        "uniform_scale": 0.5853658536585366
+      },
+      "facing": "right"
+    },
+    {
+      "id": "proud",
+      "index": 6,
+      "file": "frames/karate_hero_ending_06_proud.png",
+      "rect": {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        52,
+        59,
+        236,
+        301
+      ],
+      "source_rect": [
+        887,
+        444,
+        1330,
+        887
+      ],
+      "source_ground_y": 432,
+      "placement": {
+        "x": 52,
+        "y": 59,
+        "uniform_scale": 0.5853658536585366
+      },
+      "facing": "right"
+    },
+    {
+      "id": "wave",
+      "index": 7,
+      "file": "frames/karate_hero_ending_07_wave.png",
+      "rect": {
+        "x": 960,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        59,
+        61,
+        256,
+        301
+      ],
+      "source_rect": [
+        1330,
+        444,
+        1774,
+        887
+      ],
+      "source_ground_y": 432,
+      "placement": {
+        "x": 59,
+        "y": 61,
+        "uniform_scale": 0.5853658536585366
+      },
+      "facing": "right"
+    }
+  ],
+  "animations": {
+    "ending": {
+      "frames": [
+        "tired",
+        "bow",
+        "receive_belt",
+        "master_belt",
+        "raise_scroll",
+        "celebrate",
+        "proud",
+        "wave"
+      ],
+      "durations_ms": [
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  }
+}

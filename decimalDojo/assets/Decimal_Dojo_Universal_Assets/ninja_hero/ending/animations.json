@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "character": "ninja_hero",
+  "set": "ending",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1280,
+    640
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "cell_width": 320,
+    "cell_height": 320
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "tired",
+      "index": 0,
+      "file": "frames/ninja_hero_ending_00_tired.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        84,
+        60,
+        238,
+        301
+      ],
+      "source_rect": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "source_ground_y": 420,
+      "placement": {
+        "x": 84,
+        "y": 60,
+        "uniform_scale": 0.6030150753768844
+      },
+      "facing": "right"
+    },
+    {
+      "id": "bow",
+      "index": 1,
+      "file": "frames/ninja_hero_ending_01_bow.png",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        76,
+        89,
+        256,
+        301
+      ],
+      "source_rect": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "source_ground_y": 419,
+      "placement": {
+        "x": 76,
+        "y": 89,
+        "uniform_scale": 0.6030150753768844
+      },
+      "facing": "right"
+    },
+    {
+      "id": "receive_belt",
+      "index": 2,
+      "file": "frames/ninja_hero_ending_02_receive_belt.png",
+      "rect": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        73,
+        105,
+        252,
+        301
+      ],
+      "source_rect": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "source_ground_y": 416,
+      "placement": {
+        "x": 73,
+        "y": 105,
+        "uniform_scale": 0.6030150753768844
+      },
+      "facing": "right"
+    },
+    {
+      "id": "master_belt",
+      "index": 3,
+      "file": "frames/ninja_hero_ending_03_master_belt.png",
+      "rect": {
+        "x": 960,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        76,
+        60,
+        252,
+        301
+      ],
+      "source_rect": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "source_ground_y": 420,
+      "placement": {
+        "x": 76,
+        "y": 60,
+        "uniform_scale": 0.6030150753768844
+      },
+      "facing": "right"
+    },
+    {
+      "id": "raise_scroll",
+      "index": 4,
+      "file": "frames/ninja_hero_ending_04_raise_scroll.png",
+      "rect": {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        65,
+        53,
+        251,
+        301
+      ],
+      "source_rect": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "source_ground_y": 422,
+      "placement": {
+        "x": 65,
+        "y": 53,
+        "uniform_scale": 0.6030150753768844
+      },
+      "facing": "right"
+    },
+    {
+      "id": "celebrate",
+      "index": 5,
+      "file": "frames/ninja_hero_ending_05_celebrate.png",
+      "rect": {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        73,
+        55,
+        250,
+        301
+      ],
+      "source_rect": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "source_ground_y": 421,
+      "placement": {
+        "x": 73,
+        "y": 55,
+        "uniform_scale": 0.6030150753768844
+      },
+      "facing": "right"
+    },
+    {
+      "id": "proud",
+      "index": 6,
+      "file": "frames/ninja_hero_ending_06_proud.png",
+      "rect": {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        59,
+        64,
+        260,
+        301
+      ],
+      "source_rect": [
+        887,
+        444,
+        1330,
+        887
+      ],
+      "source_ground_y": 421,
+      "placement": {
+        "x": 59,
+        "y": 64,
+        "uniform_scale": 0.6030150753768844
+      },
+      "facing": "right"
+    },
+    {
+      "id": "wave",
+      "index": 7,
+      "file": "frames/ninja_hero_ending_07_wave.png",
+      "rect": {
+        "x": 960,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        74,
+        66,
+        263,
+        301
+      ],
+      "source_rect": [
+        1330,
+        444,
+        1774,
+        887
+      ],
+      "source_ground_y": 421,
+      "placement": {
+        "x": 74,
+        "y": 66,
+        "uniform_scale": 0.6030150753768844
+      },
+      "facing": "right"
+    }
+  ],
+  "animations": {
+    "ending": {
+      "frames": [
+        "tired",
+        "bow",
+        "receive_belt",
+        "master_belt",
+        "raise_scroll",
+        "celebrate",
+        "proud",
+        "wave"
+      ],
+      "durations_ms": [
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  }
+}

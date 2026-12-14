@@ -1,0 +1,681 @@
+{
+  "schema_version": "1.0",
+  "character": "vex",
+  "set": "action",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1280,
+    1280
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 4,
+    "cell_width": 320,
+    "cell_height": 320
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "punch_guard",
+      "index": 0,
+      "file": "frames/vex_action_00_punch_guard.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        82,
+        75,
+        242,
+        301
+      ],
+      "source_rect": [
+        0,
+        0,
+        313,
+        314
+      ],
+      "source_ground_y": 293,
+      "placement": {
+        "x": 82,
+        "y": 75,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "punch_windup",
+      "index": 1,
+      "file": "frames/vex_action_01_punch_windup.png",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        78,
+        76,
+        242,
+        301
+      ],
+      "source_rect": [
+        313,
+        0,
+        602,
+        314
+      ],
+      "source_ground_y": 293,
+      "placement": {
+        "x": 78,
+        "y": 76,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "punch_strike",
+      "index": 2,
+      "file": "frames/vex_action_02_punch_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        56,
+        75,
+        244,
+        301
+      ],
+      "source_rect": [
+        602,
+        0,
+        940,
+        314
+      ],
+      "source_ground_y": 293,
+      "placement": {
+        "x": 56,
+        "y": 75,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "punch_recover",
+      "index": 3,
+      "file": "frames/vex_action_03_punch_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        84,
+        75,
+        237,
+        301
+      ],
+      "source_rect": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "source_ground_y": 293,
+      "placement": {
+        "x": 84,
+        "y": 75,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_knee_up",
+      "index": 4,
+      "file": "frames/vex_action_04_kick_knee_up.png",
+      "rect": {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        90,
+        71,
+        227,
+        302
+      ],
+      "source_rect": [
+        0,
+        314,
+        313,
+        627
+      ],
+      "source_ground_y": 291,
+      "placement": {
+        "x": 90,
+        "y": 71,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_chamber",
+      "index": 5,
+      "file": "frames/vex_action_05_kick_chamber.png",
+      "rect": {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        62,
+        71,
+        232,
+        302
+      ],
+      "source_rect": [
+        313,
+        314,
+        602,
+        627
+      ],
+      "source_ground_y": 290,
+      "placement": {
+        "x": 62,
+        "y": 71,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_strike",
+      "index": 6,
+      "file": "frames/vex_action_06_kick_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        34,
+        72,
+        248,
+        301
+      ],
+      "source_rect": [
+        602,
+        314,
+        940,
+        627
+      ],
+      "source_ground_y": 291,
+      "placement": {
+        "x": 34,
+        "y": 72,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "kick_recover",
+      "index": 7,
+      "file": "frames/vex_action_07_kick_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 320,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        82,
+        71,
+        240,
+        301
+      ],
+      "source_rect": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "source_ground_y": 292,
+      "placement": {
+        "x": 82,
+        "y": 71,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "scroll_swirl_setup",
+      "index": 8,
+      "file": "frames/vex_action_08_scroll_swirl_setup.png",
+      "rect": {
+        "x": 0,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        60,
+        100,
+        244,
+        301
+      ],
+      "source_rect": [
+        0,
+        627,
+        313,
+        940
+      ],
+      "source_ground_y": 286,
+      "placement": {
+        "x": 60,
+        "y": 100,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "scroll_swirl_build",
+      "index": 9,
+      "file": "frames/vex_action_09_scroll_swirl_build.png",
+      "rect": {
+        "x": 320,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        62,
+        95,
+        246,
+        301
+      ],
+      "source_rect": [
+        313,
+        627,
+        572,
+        940
+      ],
+      "source_ground_y": 286,
+      "placement": {
+        "x": 62,
+        "y": 95,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "scroll_swirl_strike",
+      "index": 10,
+      "file": "frames/vex_action_10_scroll_swirl_strike.png",
+      "rect": {
+        "x": 640,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        7,
+        90,
+        279,
+        301
+      ],
+      "source_rect": [
+        572,
+        627,
+        940,
+        940
+      ],
+      "source_ground_y": 286,
+      "placement": {
+        "x": 7,
+        "y": 90,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "scroll_swirl_recover",
+      "index": 11,
+      "file": "frames/vex_action_11_scroll_swirl_recover.png",
+      "rect": {
+        "x": 960,
+        "y": 640,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        78,
+        95,
+        243,
+        301
+      ],
+      "source_rect": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "source_ground_y": 286,
+      "placement": {
+        "x": 78,
+        "y": 95,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "block",
+      "index": 12,
+      "file": "frames/vex_action_12_block.png",
+      "rect": {
+        "x": 0,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        80,
+        74,
+        242,
+        300
+      ],
+      "source_rect": [
+        0,
+        940,
+        313,
+        1254
+      ],
+      "source_ground_y": 283,
+      "placement": {
+        "x": 80,
+        "y": 74,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "hit",
+      "index": 13,
+      "file": "frames/vex_action_13_hit.png",
+      "rect": {
+        "x": 320,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        68,
+        72,
+        241,
+        300
+      ],
+      "source_rect": [
+        313,
+        940,
+        602,
+        1254
+      ],
+      "source_ground_y": 284,
+      "placement": {
+        "x": 68,
+        "y": 72,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "defeat",
+      "index": 14,
+      "file": "frames/vex_action_14_defeat.png",
+      "rect": {
+        "x": 640,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        67,
+        127,
+        241,
+        301
+      ],
+      "source_rect": [
+        602,
+        940,
+        940,
+        1254
+      ],
+      "source_ground_y": 283,
+      "placement": {
+        "x": 67,
+        "y": 127,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "victory",
+      "index": 15,
+      "file": "frames/vex_action_15_victory.png",
+      "rect": {
+        "x": 960,
+        "y": 960,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": {
+        "x": 160.0,
+        "y": 300
+      },
+      "content_bounds": [
+        84,
+        78,
+        242,
+        300
+      ],
+      "source_rect": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "source_ground_y": 284,
+      "placement": {
+        "x": 84,
+        "y": 78,
+        "uniform_scale": 0.89
+      },
+      "facing": "left",
+      "mirrored": false
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": [
+        "punch_guard"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": true,
+      "timing_status": "suggested; adjust in game"
+    },
+    "punch": {
+      "frames": [
+        "punch_guard",
+        "punch_windup",
+        "punch_strike",
+        "punch_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "kick": {
+      "frames": [
+        "kick_knee_up",
+        "kick_chamber",
+        "kick_strike",
+        "kick_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "scroll_swirl": {
+      "frames": [
+        "scroll_swirl_setup",
+        "scroll_swirl_build",
+        "scroll_swirl_strike",
+        "scroll_swirl_recover"
+      ],
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "block": {
+      "frames": [
+        "block"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "hit": {
+      "frames": [
+        "hit"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "defeat": {
+      "frames": [
+        "defeat"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "victory": {
+      "frames": [
+        "victory"
+      ],
+      "durations_ms": [
+        125
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  },
+  "belt_range": "Green to Purple"
+}

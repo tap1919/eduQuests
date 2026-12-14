@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "character": "blaze",
+  "set": "turnaround",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1792,
+    896
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "cell_width": 448,
+    "cell_height": 448
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "front",
+      "index": 0,
+      "file": "frames/blaze_turnaround_00_front.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        124,
+        78,
+        328,
+        429
+      ],
+      "source_rect": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "source_ground_y": 423,
+      "placement": {
+        "x": 124,
+        "y": 78,
+        "uniform_scale": 0.8663366336633663
+      },
+      "facing": "front"
+    },
+    {
+      "id": "front_left",
+      "index": 1,
+      "file": "frames/blaze_turnaround_01_front_left.png",
+      "rect": {
+        "x": 448,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        133,
+        77,
+        318,
+        429
+      ],
+      "source_rect": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "source_ground_y": 425,
+      "placement": {
+        "x": 133,
+        "y": 77,
+        "uniform_scale": 0.8663366336633663
+      },
+      "facing": "front_left"
+    },
+    {
+      "id": "left",
+      "index": 2,
+      "file": "frames/blaze_turnaround_02_left.png",
+      "rect": {
+        "x": 896,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        164,
+        76,
+        273,
+        429
+      ],
+      "source_rect": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "source_ground_y": 425,
+      "placement": {
+        "x": 164,
+        "y": 76,
+        "uniform_scale": 0.8663366336633663
+      },
+      "facing": "left"
+    },
+    {
+      "id": "back_left",
+      "index": 3,
+      "file": "frames/blaze_turnaround_03_back_left.png",
+      "rect": {
+        "x": 1344,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        136,
+        77,
+        305,
+        429
+      ],
+      "source_rect": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "source_ground_y": 425,
+      "placement": {
+        "x": 136,
+        "y": 77,
+        "uniform_scale": 0.8663366336633663
+      },
+      "facing": "back_left"
+    },
+    {
+      "id": "back",
+      "index": 4,
+      "file": "frames/blaze_turnaround_04_back.png",
+      "rect": {
+        "x": 0,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        124,
+        77,
+        325,
+        429
+      ],
+      "source_rect": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "source_ground_y": 424,
+      "placement": {
+        "x": 124,
+        "y": 77,
+        "uniform_scale": 0.8663366336633663
+      },
+      "facing": "back"
+    },
+    {
+      "id": "back_right",
+      "index": 5,
+      "file": "frames/blaze_turnaround_05_back_right.png",
+      "rect": {
+        "x": 448,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        138,
+        77,
+        306,
+        430
+      ],
+      "source_rect": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "source_ground_y": 424,
+      "placement": {
+        "x": 138,
+        "y": 77,
+        "uniform_scale": 0.8663366336633663
+      },
+      "facing": "back_right"
+    },
+    {
+      "id": "right",
+      "index": 6,
+      "file": "frames/blaze_turnaround_06_right.png",
+      "rect": {
+        "x": 896,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        170,
+        77,
+        282,
+        429
+      ],
+      "source_rect": [
+        887,
+        444,
+        1330,
+        887
+      ],
+      "source_ground_y": 424,
+      "placement": {
+        "x": 170,
+        "y": 77,
+        "uniform_scale": 0.8663366336633663
+      },
+      "facing": "right"
+    },
+    {
+      "id": "front_right",
+      "index": 7,
+      "file": "frames/blaze_turnaround_07_front_right.png",
+      "rect": {
+        "x": 1344,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        130,
+        76,
+        315,
+        429
+      ],
+      "source_rect": [
+        1330,
+        444,
+        1774,
+        887
+      ],
+      "source_ground_y": 424,
+      "placement": {
+        "x": 130,
+        "y": 76,
+        "uniform_scale": 0.8663366336633663
+      },
+      "facing": "front_right"
+    }
+  ],
+  "animations": {
+    "front": {
+      "frames": [
+        "front"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "front_left": {
+      "frames": [
+        "front_left"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "left": {
+      "frames": [
+        "left"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "back_left": {
+      "frames": [
+        "back_left"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "back": {
+      "frames": [
+        "back"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "back_right": {
+      "frames": [
+        "back_right"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "right": {
+      "frames": [
+        "right"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "front_right": {
+      "frames": [
+        "front_right"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  }
+}

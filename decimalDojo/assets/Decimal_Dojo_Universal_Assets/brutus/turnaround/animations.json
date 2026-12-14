@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0",
+  "character": "brutus",
+  "set": "turnaround",
+  "sheet": "sheet.png",
+  "source_sheet": "source_sheet.png",
+  "sheet_size": [
+    1792,
+    896
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "cell_width": 448,
+    "cell_height": 448
+  },
+  "pivot_convention": "bottom-center ground anchor in pixels; identical for all frames",
+  "frames": [
+    {
+      "id": "front",
+      "index": 0,
+      "file": "frames/brutus_turnaround_00_front.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        103,
+        58,
+        345,
+        429
+      ],
+      "source_rect": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "source_ground_y": 424,
+      "placement": {
+        "x": 103,
+        "y": 58,
+        "uniform_scale": 0.91
+      },
+      "facing": "front",
+      "mirrored": false
+    },
+    {
+      "id": "front_left",
+      "index": 1,
+      "file": "frames/brutus_turnaround_01_front_left.png",
+      "rect": {
+        "x": 448,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        124,
+        60,
+        346,
+        429
+      ],
+      "source_rect": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "source_ground_y": 424,
+      "placement": {
+        "x": 124,
+        "y": 60,
+        "uniform_scale": 0.91
+      },
+      "facing": "front_left",
+      "mirrored": false
+    },
+    {
+      "id": "left",
+      "index": 2,
+      "file": "frames/brutus_turnaround_02_left.png",
+      "rect": {
+        "x": 896,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        168,
+        59,
+        344,
+        429
+      ],
+      "source_rect": [
+        887,
+        0,
+        1331,
+        444
+      ],
+      "source_ground_y": 424,
+      "placement": {
+        "x": 168,
+        "y": 59,
+        "uniform_scale": 0.91
+      },
+      "facing": "left",
+      "mirrored": false
+    },
+    {
+      "id": "back_left",
+      "index": 3,
+      "file": "frames/brutus_turnaround_03_back_left.png",
+      "rect": {
+        "x": 1344,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        116,
+        55,
+        336,
+        429
+      ],
+      "source_rect": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "source_ground_y": 423,
+      "placement": {
+        "x": 116,
+        "y": 55,
+        "uniform_scale": 0.91
+      },
+      "facing": "back_left",
+      "mirrored": true
+    },
+    {
+      "id": "back",
+      "index": 4,
+      "file": "frames/brutus_turnaround_04_back.png",
+      "rect": {
+        "x": 0,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        103,
+        56,
+        347,
+        429
+      ],
+      "source_rect": [
+        1331,
+        0,
+        1774,
+        444
+      ],
+      "source_ground_y": 424,
+      "placement": {
+        "x": 103,
+        "y": 56,
+        "uniform_scale": 0.91
+      },
+      "facing": "back",
+      "mirrored": false
+    },
+    {
+      "id": "back_right",
+      "index": 5,
+      "file": "frames/brutus_turnaround_05_back_right.png",
+      "rect": {
+        "x": 448,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        112,
+        55,
+        332,
+        429
+      ],
+      "source_rect": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "source_ground_y": 423,
+      "placement": {
+        "x": 112,
+        "y": 55,
+        "uniform_scale": 0.91
+      },
+      "facing": "back_right",
+      "mirrored": false
+    },
+    {
+      "id": "right",
+      "index": 6,
+      "file": "frames/brutus_turnaround_06_right.png",
+      "rect": {
+        "x": 896,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        118,
+        54,
+        282,
+        429
+      ],
+      "source_rect": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "source_ground_y": 423,
+      "placement": {
+        "x": 118,
+        "y": 54,
+        "uniform_scale": 0.91
+      },
+      "facing": "right",
+      "mirrored": false
+    },
+    {
+      "id": "front_right",
+      "index": 7,
+      "file": "frames/brutus_turnaround_07_front_right.png",
+      "rect": {
+        "x": 1344,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "pivot": {
+        "x": 224.0,
+        "y": 428
+      },
+      "content_bounds": [
+        108,
+        59,
+        324,
+        429
+      ],
+      "source_rect": [
+        887,
+        444,
+        1331,
+        887
+      ],
+      "source_ground_y": 423,
+      "placement": {
+        "x": 108,
+        "y": 59,
+        "uniform_scale": 0.91
+      },
+      "facing": "front_right",
+      "mirrored": false
+    }
+  ],
+  "animations": {
+    "front": {
+      "frames": [
+        "front"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "front_left": {
+      "frames": [
+        "front_left"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "left": {
+      "frames": [
+        "left"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "back_left": {
+      "frames": [
+        "back_left"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "back": {
+      "frames": [
+        "back"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "back_right": {
+      "frames": [
+        "back_right"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "right": {
+      "frames": [
+        "right"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    },
+    "front_right": {
+      "frames": [
+        "front_right"
+      ],
+      "durations_ms": [
+        900
+      ],
+      "loop": false,
+      "timing_status": "suggested; adjust in game"
+    }
+  },
+  "belt_range": "Brown and Black"
+}
