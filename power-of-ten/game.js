@@ -54,7 +54,16 @@ if(feedback)showFeedback(feedback,correct);if(correct)lockActivity();q.querySele
 function bindTiles(){document.querySelectorAll('[data-tile]').forEach(b=>{b.onclick=()=>{selected=Number(b.dataset.tile);document.querySelectorAll('[data-tile]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b);});};b.ondragstart=e=>e.dataTransfer.setData('text/plain',b.dataset.tile);});document.querySelectorAll('[data-slot]').forEach(b=>{const put=n=>{if(correct)return;tiles[Number(b.dataset.slot)]=n;selected=null;renderQuest();};b.onclick=()=>put(selected===null?undefined:selected);b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const v=e.dataTransfer.getData('text/plain');if(/^\d$/.test(v))put(Number(v));};});}
 function checkButton(){document.getElementById('actions').innerHTML='<button id="check" class="primary">Activate mechanism →</button>';document.getElementById('check').onclick=check;}
 function numberInput(s){if(!/^\s*(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?|\.\d+)\s*$/.test(s))return NaN;return Number(s.replace(/,/g,''));}
-function expandedValid(s,expected){const pieces=s.split('+').map(numberInput);return pieces.length===expected.length&&pieces.every(Number.isFinite)&&pieces.sort((a,b)=>a-b).every((x,i)=>Math.abs(x-[...expected].sort((a,b)=>a-b)[i])<1e-9);}
+function expandedValid(s, expected) {
+  function canonical(term) {
+    if (!Number.isFinite(numberInput(term))) return null;
+    const [whole, fraction = ''] = term.trim().replaceAll(',', '').split('.');
+    return (whole.replace(/^0+/, '') || '0') + '.' + fraction.replace(/0+$/, '');
+  }
+  const terms = s.split('+').map(canonical).sort();
+  const target = expected.map(String).map(canonical).sort();
+  return terms.length === target.length && terms.every((term, i) => term === target[i]);
+}
 function check(){let ok=false,msg='';if(state.stage===2){ok=tiles.join('')==='246'&&tiles.length===3;msg=tiles.some(x=>x===undefined)||tiles.length<3?'Fill every column first. Look at the words to find the value for each place.':'Read each column aloud: hundreds, tens, ones. Does your code say two hundred forty-six?';}
 if(state.stage===3){ok=scan===4&&document.getElementById('place').value==='Tens'&&numberInput(document.getElementById('value').value)===40;msg=scan!==4?'Look for the digit counting groups of ten. Its value must be forty.':'You found the digit. Check its place name and remember: four tens has a value greater than four.';}
 if(state.stage===4){ok=expandedValid(document.getElementById('expanded').value,[200,40,6]);msg='Check each digit’s value: 2 hundreds, 4 tens, and 6 ones. Use the value of each group and join the three terms with + signs.';}
