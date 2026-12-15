@@ -1,0 +1,30 @@
+{
+  "id": "math.place-value.01",
+  "version": 1,
+  "status": "PROPOSED",
+  "title": "The Power of Place Value",
+  "objective": "Explain digit value by position",
+  "explanation": "Each place to the right has one tenth the value of the previous place.",
+  "workedExample": {
+    "number": "4.572",
+    "digit": "7",
+    "value": "0.07"
+  },
+  "practice": [
+    {
+      "prompt": "What is the value of 8 in 3.84?",
+      "answer": "0.8",
+      "acceptedVariants": [
+        "0.80",
+        "8/10"
+      ],
+      "explanation": "8 is in the tenths place."
+    }
+  ],
+  "unlockRule": "TBD",
+  "accessibilityText": "Place value learning scroll",
+  "themes": {
+    "power-of-ten": "ancient-papyrus",
+    "decimal-dojo": "dojo-scroll"
+  }
+}
