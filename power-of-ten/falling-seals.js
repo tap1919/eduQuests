@@ -93,13 +93,33 @@ function beginRound() {
   fallDistance = 0;
   accepting = true;
   find('boulders').firstElementChild.focus({preventScroll:true});
+  paused = false;
+  find('pause').hidden = practice || untimed;
+  find('pause').textContent = 'Pause (P)';
   if (!practice && !untimed) animateDrop();
 }
+
+let paused = false;
+find('pause').onclick = () => {
+  paused = !paused;
+  find('pause').textContent = paused ? 'Resume (P)' : 'Pause (P)';
+  if (paused) {
+    cancelAnimationFrame(animation);
+    pausedAt = performance.now();
+  } else {
+    resumeDrop(performance.now() - pausedAt);
+  }
+};
+let pausedAt, resumeDrop;
 
 function animateDrop() {
   const duration = Math.max(3300, 7800 - (roundIndex - 2) * 500);
   const readTime = 1400;
-  const started = performance.now();
+  let started = performance.now();
+  resumeDrop = delay => {
+    started += delay;
+    animation = requestAnimationFrame(frame);
+  };
   const tunnel = find('tunnel');
   const boulders = [...find('boulders').children];
   function frame(now) {
@@ -117,7 +137,8 @@ function animateDrop() {
 }
 
 function answer(lane) {
-  if (!accepting) return;
+  if (!accepting || paused) return;
+  find('pause').hidden = true;
   accepting = false;
   cancelAnimationFrame(animation);
   const place = examples[roundIndex][1];
@@ -177,6 +198,12 @@ function finishRun() {
 }
 
 document.addEventListener('keydown', event => {
+  if (!event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey &&
+      event.key.toLowerCase() === 'p' && !find('pause').hidden) {
+    event.preventDefault();
+    find('pause').click();
+    return;
+  }
   if (!accepting || event.repeat || !/^[123]$/.test(event.key)) return;
   event.preventDefault();
   answer(Number(event.key) - 1);
