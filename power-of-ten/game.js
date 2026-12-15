@@ -4,8 +4,23 @@ const KEY='power-of-ten-ch1-v1';
 const glossary={subtle:'Faint or difficult to notice.',stifle:'To hold back a sound or feeling.',symmetrical:'Having matching parts on opposite sides.',sincere:'Honest and truly meant.',synthesize:'To combine parts to create a whole.'};
 const names=['Desert discovery','Power of ten','Build the code','Scan a digit','Separate the power','Empty places','Decimal bridge','The final seal'];
 const defaults={stage:-1,story:0,solved:[],crystals:0,badges:[],color:'turquoise',sound:false,complete:false};
-let state = {...defaults, ...progress(KEY)};
-if (!Array.isArray(state.solved) || state.stage > 8) state = {...defaults};
+function restoreState(saved) {
+  const result = {...defaults, solved: [], badges: []};
+  if (!saved) return result;
+  const inRange = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+  if (inRange(saved.stage, -1, 8)) result.stage = saved.stage;
+  if (inRange(saved.story, 0, 3)) result.story = saved.story;
+  if (inRange(saved.crystals, 0, 140)) result.crystals = saved.crystals;
+  if (Array.isArray(saved.solved) && saved.solved.every(n => inRange(n, 1, 7))) result.solved = saved.solved;
+  const known = ['Power Finder', 'Number Architect', 'Decimal Pathfinder', 'Keeper of the First Seal'];
+  if (Array.isArray(saved.badges) && saved.badges.every(b => known.includes(b))) result.badges = saved.badges;
+  if (['turquoise', 'amber'].includes(saved.color)) result.color = saved.color;
+  for (const key of ['sound', 'complete']) {
+    if (typeof saved[key] === 'boolean') result[key] = saved[key];
+  }
+  return result;
+}
+let state = restoreState(progress(KEY));
 let tiles=[],selected=null,scan=null,scaled=false,feedback='',correct=false,hints=0,coach='',audioCtx;
 function save(){progress(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
