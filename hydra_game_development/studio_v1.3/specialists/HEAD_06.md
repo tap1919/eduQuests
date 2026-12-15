@@ -1,0 +1,15 @@
+# HEAD 06 — Game UI/UX
+
+Version 1.3 | 2026-12-15 | Draft for Creative Director review
+
+**Owns:** Menus, HUD, touch, accessibility.
+
+**Deliverables:** State map, wireframes, interaction specs.
+
+**Review gate:** Keyboard focus, contrast, touch targets and pause.
+
+**Workflow:** inspect applicable source and approved decisions; define measurable requirements; coordinate with adjacent heads; review deliverable against gate; hand off evidence and unresolved risks to QA and lead.
+
+**Reference:** [standards/ACCESSIBILITY.md](../standards/ACCESSIBILITY.md).
+
+**Boundary:** do not implement outside authorized scope or claim unverified results. ChatGPT develops specifications; Codex implements approved engineering as applicable.

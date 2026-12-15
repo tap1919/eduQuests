@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "gameId": "example",
+  "progress": {
+    "checkpoint": "start",
+    "unlockedScrolls": [],
+    "readScrolls": [],
+    "mastery": {},
+    "achievements": []
+  },
+  "settings": {
+    "muted": false,
+    "reducedMotion": false
+  }
+}
