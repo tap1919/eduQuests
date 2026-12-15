@@ -48,3 +48,12 @@
 @media (max-width: 760px) {
   #toast { top: 0; bottom: auto; }
 }
+
+@media (min-height: 1080px) {
+  body, #app .nav button, #app .guide-digits button small, #app .instruction, #app .coach-bubble, #app .feedback, #app .hint-line,
+  #app .small, #app .coach-controls button, #app .slot-wrap label,
+  #app .trail-item, #app .step, #app .scene-progress, #app .relic-count,
+  body .primary, body .chapter-link, body .boulder, body .small, body #feedback,
+  body .boss-meter label, body .boss-tally, body .room-heading span,
+  body #code-form label, body .code-celebration div span { font-size: 18px; }
+}
