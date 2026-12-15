@@ -1,0 +1,16 @@
+{
+  "id": "example-hero",
+  "version": 1,
+  "status": "PROPOSED",
+  "masterReference": null,
+  "palette": [],
+  "proportions": "TBD",
+  "clothing": "TBD",
+  "facing": "left",
+  "pivot": {
+    "x": 64,
+    "y": 112
+  },
+  "forbiddenChanges": [],
+  "animations": []
+}

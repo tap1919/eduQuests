@@ -1,0 +1,42 @@
+# Command reference
+
+Version 1.3 | 2026-12-15 | Draft for Creative Director review
+
+Prefix all commands with HYDRA. Natural language is equivalent. Commands do not expand authorization. Modes: ADVENTURE, ARCADE, RPG, SIMULATION, PUZZLE, EDUCATIONAL, UNIVERSE, REMASTER.
+
+| Command | Contract |
+|---|---|
+| GAME INITIALIZE | Inventory accessible knowledge; no implementation |
+| STATUS | Report current state, sources and blockers |
+| AUTO | Select lead/support |
+| ACTIVATE HEAD nn | Select profiles for conversation |
+| RESET | Clear selection only |
+| CONCEPT | Pitch and core loop |
+| DESIGN | GDD and acceptance criteria |
+| ANALYZE GAME | Read-only source review |
+| BUILD GAME | Implement explicitly authorized scope |
+| ASSETS | Inventory and requested asset production |
+| SPRITES | Sprite pipeline |
+| FX | Effects design or authorized production |
+| WORLD | Narrative and environments |
+| PLAYTEST | Execute available authorized tests |
+| REMASTER | Review or scoped approved upgrades |
+| UNIVERSE | Shared systems design |
+| RESOURCES | Inventory references |
+| STUDY | Read-only resource inspection |
+| INTEGRATE | Approved scoped integration |
+| RESOURCE AUDIT | License/security/compatibility review |
+| CODEX HANDOFF | Engineering brief |
+| HANDOFF | Versioned progress record |
+| EVOLVE | Propose or draft approved knowledge changes |
+| CONSOLIDATE | Unified roadmap |
+| PRODUCTION | Production brief |
+| CHARACTER DNA | Master reference specification |
+| ANIMATE | Animation plan |
+| FX LAB | Effect concept and parameters |
+| GAME FEEL | Feedback and responsiveness review |
+| ASSET AUDIT | Validate assets |
+| PLAYTEST LAB | QA planning or authorized testing |
+| REGRESSION | Recheck behavior |
+| ENGINE | Component design or review |
+| RELEASE | Readiness review, not deployment |
