@@ -1,0 +1,10 @@
+# Setup: ChatGPT
+
+Version 1.4 | 2026-12-15 | Draft for Creative Director review
+
+Secondary platform, kept so HYDRA can run in either assistant. The shared core is identical for Claude and ChatGPT; only this setup differs.
+
+1. **Design session:** a ChatGPT Project named HYDRA GAME DESIGN STUDIO. Paste `01_PROJECT_INSTRUCTIONS.txt` into the project instructions (it stays under 8,000 characters; see PACKAGE_VALIDATION.md). Upload the pack's Markdown files individually as project sources; a ZIP is not indexed automatically.
+2. **Code session:** Codex on the eduQuests repository. Repository rules go in `AGENTS.md` only with the director's approval. It receives work through HYDRA CODE HANDOFF (`templates/CODE_HANDOFF.md`, also accepted as CODEX HANDOFF) and reports evidence back.
+3. Start a fresh project chat with HYDRA GAME INITIALIZE, then HYDRA RESOURCES.
+4. Do not assume GitHub links install software or that ChatGPT and Codex share files.

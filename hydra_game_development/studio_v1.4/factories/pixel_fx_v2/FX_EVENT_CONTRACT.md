@@ -1,0 +1,5 @@
+# FX event contract
+
+Version 1.4 | 2026-12-15 | Draft for Creative Director review
+
+Logic emits a resolved event with eventId, type, timeMs, sceneId, subjectId, optional position and outcome. FX/audio/UI subscribe without mutating gameplay state. Example: combat.hit.resolved → impact, cue, health display. Define coordinate space and units; deduplicate event IDs where needed; unsubscribe and clear on scene exit. Sound: user gesture unlock, mute/volume, avoid excessive overlap, provide visible equivalent and license record. No audio or FX should determine scoring.

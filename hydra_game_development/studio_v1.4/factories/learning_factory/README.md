@@ -1,0 +1,5 @@
+# Learning Factory
+
+Version 1.4 | 2026-12-15 | Draft for Creative Director review
+
+Objective → model → guided practice → independent application → feedback → mastery evidence. Use education standard and scroll contract; independent answer validation. This is a documented workflow, not installed software.
