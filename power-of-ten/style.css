@@ -13,3 +13,38 @@
 .chart-dialog{width:min(1200px,96vw);max-width:1200px;padding:20px}.chart-dialog h2{font:30px 'VT323',monospace;color:var(--gold);margin-bottom:15px}.guide-art{display:block;width:100%;height:auto;image-rendering:pixelated;border:1px solid #a47a3e}.guide-explore{margin-top:22px}.guide-explore h3{font-size:18px;margin-bottom:6px}.guide-digits{display:flex;align-items:stretch;gap:7px;overflow-x:auto;padding:5px 3px 10px}.guide-digits button{flex:1;padding:12px 6px;min-width:95px;background:#223c42;border-color:#8d7448}.guide-digits button small{display:block;font-size:10px;color:var(--muted)}.guide-digits button strong{display:block;font:36px 'VT323',monospace;color:var(--gold)}.guide-digits button.selected{border:2px solid var(--teal);background:#254c48}.guide-decimal{align-self:center;font:50px 'VT323',monospace;color:var(--teal)}@media(max-width:760px){.chart-dialog{padding:12px}.guide-digits button{min-width:85px}.nav{flex-wrap:wrap}}
 .ten-portrait{width:48px;flex:0 0 48px;aspect-ratio:192/298;background:url('assets/archive-characters.png') 8.09% 95.93% / 923.96% 297.65% no-repeat}.scroll-invite{margin:0 0 14px}.walkthrough-dialog{width:min(1200px,96vw);max-width:1200px;padding:16px}.walkthrough-frame{display:block;width:100%;height:min(68vh,760px);border:1px solid #8b653c;background:#0c171e}
 .chapter-link{display:inline-block;color:var(--teal);font-weight:700;margin-top:8px;text-underline-offset:4px}.chapter-link:focus-visible,.chapter-back:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+
+/* Keep the cover action inside the available vertical space. */
+.cover { max-width: min(1440px, calc((100vh - 112px) * 1.77)); margin: 12px auto; }
+@media (min-width: 761px) {
+  #app header { height: 56px; }
+  .layout { min-height: calc(100vh - 56px); }
+  .layout main, .layout aside { padding: 12px 16px; }
+  .chapter-head, .quest h2, .quest .instruction { margin: 0 0 6px; }
+  .chapter-head h1 { margin: 0; font-size: 26px; }
+  .quest { margin-top: 10px; }
+  .layout .coach-bubble { margin-top: 8px; min-height: 0; padding: 10px; line-height: 1.4; }
+  .coach-controls, .trail { gap: 6px; }
+  .layout .sidebar-label { margin: 14px 0 8px; }
+  .layout .scene { max-height: clamp(86px, calc(100vh - 500px), 32vh); }
+  #world { max-height: inherit; object-fit: cover; }
+  #activity:has(#tens) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 5px 12px;
+  }
+  #activity:has(#tens) > * { margin: 0; }
+  #activity .scroll-invite { grid-column: 1 / -1; }
+  #activity:has(#tens) .console { grid-row: 2 / span 3; padding: 8px; }
+  #new-value { width: 5em; padding: 6px; }
+  #activity .scaling-lights { gap: 4px; }
+  #activity .scaling-lights span { width: 8px; height: 8px; }
+  #response .feedback { padding: 8px 12px; margin-top: 8px; line-height: 1.35; }
+  #actions { margin-top: 8px; }
+  #toast { left: auto; right: 12px; bottom: 12px; transform: none; width: 222px; padding: 10px; }
+}
+@media (max-width: 760px) {
+  #toast { top: 0; bottom: auto; }
+}
