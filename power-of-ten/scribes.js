@@ -9,6 +9,7 @@ let codeIndex = 0;
 const maxTorches = 3;
 let torches = maxTorches;
 let activeCode;
+let misses = 0;
 let accepting = false;
 const doorBounds = [
   [68.5,26,14.8,57], [68.8,26,14.5,57], [68,27,16,56],
@@ -46,6 +47,7 @@ function openRoom() {
 }
 
 function nextCode() {
+  misses = 0;
   const pool = roomIndex + ':' + codeIndex;
   const sequence = Number.isSafeInteger(dealt[pool]) && dealt[pool] >= 0 ? dealt[pool] : 0;
   activeCode = scribeCode(roomIndex, codeIndex, sequence);
@@ -101,18 +103,47 @@ function checkCode(event) {
   const standard = activeCode.whole.toLocaleString('en-US') + (activeCode.fraction ? '.' + activeCode.fraction : '');
 
   if (!correct) {
-    torches--;
-    setTorches();
-    const explanation = 'The correct code was ' + standard + '.';
+    misses++;
+    if (misses === 1) {
+      torches--;
+      setTorches();
+    }
+    if (misses < 3) {
+      const digits = String(activeCode.whole).length;
+      const hint = activeCode.fraction
+        ? 'Write ' + digits + ' whole-number digits. After the point use ' + activeCode.fraction.length + ' places, including any leading zeros.'
+        : 'Use ' + digits + ' digits. Start with ' + String(activeCode.whole)[0] + ' on the left and fill empty places with zeros.';
+      byId('feedback').textContent = misses === 1
+        ? 'TEN: One torch used. Separate the place-value groups and look for empty places. Try the same code again.'
+        : 'TEN: ' + hint + ' Try once more.';
+      input.disabled = false;
+      byId('code-form').querySelector('button').disabled = false;
+      byId('hint').disabled = false;
+      accepting = true;
+      input.select();
+      return;
+    }
+    const groups = activeCode.whole.toLocaleString('en-US');
+    const terms = [...String(activeCode.whole)]
+      .map((digit, i, digits) => Number(digit) * 10 ** (digits.length - i - 1))
+      .filter(Boolean).map(term => term.toLocaleString('en-US'));
+    const explanation = terms.join(' + ') + ' = ' + groups + (activeCode.fraction
+      ? '. Write ' + Number(activeCode.fraction) + ' ' + fractionalPlaces[activeCode.fraction.length] +
+        ' in ' + activeCode.fraction.length + ' decimal places to get ' + standard
+      : '. Each comma separates groups of three digits, counting from the right') + '.';
     if (!torches) {
-      showResult('The torches went out', explanation + ' Start from the first chamber with three torches and new inscriptions.', false, false);
+      showResult('The torches went out', explanation + ' Start again with three torches.', false, false);
     } else {
-      byId('feedback').textContent = 'TEN: One torch went out. ' + explanation + ' ' + torches + (torches === 1 ? ' torch remains.' : ' torches remain.');
+      byId('feedback').textContent = 'TEN: ' + explanation;
       prepareNext('Try a fresh code →', nextCode);
     }
     return;
   }
 
+  if (!torches && codeIndex < 4) {
+    showResult('The torches went out', 'Your correction is right. Start again with three torches.', false, false);
+    return;
+  }
   codeIndex++;
   if (codeIndex < 5) {
     celebrateCode(standard);
