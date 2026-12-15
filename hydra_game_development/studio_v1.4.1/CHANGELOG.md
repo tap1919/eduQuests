@@ -2,7 +2,13 @@
 
 Version 1.4.1 | 2026-12-15 | Published on setup/initial-import (D13)
 
-v1.4.1 (published, 2026-12-15): documentation-only administrative cleanup authorized by the director (D13). `../studio_v1.4/` kept unchanged as the historical version.
+v1.4.1 final configuration (published, 2026-12-15, revises the first v1.4.1 commit aa9c2bf in place; earlier state stays in git history):
+- Decisions approved by the director: D02, D04, D05 (design direction only), D09; new D14 technical-standard rulings, D15 operating modes (Design, Engineering, Hybrid), D16 platform sync, D17 architecture freeze.
+- 01_PROJECT_INSTRUCTIONS adds MODES, pilot order, D05/D09/D14 notes and the freeze; 02_STUDIO_CONTROLLER, 04_COMMANDS, SETUP_CLAUDE and SETUP_CHATGPT describe Hybrid Mode; PERFORMANCE_BUDGETS, DEVICE_TEST_MATRIX and EDUCATION carry the D14 rulings; ROADMAP status updated.
+- Root AGENTS.md and CLAUDE.md now reference v1.4.1, with shared, Codex-only and Claude-only sections (INSTRUCTION_UPDATES.md records the change).
+- MANIFEST.sha256 and PACKAGE_VALIDATION.md regenerated. No game, template, factory playbook, specialist profile, lesson or universe file changed.
+
+v1.4.1 (published, 2026-12-15, commit aa9c2bf): documentation-only administrative cleanup authorized by the director (D13). `../studio_v1.4/` kept unchanged as the historical version.
 - Status labels: file headers now read "Version 1.4.1 | Published on setup/initial-import (D13)" instead of "Draft for Creative Director review".
 - Decisions: D03 (v1.3 publication) recorded as APPROVED with evidence; new D11 (v1.4 publication, PR 3), D12 (AGENTS.md and CLAUDE.md), D13 (this update). D09 learning defaults left PROPOSED and listed for director review with D02, D04, D05 and the unvalidated thresholds.
 - Routing: 00_START_HERE, 01_PROJECT_INSTRUCTIONS, SETUP_CLAUDE, SETUP_CHATGPT, README, ROADMAP and BASELINE_CROSSWALK point to `studio_v1.4.1/` and record publication.

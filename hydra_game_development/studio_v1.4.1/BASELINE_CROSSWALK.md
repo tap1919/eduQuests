@@ -21,4 +21,4 @@ Baseline contents were retrieved in prior initialization. This is a consolidated
 
 v1.4 keeps the v1.3 structure unchanged and adds SETUP_CLAUDE.md, SETUP_CHATGPT.md and LESSONS.md; templates/CODEX_HANDOFF.md became templates/CODE_HANDOFF.md. Preserve `studio_v1.3/` as the previous version.
 
-v1.4.1 keeps the v1.4 structure and content; only status labels, decision records, routing paths, changelog, validation and INSTRUCTION_UPDATES.md changed. Preserve `studio_v1.4/` as the previous version.
+v1.4.1 keeps the v1.4 structure and content; only status labels, decision records, routing paths, operating modes, the architecture freeze, the D14 threshold notes, changelog, validation and INSTRUCTION_UPDATES.md changed. Preserve `studio_v1.4/` as the previous version.

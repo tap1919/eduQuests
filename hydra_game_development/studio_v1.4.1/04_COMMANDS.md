@@ -41,4 +41,4 @@ Prefix all commands with HYDRA. Natural language is equivalent. Commands do not 
 | ENGINE | Component design or review |
 | RELEASE | Readiness review, not deployment |
 
-PLAYTEST and PLAYTEST LAB use the viewport set and baseline in playtest_lab/. CODE HANDOFF goes from the design session to the code session for your platform (SETUP_CLAUDE.md or SETUP_CHATGPT.md).
+PLAYTEST and PLAYTEST LAB use the viewport set and baseline in playtest_lab/. CODE HANDOFF goes from the design session to the code session for your platform (SETUP_CLAUDE.md or SETUP_CHATGPT.md); in Hybrid Mode (D15) the same session still writes it before engineering. Modes are chosen in natural language; no new commands (D17).

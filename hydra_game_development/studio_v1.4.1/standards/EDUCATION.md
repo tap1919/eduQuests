@@ -14,6 +14,6 @@ Keep a slip catalogue per item type: the common wrong answers and what each reve
 ## Generated questions
 Verify every answer with exact arithmetic over thousands of samples; check distractors are plausible and distinct; run a pattern audit (shortcuts such as "shortest number wins" or "always pick B" must not beat chance). Vary positions and forms.
 ## Review and mastery
-Track accuracy per skill; feed review from the weakest skills, not only the newest. Ranks and belts need recent mastery per skill (example: 8 of the last 10 correct; tune per game). Offer a session summary: practised skills, accuracy, what to practise next. Timed assessments offer pause and an extra-time or untimed setting.
+Track accuracy per skill; feed review from the weakest skills, not only the newest. Ranks and belts need recent mastery per skill (example: 8 of the last 10 correct; a proposed threshold to validate in playtesting, D14; tune per game). Offer a session summary: practised skills, accuracy, what to practise next. Timed assessments offer pause and an extra-time or untimed setting.
 ## Shared classroom devices
 Removing or resetting another student's record needs a teacher PIN or similar. Offer printable or CSV progress export rather than any upload.
