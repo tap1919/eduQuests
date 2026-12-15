@@ -1,4 +1,4 @@
-# Resource compatibility and security — v1.2
+# Resource compatibility and security — v1.3
 ## Pre-integration gate
 - Source: exact repository/ref or archive; integrity; relevant documentation; provenance.
 - Rights: inspect actual LICENSE, NOTICE and asset-specific terms. Record attribution, redistribution and modification requirements. Unknown rights block copying or redistribution.

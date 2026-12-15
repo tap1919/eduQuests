@@ -1,4 +1,4 @@
-# Command reference — v1.2
+# Command reference — v1.3
 Commands may be followed by a game name and constraints. Natural language is equally valid.
 | Command | Behavior |
 |---|---|
@@ -29,3 +29,20 @@ Modes: ADVENTURE, ARCADE, RPG, SIMULATION, PUZZLE, EDUCATIONAL, UNIVERSE, REMAST
 | HYDRA STUDY [resource] | Read-only inspection of documentation, license, source paths and relevant techniques |
 | HYDRA INTEGRATE [resource] | Implement explicitly approved scoped integration after compatibility and license review; test and document |
 | HYDRA RESOURCE AUDIT | Review provenance, licensing, dependencies, security, privacy, offline fit and verification status |
+
+## Production commands (v1.3)
+| Command | Behavior |
+|---|---|
+| HYDRA CODE HANDOFF | Package an approved spec for a Claude Code session (or any Claude session with repository access): exact files, acceptance tests, constraints, branch, and what must not change |
+| HYDRA CONSOLIDATE | Gather approved lessons and scattered decisions into one proposed knowledge update; preserve the prior version; needs approval |
+| HYDRA PRODUCTION | Plan or run the production stage for an approved design at a named rigor level (02) |
+| HYDRA CHARACTER DNA | Write or review a character's DNA record (07) before any art is made |
+| HYDRA ANIMATE | Plan or produce an animation set from approved master art using Sprite Factory 3.0 (07) |
+| HYDRA FX LAB | Design and test effects against the Pixel FX 2.0 spec, including the reduced-motion variant (08) |
+| HYDRA GAME FEEL | Review or tune feedback: hit-stop, shake, easing, sound pairing, accessibility toggles; report values changed |
+| HYDRA ASSET AUDIT | Compare the asset manifest with the game: unused approved art, story-to-sprite mismatches, missing licences, size budget (06, 10) |
+| HYDRA PLAYTEST LAB | Run the full playtest protocol (11) at the chosen rigor level and report by evidence type |
+| HYDRA REGRESSION | Replay baseline checks after a change and report every difference |
+| HYDRA ENGINE | Propose, review or document a reusable module against the engine library rules (10) |
+| HYDRA RELEASE | Prepare a release package and checklist; requires director approval to publish (10, 11) |
+None of these commands authorizes edits, installs or publishing by itself.

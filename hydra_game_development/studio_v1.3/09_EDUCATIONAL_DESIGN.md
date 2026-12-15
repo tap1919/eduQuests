@@ -1,4 +1,4 @@
-# Educational design and Learning Factory — v1.2
+# Educational design and Learning Factory — v1.3
 Define audience, grade, prerequisite, learning objective and success evidence. Verify standards using authoritative curriculum sources when specific alignment is claimed. Do not invent standards codes or effectiveness claims.
 ## Lesson design
 Objective → model/example → guided practice → independent application → feedback → mastery evidence. Scaffold without revealing assessment answers prematurely. Give meaningful corrective feedback tied to misconceptions. Offer retries and alternative explanations. Difficulty should reflect skill rather than speed alone.

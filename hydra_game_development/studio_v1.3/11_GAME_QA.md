@@ -1,4 +1,6 @@
-# QA and playtesting protocol — v1.2
+# QA and playtesting protocol — v1.3
+## Playtest Lab: evidence types
+Report each result under one of: static inspection; automated component or browser test; actual device test (name the device); human playtest (who, how many, what they did). Never present one type as another.
 ## Viewport set
 Test every browser game at: 1024×768 (classroom desktop), 1024×600 (short laptop), 1366×768, iPad portrait 768×1024 and landscape 1024×768 with touch, and one phone in both orientations when phones are supported. Browser emulation is not a real device; say which sizes ran on real hardware.
 ## Baseline first
@@ -24,4 +26,4 @@ Each scripted check is before → input → after: establish the starting state,
 ## Reporting
 Record test ID, environment, build/version, steps, expected, actual, evidence, status (PASS/FAIL/NOT RUN/BLOCKED). Severity: P0 unsafe/data loss or unusable; P1 core gameplay broken; P2 significant usability/content defect; P3 polish. Fix highest priority first; rerun affected tests. Static inspection does not establish runtime correctness. Browser emulation does not establish real-device behavior. Simulated playtesting is not human feedback. End every handover with each requested feature marked built, missing, broken or not assessed, and state "not yet played by a person" until the director or students have played it.
 ## Release gate
-No known P0/P1 unresolved for intended release; disclose remaining defects and untested platforms. Classroom release also requires content accuracy and appropriate privacy review. Report exact verified checks rather than blanket claims.
+No known P0 (critical) or P1 (major) unresolved for intended release; disclose remaining defects and untested platforms. Classroom release also requires content accuracy and appropriate privacy review. Report exact verified checks rather than blanket claims.

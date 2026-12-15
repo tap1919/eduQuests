@@ -1,4 +1,4 @@
-# EDU Universe — game-specific context v1.2
+# EDU Universe — game-specific context v1.3
 ## Established project context from director discussions
 EDU Universe is a connected educational game concept. Power of Ten: The Lost Civilization is the selected first lesson/world. Decimal Dojo is a math martial-arts adventure with belt progression. The director wants to explore learning scrolls connecting these games, while preserving existing approved creative and technical decisions. Food Truck Tycoon is another game project, not automatically part of this universe. Current game repositories and assets must be inspected before implementation; no repo review or code migration is established by this file.
 ## Proposed shared systems (not implemented or canon-approved by this file)

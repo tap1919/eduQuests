@@ -1,4 +1,4 @@
-# HYDRA external resource registry — v1.2
+# HYDRA external resource registry — v1.3
 Inspected read-only on 2026-12-15 from the director's archives. Nothing was installed or run. Full study: Claude Doc "HYDRA external resources study". Capabilities below were seen in each resource's own docs or code; none has yet been tested on a HYDRA game.
 
 | ID | Resource | Version / licence | Status | Lead heads | Decision |
@@ -20,6 +20,6 @@ Inspected read-only on 2026-12-15 from the director's archives. Nothing was inst
 ## Registry record (for new resources)
 Resource ID; exact source URL or file; archive hash or commit/tag; author; license and attribution; inspected paths; candidate techniques; supported platforms; dependencies and permissions; security/privacy/offline fit; integration decision; test evidence; last reviewed date.
 ## Internal reference
-The studio knowledge lives in tap1919/eduQuests, folder hydra_game_development/studio_v1.2. The director also maintains game projects; inspect their actual locations and source before making changes.
+The studio knowledge lives in tap1919/eduQuests, folder hydra_game_development/studio_v1.3. The director also maintains game projects; inspect their actual locations and source before making changes.
 ## Status lifecycle
 REGISTERED → INSPECTED → PROPOSED → APPROVED → INTEGRATED → VERIFIED. Mark BLOCKED or REJECTED with reasons. A resource reference is not an installed tool. Re-inspect when a new version is supplied.

@@ -1,4 +1,6 @@
-# Sprite Factory — production playbook — v1.2
+# Sprite Factory — production playbook — v1.3
+## Character DNA (Sprite Factory 3.0)
+Before any new art, each character has one DNA record, kept with the game's asset manifest: character ID and name; role and personality in a line; silhouette and proportions (head-to-body ratio, height in cells); palette with hex values; signature features that must always appear; outfit and props; default facing; approved master reference image and its path; do and don't list (for example "scarf always red", "never show the face uncovered"). Every new sheet is checked against the DNA and the master reference. Static single-image sheets remain supported.
 ## Input brief
 Character ID, role, style reference, target game size, sheet dimensions, rows/columns, action list, facing, frame duration, pivot, background/alpha, file naming. Use existing approved assets as reference when accessible. If no format specified, choose a reversible format and label it proposed.
 ## Workflow

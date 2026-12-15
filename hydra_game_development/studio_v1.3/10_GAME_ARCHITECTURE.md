@@ -1,7 +1,9 @@
-# Game architecture and proposed engine library — v1.2
+# Game architecture and proposed engine library — v1.3
 ## Platform choices
 HTML5/JS: static offline-capable builds when feasible; use local assets, relative paths and avoid external CDN dependencies for offline deployment. This includes web fonts: no Google Fonts or other font CDNs; embed fonts locally after checking their licence, or use system fonts. Verify with a network-request check (11).
 Single-file HTML games: set a size budget (aim under 5 MB; flag anything over 8 MB for older tablets). Load large media such as lesson videos on demand instead of decoding everything at start. Record the file size in each handoff. Python/Pygame: document Python and dependency versions, run command and platform assumptions. Scratch: use native sprites, broadcasts and variables; document project constraints. Choose platform per brief, not by defaulting to a universal engine.
+## Engine library rules
+Prefer small verified modules; never require an engine migration. A module becomes "reusable" only after independent tests and use in two distinct games or contexts; until then it is a game-specific module. Each module records interface, version, dependencies, error behavior, tests and rollback.
 ## Module contract catalog (specification only)
 | Module | Proposed interface | Acceptance checks |
 |---|---|---|

@@ -1,6 +1,12 @@
-# Pixel FX — effects production playbook — v1.2
+# Pixel FX — effects production playbook — v1.3
 ## Scope
 Impact bursts, slash arcs, dust, magic, particles, explosions, healing, UI reward cues and environmental effects. Match game art rather than applying effects indiscriminately.
+## Pixel FX 2.0 principles
+- Event-driven: gameplay events spawn effects; effects never decide outcomes.
+- Contact synchronization: the impact frame of an effect lines up with the gameplay contact (hit, answer judged, belt earned), not with when the animation happened to start.
+- Cleanup: every effect ends or is removed on scene change; nothing lingers off screen.
+- Bounded load: cap simultaneous effects and particles per effect and per screen; drop the oldest rather than slow the game.
+- Reduced motion: a calm variant that keeps the message (below).
 ## Effect specification
 ID, trigger, anchor, draw layer, duration, frame grid or procedural parameters, blend mode, scale, color, max simultaneous instances, cleanup rule, reduced-motion variant. Effects never determine damage; gameplay events trigger effects.
 ## Workflow
