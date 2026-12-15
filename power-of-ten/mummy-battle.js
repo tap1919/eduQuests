@@ -133,7 +133,7 @@ function showResults() {
   byId('score').textContent = correctCount + ' / ' + questions.length + ' correct · ' + Math.round(correctCount / questions.length * 100) + '%';
   byId('result-copy').textContent = victory ? 'You earned the Guardian of Ten seal.' : 'Land at least 16 hits to win. Review your answers and try another battle.';
   if (victory) {
-    try { localStorage.setItem('power-of-ten-guardian-of-ten','earned'); } catch {}
+    progress('power-of-ten-guardian-of-ten','earned');
   }
   byId('skill-scores').replaceChildren(...skills.map((skill, skillIndex) => {
     const total = questions.filter(question => question.skill === skillIndex).length;
@@ -163,3 +163,19 @@ byId('next').onclick = () => {
   if (index === questions.length) showResults();
   else showQuestion();
 };
+
+// Gameplay state stays in memory when the browser denies persistence.
+function progress(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    if (!document.getElementById('save-note')) {
+      const note = document.createElement('p');
+      note.id = 'save-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Progress can’t be saved on this device right now.';
+      document.body.prepend(note);
+    }
+    return null;
+  }
+}

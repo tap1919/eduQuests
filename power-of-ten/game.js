@@ -4,9 +4,10 @@ const KEY='power-of-ten-ch1-v1';
 const glossary={subtle:'Faint or difficult to notice.',stifle:'To hold back a sound or feeling.',symmetrical:'Having matching parts on opposite sides.',sincere:'Honest and truly meant.',synthesize:'To combine parts to create a whole.'};
 const names=['Desert discovery','Power of ten','Build the code','Scan a digit','Separate the power','Empty places','Decimal bridge','The final seal'];
 const defaults={stage:-1,story:0,solved:[],crystals:0,badges:[],color:'turquoise',sound:false,complete:false};
-let state;try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'null')};if(!Array.isArray(state.solved)||state.stage>8)throw Error();}catch{state={...defaults};}
+let state = {...defaults, ...progress(KEY)};
+if (!Array.isArray(state.solved) || state.stage > 8) state = {...defaults};
 let tiles=[],selected=null,scan=null,scaled=false,feedback='',correct=false,hints=0,coach='',audioCtx;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}
+function save(){progress(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function word(w){return `<button class="word" data-word="${w}">${w}</button>`;}
 const story=[()=>`The first sign that something is wrong is the sand. It is moving uphill. You follow the streams toward a buried doorway. A ${word('subtle')} vibration travels through your tablet.`,()=>`The ground opens! You slide into a chamber and land beside two bronze feet. “Oh, excellent,” says a small robot. “You’re alive. That improves our chances considerably.” You ${word('stifle')} a nervous laugh.`,()=>`“I am TEN, keeper of the Grand Archive.” Two ${word('symmetrical')} doors tower behind him. Beyond them lies a lost city, its pyramids and stepped temples silent in the dark.`,()=>`“The city’s numbers have scattered,” TEN says. “We must learn their values, then ${word('synthesize')} the pieces into whole numbers again.” His voice sounds surprisingly ${word('sincere')}. Your tablet lights up. Your training begins.`];
@@ -45,7 +46,7 @@ if(state.stage===4){ok=expandedValid(document.getElementById('expanded').value,[
 if(state.stage===5){ok=tiles.length===6&&tiles.every((n,i)=>n===[4,0,0,5,0,8][i]);msg='Check the whole-number part and the decimal part separately. Zero holds empty hundreds, tens, and tenths. Eight hundredths belongs two places after the decimal.';}
 if(state.stage===6){ok=expandedValid(document.getElementById('expanded').value,[40,2,.06]);msg='Check the 6 carefully. There are zero tenths and six hundredths. Write three nonzero digit values joined by + signs.';}
 if(state.stage===7){ok=numberInput(document.getElementById('standard').value)===307.05&&numberInput(document.getElementById('value').value)===.05;msg='Separate the words at “and.” Build three hundred seven first. Then add five hundredths, preserving the empty tenths place.';}
-if(ok){const success={2:'246 restored: 2 hundreds + 4 tens + 6 ones. The navigation system is online!',3:'Digit: 4. Place: tens. Value: 40. You can tell the difference between a digit, its place, and its value.',4:'246 = 200 + 40 + 6. Three separate values now power one complete number.',5:'4,005.08 restored. The zeros keep the 4, 5, and 8 in their correct places.',6:'42.06 = 40 + 2 + 0.06. Six hundredths lights the final section of the bridge.',7:'307.05 is correct, and the 5 is worth 0.05. The archive recognizes its new keeper!'};if(state.stage===7){try{localStorage.setItem(KEY+'-reflection',document.getElementById('explain').value);}catch{}}win(success[state.stage]);}else{feedback=msg;correct=false;showFeedback(msg,false);setCoach(msg);}}
+if(ok){const success={2:'246 restored: 2 hundreds + 4 tens + 6 ones. The navigation system is online!',3:'Digit: 4. Place: tens. Value: 40. You can tell the difference between a digit, its place, and its value.',4:'246 = 200 + 40 + 6. Three separate values now power one complete number.',5:'4,005.08 restored. The zeros keep the 4, 5, and 8 in their correct places.',6:'42.06 = 40 + 2 + 0.06. Six hundredths lights the final section of the bridge.',7:'307.05 is correct, and the 5 is worth 0.05. The archive recognizes its new keeper!'};if(state.stage===7){progress(KEY+'-reflection',document.getElementById('explain').value);}win(success[state.stage]);}else{feedback=msg;correct=false;showFeedback(msg,false);setCoach(msg);}}
 function showFeedback(msg,success){document.getElementById('response').innerHTML=`<div class="feedback ${success?'success':''}">${success?'✦ ':''}${esc(msg)}</div>`;}
 function win(msg){if(correct)return;correct=true;feedback=msg;const fresh=!state.solved.includes(state.stage);if(fresh){state.solved.push(state.stage);state.crystals+=20;let badge=state.stage===1?'Power Finder':state.stage===4?'Number Architect':state.stage===6?'Decimal Pathfinder':state.stage===7?'Keeper of the First Seal':null;if(badge&&!state.badges.includes(badge))state.badges.push(badge);save();toast(badge?`✦ ${badge} unlocked · +20 shards`:'+20 shards · A system awakens');celebrate();chime();}showFeedback(msg,true);setCoach(state.stage===7?'You restored the first seal. You earned it by understanding the places—even the empty ones.':'System restored! Your understanding is bringing the archive back to life.');lockActivity();drawWorld();document.querySelector('.scene-progress').textContent=`${state.solved.length} / 7 systems restored`;document.querySelector('.relic-count').textContent=`◆ ${state.crystals} shards`;document.querySelector('aside').outerHTML=sidebar();bindSide();}
 function lockActivity(){document.getElementById('activity').querySelectorAll('button,input,select').forEach(x=>x.disabled=true);document.getElementById('actions').innerHTML=`<button class="primary" id="next">${state.stage===7?'Enter the archive →':'Continue expedition →'}</button>`;document.getElementById('next').onclick=advance;}
@@ -156,3 +157,26 @@ function drawArchiveLights(context, restored) {
   context.restore();
 }
 applyColor();title();
+
+// Gameplay state stays in memory when the browser denies persistence.
+function progress(key, value) {
+  try {
+    if (value === undefined) {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return {};
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid save');
+      return data;
+    }
+    localStorage.setItem(key, value);
+  } catch {
+    if (!document.getElementById('save-note')) {
+      const note = document.createElement('p');
+      note.id = 'save-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Progress can’t be saved on this device right now.';
+      document.body.prepend(note);
+    }
+    return null;
+  }
+}

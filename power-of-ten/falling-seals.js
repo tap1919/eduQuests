@@ -35,7 +35,7 @@ function showBrief() {
   find('brief').hidden = false;
   find('challenge').hidden = true;
   find('result').hidden = true;
-  find('earned').hidden = !localStorage.getItem(badgeKey);
+  find('earned').hidden = progress(badgeKey) !== 'earned';
 }
 
 function startRun() {
@@ -150,7 +150,7 @@ function answer(lane) {
 }
 
 function finishRun() {
-  localStorage.setItem(badgeKey, 'earned');
+  progress(badgeKey, 'earned');
   find('challenge').hidden = true;
   find('result').hidden = false;
   find('result-summary').textContent = '10 seals cleared · Best streak: ' + best + ' · Retries: ' + misses;
@@ -168,3 +168,20 @@ find('replay').onclick = () => {
   find('begin').focus();
 };
 showBrief();
+
+// Gameplay state stays in memory when the browser denies persistence.
+function progress(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, value);
+  } catch {
+    if (!document.getElementById('save-note')) {
+      const note = document.createElement('p');
+      note.id = 'save-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Progress can’t be saved on this device right now.';
+      document.body.prepend(note);
+    }
+    return null;
+  }
+}

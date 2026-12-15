@@ -2,12 +2,7 @@
 
 const byId = id => document.getElementById(id);
 const deckKey = 'power-of-ten-scribe-deck-v1';
-let dealt;
-try {
-  dealt = JSON.parse(localStorage.getItem(deckKey)) || {};
-} catch {
-  dealt = {};
-}
+const dealt = progress(deckKey) || {};
 
 let roomIndex = 0;
 let codeIndex = 0;
@@ -60,7 +55,7 @@ function nextCode() {
     return;
   }
   dealt[pool] = sequence + 1;
-  localStorage.setItem(deckKey, JSON.stringify(dealt));
+  progress(deckKey, JSON.stringify(dealt));
   byId('progress').textContent = (roomIndex < 5 ? 'Chamber ' + (roomIndex + 1) + ' of 5' : 'Secret chamber') + ' · Code ' + (codeIndex + 1) + ' of 5';
   byId('puzzle').hidden = false;
   byId('words').textContent = activeCode.words;
@@ -137,10 +132,10 @@ function checkCode(event) {
     (restoredTorch ? 'One torch restored. You now have ' + torches + ' torches.' : 'Your torches are already full.');
   prepareNext(roomIndex >= 4 ? 'Collect your seal →' : 'Enter the next chamber →', () => {
     if (roomIndex === 4) {
-      localStorage.setItem('power-of-ten-master-scribe', 'earned');
+      progress('power-of-ten-master-scribe', 'earned');
       showResult('Master Scribe seal earned', 'You opened five chambers and solved codes into the billions.', true, true);
     } else if (roomIndex === 5) {
-      localStorage.setItem('power-of-ten-secret-scribe', 'earned');
+      progress('power-of-ten-secret-scribe', 'earned');
       showResult('Secret chamber cleared', 'You solved five more codes with billions and decimals.', true, false);
     } else {
       roomIndex++;
@@ -195,3 +190,26 @@ byId('secret').onclick = () => {
   codeIndex = 0;
   openRoom();
 };
+
+// Gameplay state stays in memory when the browser denies persistence.
+function progress(key, value) {
+  try {
+    if (value === undefined) {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return {};
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid save');
+      return data;
+    }
+    localStorage.setItem(key, value);
+  } catch {
+    if (!document.getElementById('save-note')) {
+      const note = document.createElement('p');
+      note.id = 'save-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Progress can’t be saved on this device right now.';
+      document.body.prepend(note);
+    }
+    return null;
+  }
+}

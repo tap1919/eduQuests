@@ -415,7 +415,7 @@ element('resume').onclick = () => {
 function finish() {
   running = false;
   clearControls();
-  try { localStorage.setItem('power-of-ten-crystal-pathfinder','earned'); } catch {}
+  progress('power-of-ten-crystal-pathfinder','earned');
   element('play').hidden = true;
   element('finish').hidden = false;
   element('run-summary').textContent = '6 rounding crystals lit · ' + spills + (spills === 1 ? ' poison hit' : ' poison hits');
@@ -454,3 +454,19 @@ for (const [id,direction] of [['move-left',-1],['move-right',1]]) {
 element('jump').onclick = () => { jumpRequested = true; };
 element('begin').onclick = start;
 element('replay').onclick = start;
+
+// Gameplay state stays in memory when the browser denies persistence.
+function progress(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    if (!document.getElementById('save-note')) {
+      const note = document.createElement('p');
+      note.id = 'save-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Progress can’t be saved on this device right now.';
+      document.body.prepend(note);
+    }
+    return null;
+  }
+}
