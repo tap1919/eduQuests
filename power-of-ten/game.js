@@ -4,9 +4,25 @@ const KEY='power-of-ten-ch1-v1';
 const glossary={subtle:'Faint or difficult to notice.',stifle:'To hold back a sound or feeling.',symmetrical:'Having matching parts on opposite sides.',sincere:'Honest and truly meant.',synthesize:'To combine parts to create a whole.'};
 const names=['Desert discovery','Power of ten','Build the code','Scan a digit','Separate the power','Empty places','Decimal bridge','The final seal'];
 const defaults={stage:-1,story:0,solved:[],crystals:0,badges:[],color:'turquoise',sound:false,complete:false};
-let state;try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'null')};if(!Array.isArray(state.solved)||state.stage>8)throw Error();}catch{state={...defaults};}
+function restoreState(saved) {
+  const result = {...defaults, solved: [], badges: []};
+  if (!saved) return result;
+  const inRange = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+  if (inRange(saved.stage, -1, 8)) result.stage = saved.stage;
+  if (inRange(saved.story, 0, 3)) result.story = saved.story;
+  if (inRange(saved.crystals, 0, 140)) result.crystals = saved.crystals;
+  if (Array.isArray(saved.solved) && saved.solved.every(n => inRange(n, 1, 7))) result.solved = saved.solved;
+  const known = ['Power Finder', 'Number Architect', 'Decimal Pathfinder', 'Keeper of the First Seal'];
+  if (Array.isArray(saved.badges) && saved.badges.every(b => known.includes(b))) result.badges = saved.badges;
+  if (['turquoise', 'amber'].includes(saved.color)) result.color = saved.color;
+  for (const key of ['sound', 'complete']) {
+    if (typeof saved[key] === 'boolean') result[key] = saved[key];
+  }
+  return result;
+}
+let state = restoreState(progress(KEY));
 let tiles=[],selected=null,scan=null,scaled=false,feedback='',correct=false,hints=0,coach='',audioCtx;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}
+function save(){progress(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function word(w){return `<button class="word" data-word="${w}">${w}</button>`;}
 const story=[()=>`The first sign that something is wrong is the sand. It is moving uphill. You follow the streams toward a buried doorway. A ${word('subtle')} vibration travels through your tablet.`,()=>`The ground opens! You slide into a chamber and land beside two bronze feet. “Oh, excellent,” says a small robot. “You’re alive. That improves our chances considerably.” You ${word('stifle')} a nervous laugh.`,()=>`“I am TEN, keeper of the Grand Archive.” Two ${word('symmetrical')} doors tower behind him. Beyond them lies a lost city, its pyramids and stepped temples silent in the dark.`,()=>`“The city’s numbers have scattered,” TEN says. “We must learn their values, then ${word('synthesize')} the pieces into whole numbers again.” His voice sounds surprisingly ${word('sincere')}. Your tablet lights up. Your training begins.`];
@@ -29,7 +45,12 @@ function advance(){state.stage++;resetTask();save();shell();document.querySelect
 function slots(labels){return `<div class="console">${labels.map((l,i)=>`${l==='Tenths'?'<span class="dot" aria-label="decimal point">.</span>':''}<div class="slot-wrap"><label>${l}</label><button class="slot ${tiles[i]!==undefined?'filled':''}" data-slot="${i}" aria-label="${l}: ${tiles[i]??'empty'}">${tiles[i]??'?'}</button></div>`).join('')}</div><div class="tile-bank" aria-label="Digit tiles">${Array.from({length:10},(_,i)=>`<button draggable="true" class="tile ${selected===i?'selected':''}" data-tile="${i}" aria-pressed="${selected===i}">${i}</button>`).join('')}</div><p class="hint-line">Choose a tile, then its place. Tiles can be reused. Select a filled place with no tile selected to clear it.</p>`;}
 function renderQuest(){const q=document.getElementById('quest');if(state.stage===0){q.innerHTML=`<div class="eyebrow">A city waiting to be found</div><div class="story">${story[state.story]()}</div><div class="story-actions"><span class="small">${state.story+1} / ${story.length} · Tap gold words to discover their meanings.</span><button class="primary" id="storyNext">${state.story===3?'Meet TEN & begin training':'Continue →'}</button></div>`;q.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>modal(b.dataset.word,`<p>${glossary[b.dataset.word]}</p>`));document.getElementById('storyNext').onclick=()=>{if(state.story<3){state.story++;save();renderQuest();drawWorld();}else advance();};return;}
 if(state.stage===8){finish(q);return;}const t=tasks[state.stage];q.innerHTML=`<h2>${t.title}</h2><p class="instruction">${t.desc}</p><div id="activity"></div><div id="response" role="status" aria-live="polite"></div><div class="actions" id="actions"></div>`;const a=document.getElementById('activity');
-if(state.stage===1){a.innerHTML=`<div class="scroll-invite"><button id="lessonWalkthrough" class="primary">Unroll the place-value lesson</button></div><div class="console"><div class="slot-wrap"><label>Tens</label><button class="slot ${scaled?'filled':''}" id="tens" aria-label="Move 5 to tens">${scaled?'5':'←'}</button></div><div class="slot-wrap"><label>Ones</label><button class="slot ${!scaled?'filled':''}" id="ones" aria-label="Return 5 to ones">${scaled?'':'5'}</button></div></div><p style="text-align:center">5 ${scaled?'tens':'ones'} = <span class="number">${scaled?'50':'5'}</span></p><div class="scaling-lights" aria-label="${scaled?'50':'5'} units">${'<span></span>'.repeat(scaled?50:5)}</div>`;document.getElementById('lessonWalkthrough').onclick=openWalkthrough;document.getElementById('tens').onclick=()=>{scaled=true;renderQuest();};document.getElementById('ones').onclick=()=>{scaled=false;renderQuest();};document.getElementById('actions').innerHTML=`<button class="primary" id="check" ${scaled?'':'disabled'}>Its value is ten times as much →</button>`;document.getElementById('check').onclick=()=>win('The 5 changed from 5 ones to 5 tens: 5 → 50. One place left makes its value ten times as much.');}
+if(state.stage===1){a.innerHTML=`<div class="scroll-invite"><button id="lessonWalkthrough" class="primary">Unroll the place-value lesson</button></div><div class="console"><div class="slot-wrap"><label>Tens</label><button class="slot ${scaled?'filled':''}" id="tens" aria-label="Move 5 to tens">${scaled?'5':'←'}</button></div><div class="slot-wrap"><label>Ones</label><button class="slot ${!scaled?'filled':''}" id="ones" aria-label="Return 5 to ones">${scaled?'':'5'}</button></div></div><p style="text-align:center">5 ${scaled?'tens':'ones'} = <span class="number">${scaled?'?':'5'}</span></p>${scaled?'<label>New value <input id="new-value" inputmode="numeric" autocomplete="off" size="4"></label>':''}<div class="scaling-lights" aria-label="${scaled?'50':'5'} units">${'<span></span>'.repeat(scaled?50:5)}</div>`;document.getElementById('lessonWalkthrough').onclick=openWalkthrough;document.getElementById('tens').onclick=()=>{scaled=true;renderQuest();};document.getElementById('ones').onclick=()=>{scaled=false;renderQuest();};document.getElementById('actions').innerHTML=`<button class="primary" id="check" disabled>Its value is ten times as much →</button>`;const check = document.getElementById('check');
+if (scaled) {
+  const value = document.getElementById('new-value');
+  value.oninput = () => { check.disabled = value.value.trim() !== '50'; };
+}
+check.onclick=()=>{a.querySelector('.number').textContent='50';win('The 5 changed from 5 ones to 5 tens: 5 → 50. One place left makes its value ten times as much.');};}
 if(state.stage===2||state.stage===5){a.innerHTML=slots(state.stage===2?['Hundreds','Tens','Ones']:['Thousands','Hundreds','Tens','Ones','Tenths','Hundredths']);bindTiles();checkButton();}
 if(state.stage===3){a.innerHTML=`<div class="choice-grid" aria-label="Choose a digit">${[2,4,6].map(n=>`<button data-scan="${n}" class="${scan===n?'selected':''}" aria-pressed="${scan===n}">${n}</button>`).join('')}</div><div class="input-row"><label>Place <select id="place"><option value="">Choose a place</option><option>Hundreds</option><option>Tens</option><option>Ones</option></select></label><label>Value <input id="value" inputmode="decimal" placeholder="Type its value" style="width:130px"></label></div>`;a.querySelectorAll('[data-scan]').forEach(b=>b.onclick=()=>{scan=Number(b.dataset.scan);a.querySelectorAll('[data-scan]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b);});});checkButton();}
 if(state.stage===4||state.stage===6){a.innerHTML=`<div class="number">${state.stage===4?'246':'42.06'} =</div><label class="small" for="expanded">Expanded form</label><div class="input-row"><input id="expanded" placeholder="Example: 500 + 80 + 3" autocomplete="off" spellcheck="false"></div>`;checkButton();}
@@ -38,14 +59,23 @@ if(feedback)showFeedback(feedback,correct);if(correct)lockActivity();q.querySele
 function bindTiles(){document.querySelectorAll('[data-tile]').forEach(b=>{b.onclick=()=>{selected=Number(b.dataset.tile);document.querySelectorAll('[data-tile]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b);});};b.ondragstart=e=>e.dataTransfer.setData('text/plain',b.dataset.tile);});document.querySelectorAll('[data-slot]').forEach(b=>{const put=n=>{if(correct)return;tiles[Number(b.dataset.slot)]=n;selected=null;renderQuest();};b.onclick=()=>put(selected===null?undefined:selected);b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const v=e.dataTransfer.getData('text/plain');if(/^\d$/.test(v))put(Number(v));};});}
 function checkButton(){document.getElementById('actions').innerHTML='<button id="check" class="primary">Activate mechanism →</button>';document.getElementById('check').onclick=check;}
 function numberInput(s){if(!/^\s*(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?|\.\d+)\s*$/.test(s))return NaN;return Number(s.replace(/,/g,''));}
-function expandedValid(s,expected){const pieces=s.split('+').map(numberInput);return pieces.length===expected.length&&pieces.every(Number.isFinite)&&pieces.sort((a,b)=>a-b).every((x,i)=>Math.abs(x-[...expected].sort((a,b)=>a-b)[i])<1e-9);}
+function expandedValid(s, expected) {
+  function canonical(term) {
+    if (!Number.isFinite(numberInput(term))) return null;
+    const [whole, fraction = ''] = term.trim().replaceAll(',', '').split('.');
+    return (whole.replace(/^0+/, '') || '0') + '.' + fraction.replace(/0+$/, '');
+  }
+  const terms = s.split('+').map(canonical).sort();
+  const target = expected.map(String).map(canonical).sort();
+  return terms.length === target.length && terms.every((term, i) => term === target[i]);
+}
 function check(){let ok=false,msg='';if(state.stage===2){ok=tiles.join('')==='246'&&tiles.length===3;msg=tiles.some(x=>x===undefined)||tiles.length<3?'Fill every column first. Look at the words to find the value for each place.':'Read each column aloud: hundreds, tens, ones. Does your code say two hundred forty-six?';}
 if(state.stage===3){ok=scan===4&&document.getElementById('place').value==='Tens'&&numberInput(document.getElementById('value').value)===40;msg=scan!==4?'Look for the digit counting groups of ten. Its value must be forty.':'You found the digit. Check its place name and remember: four tens has a value greater than four.';}
 if(state.stage===4){ok=expandedValid(document.getElementById('expanded').value,[200,40,6]);msg='Check each digit’s value: 2 hundreds, 4 tens, and 6 ones. Use the value of each group and join the three terms with + signs.';}
 if(state.stage===5){ok=tiles.length===6&&tiles.every((n,i)=>n===[4,0,0,5,0,8][i]);msg='Check the whole-number part and the decimal part separately. Zero holds empty hundreds, tens, and tenths. Eight hundredths belongs two places after the decimal.';}
 if(state.stage===6){ok=expandedValid(document.getElementById('expanded').value,[40,2,.06]);msg='Check the 6 carefully. There are zero tenths and six hundredths. Write three nonzero digit values joined by + signs.';}
 if(state.stage===7){ok=numberInput(document.getElementById('standard').value)===307.05&&numberInput(document.getElementById('value').value)===.05;msg='Separate the words at “and.” Build three hundred seven first. Then add five hundredths, preserving the empty tenths place.';}
-if(ok){const success={2:'246 restored: 2 hundreds + 4 tens + 6 ones. The navigation system is online!',3:'Digit: 4. Place: tens. Value: 40. You can tell the difference between a digit, its place, and its value.',4:'246 = 200 + 40 + 6. Three separate values now power one complete number.',5:'4,005.08 restored. The zeros keep the 4, 5, and 8 in their correct places.',6:'42.06 = 40 + 2 + 0.06. Six hundredths lights the final section of the bridge.',7:'307.05 is correct, and the 5 is worth 0.05. The archive recognizes its new keeper!'};if(state.stage===7){try{localStorage.setItem(KEY+'-reflection',document.getElementById('explain').value);}catch{}}win(success[state.stage]);}else{feedback=msg;correct=false;showFeedback(msg,false);setCoach(msg);}}
+if(ok){const success={2:'246 restored: 2 hundreds + 4 tens + 6 ones. The navigation system is online!',3:'Digit: 4. Place: tens. Value: 40. You can tell the difference between a digit, its place, and its value.',4:'246 = 200 + 40 + 6. Three separate values now power one complete number.',5:'4,005.08 restored. The zeros keep the 4, 5, and 8 in their correct places.',6:'42.06 = 40 + 2 + 0.06. Six hundredths lights the final section of the bridge.',7:'307.05 is correct, and the 5 is worth 0.05. The archive recognizes its new keeper!'};if(state.stage===7){progress(KEY+'-reflection',document.getElementById('explain').value);}win(success[state.stage]);}else{feedback=msg;correct=false;showFeedback(msg,false);setCoach(msg);}}
 function showFeedback(msg,success){document.getElementById('response').innerHTML=`<div class="feedback ${success?'success':''}">${success?'✦ ':''}${esc(msg)}</div>`;}
 function win(msg){if(correct)return;correct=true;feedback=msg;const fresh=!state.solved.includes(state.stage);if(fresh){state.solved.push(state.stage);state.crystals+=20;let badge=state.stage===1?'Power Finder':state.stage===4?'Number Architect':state.stage===6?'Decimal Pathfinder':state.stage===7?'Keeper of the First Seal':null;if(badge&&!state.badges.includes(badge))state.badges.push(badge);save();toast(badge?`✦ ${badge} unlocked · +20 shards`:'+20 shards · A system awakens');celebrate();chime();}showFeedback(msg,true);setCoach(state.stage===7?'You restored the first seal. You earned it by understanding the places—even the empty ones.':'System restored! Your understanding is bringing the archive back to life.');lockActivity();drawWorld();document.querySelector('.scene-progress').textContent=`${state.solved.length} / 7 systems restored`;document.querySelector('.relic-count').textContent=`◆ ${state.crystals} shards`;document.querySelector('aside').outerHTML=sidebar();bindSide();}
 function lockActivity(){document.getElementById('activity').querySelectorAll('button,input,select').forEach(x=>x.disabled=true);document.getElementById('actions').innerHTML=`<button class="primary" id="next">${state.stage===7?'Enter the archive →':'Continue expedition →'}</button>`;document.getElementById('next').onclick=advance;}
@@ -156,3 +186,26 @@ function drawArchiveLights(context, restored) {
   context.restore();
 }
 applyColor();title();
+
+// Gameplay state stays in memory when the browser denies persistence.
+function progress(key, value) {
+  try {
+    if (value === undefined) {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return {};
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid save');
+      return data;
+    }
+    localStorage.setItem(key, value);
+  } catch {
+    if (!document.getElementById('save-note')) {
+      const note = document.createElement('p');
+      note.id = 'save-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Progress can’t be saved on this device right now.';
+      document.body.prepend(note);
+    }
+    return null;
+  }
+}

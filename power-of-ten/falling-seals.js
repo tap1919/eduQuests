@@ -23,6 +23,9 @@ const badgeKey = 'power-of-ten-stonebreaker';
 let roundIndex = 0;
 let streak = 0;
 let best = 0;
+const stonebreakerMinimum = 8;
+let firstTries = 0;
+let retrying = false;
 let misses = 0;
 let animation = 0;
 let accepting = false;
@@ -32,16 +35,20 @@ let fallDistance = 0;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function showBrief() {
+  const rules = find('untimed').closest('label').previousElementSibling;
+  if (rules) rules.textContent = 'Try two practice seals, then clear ten. Get at least ' + stonebreakerMinimum + ' right on the first try to earn Stonebreaker.';
   find('brief').hidden = false;
   find('challenge').hidden = true;
   find('result').hidden = true;
-  find('earned').hidden = !localStorage.getItem(badgeKey);
+  find('earned').hidden = progress(badgeKey) !== 'earned';
 }
 
 function startRun() {
   roundIndex = 0;
   streak = 0;
   best = 0;
+  firstTries = 0;
+  retrying = false;
   misses = 0;
   untimed = find('untimed').checked;
   find('brief').hidden = true;
@@ -49,11 +56,15 @@ function startRun() {
   beginRound();
 }
 
+function pickLane() {
+  return Math.floor(Math.random() * 3);
+}
+
 function beginRound() {
   cancelAnimationFrame(animation);
   const [number, place, distractors] = examples[roundIndex];
   const practice = roundIndex < 2;
-  const rightLane = (roundIndex * 2 + 2) % 3;
+  const rightLane = pickLane();
   options = distractors.slice();
   options.splice(rightLane, 0, place);
   const decimal = number.indexOf('.');
@@ -82,13 +93,33 @@ function beginRound() {
   fallDistance = 0;
   accepting = true;
   find('boulders').firstElementChild.focus({preventScroll:true});
+  paused = false;
+  find('pause').hidden = practice || untimed;
+  find('pause').textContent = 'Pause (P)';
   if (!practice && !untimed) animateDrop();
 }
+
+let paused = false;
+find('pause').onclick = () => {
+  paused = !paused;
+  find('pause').textContent = paused ? 'Resume (P)' : 'Pause (P)';
+  if (paused) {
+    cancelAnimationFrame(animation);
+    pausedAt = performance.now();
+  } else {
+    resumeDrop(performance.now() - pausedAt);
+  }
+};
+let pausedAt, resumeDrop;
 
 function animateDrop() {
   const duration = Math.max(3300, 7800 - (roundIndex - 2) * 500);
   const readTime = 1400;
-  const started = performance.now();
+  let started = performance.now();
+  resumeDrop = delay => {
+    started += delay;
+    animation = requestAnimationFrame(frame);
+  };
   const tunnel = find('tunnel');
   const boulders = [...find('boulders').children];
   function frame(now) {
@@ -106,7 +137,8 @@ function animateDrop() {
 }
 
 function answer(lane) {
-  if (!accepting) return;
+  if (!accepting || paused) return;
+  find('pause').hidden = true;
   accepting = false;
   cancelAnimationFrame(animation);
   const place = examples[roundIndex][1];
@@ -118,6 +150,7 @@ function answer(lane) {
 
   if (correct) {
     if (!practice) {
+      if (!retrying) firstTries++;
       streak++;
       best = Math.max(best, streak);
     }
@@ -125,14 +158,16 @@ function answer(lane) {
     find('hero').style.setProperty('--hero-lane', ((lane + 0.5) / 3 * 100) + '%');
     find('hero').classList.add('safe');
     find('feedback').textContent = 'TEN: Path clear! ' + places[place] + ' is ' + positionHints[place] + '.';
-    advance.textContent = roundIndex === 1 ? 'Begin the challenge →' : roundIndex === examples.length - 1 ? 'Claim your badge →' : 'Next seal →';
+    advance.textContent = roundIndex === 1 ? 'Begin the challenge →' : roundIndex === examples.length - 1 ? 'See results →' : 'Next seal →';
     advance.onclick = () => {
+      retrying = false;
       roundIndex++;
       if (roundIndex === examples.length) finishRun();
       else beginRound();
     };
   } else {
     if (!practice) {
+      retrying = true;
       misses++;
       streak = 0;
     }
@@ -150,14 +185,25 @@ function answer(lane) {
 }
 
 function finishRun() {
-  localStorage.setItem(badgeKey, 'earned');
+  const earned = firstTries >= stonebreakerMinimum;
+  if (earned) progress(badgeKey, 'earned');
+  find('result-title').textContent = earned ? 'Stonebreaker badge earned' : 'All seals cleared!';
+  find('result').querySelector('.stonebreaker').hidden = !earned;
   find('challenge').hidden = true;
   find('result').hidden = false;
-  find('result-summary').textContent = '10 seals cleared · Best streak: ' + best + ' · Retries: ' + misses;
+  find('result-summary').textContent = '10 seals cleared · Best streak: ' + best + ' · Retries: ' + misses +
+    ' · First try: ' + firstTries + '/10' +
+    (earned ? '' : '. Play again and get at least ' + stonebreakerMinimum + ' right on the first try for Stonebreaker.');
   find('result-title').focus();
 }
 
 document.addEventListener('keydown', event => {
+  if (!event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey &&
+      event.key.toLowerCase() === 'p' && !find('pause').hidden) {
+    event.preventDefault();
+    find('pause').click();
+    return;
+  }
   if (!accepting || event.repeat || !/^[123]$/.test(event.key)) return;
   event.preventDefault();
   answer(Number(event.key) - 1);
@@ -168,3 +214,20 @@ find('replay').onclick = () => {
   find('begin').focus();
 };
 showBrief();
+
+// Gameplay state stays in memory when the browser denies persistence.
+function progress(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, value);
+  } catch {
+    if (!document.getElementById('save-note')) {
+      const note = document.createElement('p');
+      note.id = 'save-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Progress can’t be saved on this device right now.';
+      document.body.prepend(note);
+    }
+    return null;
+  }
+}

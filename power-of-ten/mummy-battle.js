@@ -2,8 +2,10 @@
 
 const byId = id => document.getElementById(id);
 const targetHits = 16;
+const minimumPerSkill = 3;
+const practicePages = ['place-value-scroll.html', 'scribes.html', 'index.html', 'place-value-scroll.html', 'rounding-scroll.html'];
 const skills = ['Place and digit value', 'Standard form', 'Expanded form', 'Powers of ten and zeros', 'Rounding'];
-const questions = [
+const questionBank = [
   {skill:0, prompt:'What place is the 7 in 43.728?', answer:'Tenths', options:['Hundreds','Tenths','Hundredths','Thousandths'], why:'The 7 is immediately to the right of the decimal point.'},
   {skill:0, prompt:'What is the value of the 6 in 58,614?', answer:'600', why:'The 6 is in the hundreds place, so its value is 6 × 100.'},
   {skill:0, prompt:'What place is the 4 in 6.084?', answer:'Thousandths', options:['Ones','Tenths','Hundredths','Thousandths'], why:'The 4 is three places to the right of the decimal point.'},
@@ -26,6 +28,7 @@ const questions = [
   {skill:4, prompt:'Round 9.96 to the nearest tenth.', answer:'10.0', why:'The hundredths digit is 6. Increasing nine tenths by one tenth carries into the ones place.'},
 ];
 
+let questions = [];
 let index = 0;
 let attempts = [];
 let correctCount = 0;
@@ -49,6 +52,7 @@ function updateBattle() {
 }
 
 function startBattle() {
+  questions = shuffle(questionBank);
   index = 0;
   attempts = [];
   correctCount = 0;
@@ -131,13 +135,29 @@ function showResults() {
   byId('arena').className = 'boss-arena' + (victory ? ' mummy-defeated' : '');
   byId('result-title').textContent = victory ? 'Mummy defeated!' : 'The mummy holds the tomb';
   byId('score').textContent = correctCount + ' / ' + questions.length + ' correct · ' + Math.round(correctCount / questions.length * 100) + '%';
-  byId('result-copy').textContent = victory ? 'You earned the Guardian of Ten seal.' : 'Land at least 16 hits to win. Review your answers and try another battle.';
-  if (victory) {
-    try { localStorage.setItem('power-of-ten-guardian-of-ten','earned'); } catch {}
+  const scores = skills.map((_, skill) =>
+    attempts.filter((attempt, i) => attempt.correct && questions[i].skill === skill).length);
+  const weakest = Math.min(...scores);
+  const message = byId('result-copy');
+  if (victory && weakest >= minimumPerSkill) {
+    message.textContent = 'You earned the Guardian of Ten seal.';
+    progress('power-of-ten-guardian-of-ten','earned');
+  } else if (victory) {
+    message.textContent = 'You won! For the Guardian seal, score at least ' + minimumPerSkill + '/4 in every skill. Practise your weakest skills: ';
+    skills.forEach((skill, i) => {
+      if (scores[i] !== weakest) return;
+      const link = document.createElement('a');
+      link.href = practicePages[i];
+      link.className = 'chapter-link';
+      link.textContent = skill;
+      message.append(link, ' ');
+    });
+  } else {
+    message.textContent = 'Land at least 16 hits to win. Review your answers and try another battle.';
   }
   byId('skill-scores').replaceChildren(...skills.map((skill, skillIndex) => {
     const total = questions.filter(question => question.skill === skillIndex).length;
-    const score = attempts.filter((attempt, i) => attempt.correct && questions[i].skill === skillIndex).length;
+    const score = scores[skillIndex];
     const item = document.createElement('div');
     item.textContent = skill + ' · ' + score + ' / ' + total;
     return item;
@@ -163,3 +183,19 @@ byId('next').onclick = () => {
   if (index === questions.length) showResults();
   else showQuestion();
 };
+
+// Gameplay state stays in memory when the browser denies persistence.
+function progress(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    if (!document.getElementById('save-note')) {
+      const note = document.createElement('p');
+      note.id = 'save-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Progress can’t be saved on this device right now.';
+      document.body.prepend(note);
+    }
+    return null;
+  }
+}
