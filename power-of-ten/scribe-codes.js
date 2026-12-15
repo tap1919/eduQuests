@@ -40,7 +40,7 @@ const chambers = [
 
 function scribeCode(room, slot, sequence) {
   const [start, count, fraction] = chambers[room].pools[slot];
-  if (sequence >= count) return null;
+  // Wrap around so a chamber never runs out of codes.
   // Visit the range once without replacement, starting away from round numbers.
   const whole = start + ((sequence + 37 + slot * 19) % count);
   const numerator = Number(fraction);
