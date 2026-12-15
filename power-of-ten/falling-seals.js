@@ -49,11 +49,15 @@ function startRun() {
   beginRound();
 }
 
+function pickLane() {
+  return Math.floor(Math.random() * 3);
+}
+
 function beginRound() {
   cancelAnimationFrame(animation);
   const [number, place, distractors] = examples[roundIndex];
   const practice = roundIndex < 2;
-  const rightLane = (roundIndex * 2 + 2) % 3;
+  const rightLane = pickLane();
   options = distractors.slice();
   options.splice(rightLane, 0, place);
   const decimal = number.indexOf('.');
