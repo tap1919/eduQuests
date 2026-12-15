@@ -3,7 +3,7 @@
 const byId = id => document.getElementById(id);
 const targetHits = 16;
 const skills = ['Place and digit value', 'Standard form', 'Expanded form', 'Powers of ten and zeros', 'Rounding'];
-const questions = [
+const questionBank = [
   {skill:0, prompt:'What place is the 7 in 43.728?', answer:'Tenths', options:['Hundreds','Tenths','Hundredths','Thousandths'], why:'The 7 is immediately to the right of the decimal point.'},
   {skill:0, prompt:'What is the value of the 6 in 58,614?', answer:'600', why:'The 6 is in the hundreds place, so its value is 6 × 100.'},
   {skill:0, prompt:'What place is the 4 in 6.084?', answer:'Thousandths', options:['Ones','Tenths','Hundredths','Thousandths'], why:'The 4 is three places to the right of the decimal point.'},
@@ -26,6 +26,7 @@ const questions = [
   {skill:4, prompt:'Round 9.96 to the nearest tenth.', answer:'10.0', why:'The hundredths digit is 6. Increasing nine tenths by one tenth carries into the ones place.'},
 ];
 
+let questions = [];
 let index = 0;
 let attempts = [];
 let correctCount = 0;
@@ -49,6 +50,7 @@ function updateBattle() {
 }
 
 function startBattle() {
+  questions = shuffle(questionBank);
   index = 0;
   attempts = [];
   correctCount = 0;
