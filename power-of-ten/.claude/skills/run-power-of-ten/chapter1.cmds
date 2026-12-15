@@ -1,0 +1,77 @@
+# Plays Chapter One (index.html) end to end from a fresh save, including one
+# wrong answer to show the hint-and-retry path. Pipe into driver.mjs.
+goto index.html
+clear
+ss ch1-00-cover
+click #start
+click #storyNext
+click #storyNext
+click #storyNext
+click #storyNext
+# Seal 1: move the 5 to tens, type 50
+click #tens
+fill #new-value 50
+click #check
+text #response
+click #next
+# Seal 2: build 246 with tiles (tile, then slot)
+click [data-tile="2"]
+click [data-slot="0"]
+click [data-tile="4"]
+click [data-slot="1"]
+click [data-tile="6"]
+click [data-slot="2"]
+click #check
+text #response
+click #next
+# Seal 3: digit 4, place Tens, value 40
+click [data-scan="4"]
+select #place Tens
+fill #value 40
+click #check
+text #response
+click #next
+# Seal 4: a wrong expanded form first, then a hint, then the right one
+fill #expanded 2 + 4 + 6
+click #check
+text #response
+click #hint
+text #coach
+ss ch1-04-wrong-then-hint
+fill #expanded 200 + 40 + 6
+click #check
+text #response
+click #next
+# Seal 5: 4,005.08 into six slots
+click [data-tile="4"]
+click [data-slot="0"]
+click [data-tile="0"]
+click [data-slot="1"]
+click [data-tile="0"]
+click [data-slot="2"]
+click [data-tile="5"]
+click [data-slot="3"]
+click [data-tile="0"]
+click [data-slot="4"]
+click [data-tile="8"]
+click [data-slot="5"]
+click #check
+text #response
+click #next
+# Seal 6: expanded form of 42.06 (order does not matter)
+fill #expanded 0.06 + 40 + 2
+click #check
+text #response
+click #next
+# Seal 7: standard form and value of the 5
+fill #standard 307.05
+fill #value 0.05
+click #check
+text #response
+click #next
+sleep 800
+text #quest
+ss ch1-08-complete
+storage
+errors
+quit

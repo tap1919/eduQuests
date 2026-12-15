@@ -1,0 +1,38 @@
+# Decimal Dojo: fresh student -> skip story -> pick fighter -> three training
+# boards (right, wrong, right) -> home screen. Answers come from the page's own
+# state (state.cur.q), so the random question order does not matter.
+goto index.html
+clear
+click #op-skip
+fill #nameIn Tester
+click #startBtn
+click button:has-text("Choose Karate")
+# the pick plays a ~2 s animation before the home screen is usable
+wait #trainBtn
+sleep 2000
+click #trainBtn
+# first board of a skill opens the lesson video overlay; skip it
+click #lesson-skip
+sleep 500
+# q.ans is stored in thousandths (0.1 -> 100); format it the way resultHTML() does
+eval window.right = () => { const q = state.cur.q; return q.choices ? q.ansStr : (q.pre ? fmt(q.ans, 2) : show2(q.ans)); }; [state.cur.q.ask, right()]
+eval submit(right())
+# a right answer plays the board-break animation before #result is filled
+sleep 1500
+text #result
+ss dd-board-right
+click #nextBtn
+sleep 500
+eval submit(state.cur.q.choices ? state.cur.q.choices.find(c => c !== state.cur.q.ansStr) : '999'); document.querySelector('#result').innerText
+ss dd-board-wrong
+click #nextBtn
+sleep 500
+eval submit(right()); [state.ki, state.best]
+sleep 1200
+click #leaveBtn
+sleep 500
+ss dd-home
+text #s-home
+storage
+errors
+quit
