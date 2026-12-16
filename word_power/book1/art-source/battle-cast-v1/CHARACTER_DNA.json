@@ -1,0 +1,289 @@
+[
+  {
+    "id": "wp-battle-you",
+    "name": "The student",
+    "version": 1,
+    "status": "PROPOSED",
+    "masterReference": "battle-cast-v1/cast.js#you (vector, drawn in code)",
+    "approvalDate": null,
+    "proportions": "chibi: head about 40% of height; width/height scale set per character in cast.js DNA",
+    "silhouette": "Pink hoodie, lime headphones, curly hair, lime high-tops. Friendly and eager.",
+    "palette": [
+      "#b07a52",
+      "#ff2e97",
+      "#ffd6ea",
+      "#20304a",
+      "#9dff3b"
+    ],
+    "outline": "#141018, 4.5 px at 240x320",
+    "facing": "right",
+    "scale": "viewBox 240x320",
+    "pivot": {
+      "x": 120,
+      "y": 308
+    },
+    "forbiddenChanges": [
+      "outline weight and colour",
+      "signature item (see silhouette)",
+      "skin tone",
+      "name"
+    ],
+    "animations": [
+      {
+        "name": "idle",
+        "loop": true,
+        "timing": "one bounce per beat (rival BPM)"
+      },
+      {
+        "name": "rap",
+        "loop": true,
+        "timing": "half-beat mouth and nod, mic to mouth"
+      },
+      {
+        "name": "hit",
+        "loop": false,
+        "duration_ms": 600,
+        "event": "battle.hit.resolved"
+      },
+      {
+        "name": "win",
+        "loop": true
+      },
+      {
+        "name": "lose",
+        "loop": true
+      }
+    ],
+    "reducedMotion": "every state holds a still pose that keeps its meaning (mic up, star, sparkles, slump)",
+    "provenance": "Original art drawn in SVG code by Claude (HYDRA, Hybrid Mode), 2026-12-15. No outside images, fonts or tools."
+  },
+  {
+    "id": "wp-battle-mumble",
+    "name": "Lil Mumble",
+    "version": 1,
+    "status": "PROPOSED",
+    "masterReference": "battle-cast-v1/cast.js#mumble (vector, drawn in code)",
+    "approvalDate": null,
+    "proportions": "chibi: head about 40% of height; width/height scale set per character in cast.js DNA",
+    "silhouette": "Short and wide; oversized cyan hoodie with hood behind the head, navy beanie with yellow pompom, yellow scarf over the mouth, sleepy eyelids. Mumbles: squiggles instead of a mouth.",
+    "palette": [
+      "#8d5a3b",
+      "#18c8ff",
+      "#2b4f9e",
+      "#ffd60a"
+    ],
+    "outline": "#141018, 4.5 px at 240x320",
+    "facing": "left (drawn facing front, mirrored in the arena)",
+    "scale": "viewBox 240x320",
+    "pivot": {
+      "x": 120,
+      "y": 308
+    },
+    "forbiddenChanges": [
+      "outline weight and colour",
+      "signature item (see silhouette)",
+      "skin tone",
+      "name"
+    ],
+    "animations": [
+      {
+        "name": "idle",
+        "loop": true,
+        "timing": "one bounce per beat (rival BPM)"
+      },
+      {
+        "name": "rap",
+        "loop": true,
+        "timing": "half-beat mouth and nod, mic to mouth"
+      },
+      {
+        "name": "hit",
+        "loop": false,
+        "duration_ms": 600,
+        "event": "battle.hit.resolved"
+      },
+      {
+        "name": "win",
+        "loop": true
+      },
+      {
+        "name": "lose",
+        "loop": true
+      }
+    ],
+    "reducedMotion": "every state holds a still pose that keeps its meaning (mic up, star, sparkles, slump)",
+    "provenance": "Original art drawn in SVG code by Claude (HYDRA, Hybrid Mode), 2026-12-15. No outside images, fonts or tools."
+  },
+  {
+    "id": "wp-battle-copycat",
+    "name": "MC Copycat",
+    "version": 1,
+    "status": "PROPOSED",
+    "masterReference": "battle-cast-v1/cast.js#copycat (vector, drawn in code)",
+    "approvalDate": null,
+    "proportions": "chibi: head about 40% of height; width/height scale set per character in cast.js DNA",
+    "silhouette": "Tall and skinny; black cat-ear beanie, whiskers, black shades with a lime glint, lime track jacket with white stripes, smirk with one fang. Shades stay on in every pose.",
+    "palette": [
+      "#e8b48a",
+      "#9dff3b",
+      "#141018",
+      "#ffffff"
+    ],
+    "outline": "#141018, 4.5 px at 240x320",
+    "facing": "left (drawn facing front, mirrored in the arena)",
+    "scale": "viewBox 240x320",
+    "pivot": {
+      "x": 120,
+      "y": 308
+    },
+    "forbiddenChanges": [
+      "outline weight and colour",
+      "signature item (see silhouette)",
+      "skin tone",
+      "name"
+    ],
+    "animations": [
+      {
+        "name": "idle",
+        "loop": true,
+        "timing": "one bounce per beat (rival BPM)"
+      },
+      {
+        "name": "rap",
+        "loop": true,
+        "timing": "half-beat mouth and nod, mic to mouth"
+      },
+      {
+        "name": "hit",
+        "loop": false,
+        "duration_ms": 600,
+        "event": "battle.hit.resolved"
+      },
+      {
+        "name": "win",
+        "loop": true
+      },
+      {
+        "name": "lose",
+        "loop": true
+      }
+    ],
+    "reducedMotion": "every state holds a still pose that keeps its meaning (mic up, star, sparkles, slump)",
+    "provenance": "Original art drawn in SVG code by Claude (HYDRA, Hybrid Mode), 2026-12-15. No outside images, fonts or tools."
+  },
+  {
+    "id": "wp-battle-backwards",
+    "name": "DJ Backwards",
+    "version": 1,
+    "status": "PROPOSED",
+    "masterReference": "battle-cast-v1/cast.js#backwards (vector, drawn in code)",
+    "approvalDate": null,
+    "proportions": "chibi: head about 40% of height; width/height scale set per character in cast.js DNA",
+    "silhouette": "Medium build; orange cap worn backwards, headphones round the neck, orange varsity jacket with cream trim and a B that reads backwards when he faces left, freckles, vinyl record in the free hand.",
+    "palette": [
+      "#c68642",
+      "#ff8a1f",
+      "#fff1d6",
+      "#3b2f6b",
+      "#ff2e97"
+    ],
+    "outline": "#141018, 4.5 px at 240x320",
+    "facing": "left (drawn facing front, mirrored in the arena)",
+    "scale": "viewBox 240x320",
+    "pivot": {
+      "x": 120,
+      "y": 308
+    },
+    "forbiddenChanges": [
+      "outline weight and colour",
+      "signature item (see silhouette)",
+      "skin tone",
+      "name"
+    ],
+    "animations": [
+      {
+        "name": "idle",
+        "loop": true,
+        "timing": "one bounce per beat (rival BPM)"
+      },
+      {
+        "name": "rap",
+        "loop": true,
+        "timing": "half-beat mouth and nod, mic to mouth"
+      },
+      {
+        "name": "hit",
+        "loop": false,
+        "duration_ms": 600,
+        "event": "battle.hit.resolved"
+      },
+      {
+        "name": "win",
+        "loop": true
+      },
+      {
+        "name": "lose",
+        "loop": true
+      }
+    ],
+    "reducedMotion": "every state holds a still pose that keeps its meaning (mic up, star, sparkles, slump)",
+    "provenance": "Original art drawn in SVG code by Claude (HYDRA, Hybrid Mode), 2026-12-15. No outside images, fonts or tools."
+  },
+  {
+    "id": "wp-battle-thesaurus",
+    "name": "The Thesaurus",
+    "version": 1,
+    "status": "PROPOSED",
+    "masterReference": "battle-cast-v1/cast.js#thesaurus (vector, drawn in code)",
+    "approvalDate": null,
+    "proportions": "chibi: head about 40% of height; width/height scale set per character in cast.js DNA",
+    "silhouette": "Biggest and widest; gold crown with three gems, round glasses, full beard, purple coat with gold trim, gold chain with an open-book pendant. Final boss.",
+    "palette": [
+      "#5c3a21",
+      "#8e44d6",
+      "#ffd60a",
+      "#2a2a2a"
+    ],
+    "outline": "#141018, 4.5 px at 240x320",
+    "facing": "left (drawn facing front, mirrored in the arena)",
+    "scale": "viewBox 240x320",
+    "pivot": {
+      "x": 120,
+      "y": 308
+    },
+    "forbiddenChanges": [
+      "outline weight and colour",
+      "signature item (see silhouette)",
+      "skin tone",
+      "name"
+    ],
+    "animations": [
+      {
+        "name": "idle",
+        "loop": true,
+        "timing": "one bounce per beat (rival BPM)"
+      },
+      {
+        "name": "rap",
+        "loop": true,
+        "timing": "half-beat mouth and nod, mic to mouth"
+      },
+      {
+        "name": "hit",
+        "loop": false,
+        "duration_ms": 600,
+        "event": "battle.hit.resolved"
+      },
+      {
+        "name": "win",
+        "loop": true
+      },
+      {
+        "name": "lose",
+        "loop": true
+      }
+    ],
+    "reducedMotion": "every state holds a still pose that keeps its meaning (mic up, star, sparkles, slump)",
+    "provenance": "Original art drawn in SVG code by Claude (HYDRA, Hybrid Mode), 2026-12-15. No outside images, fonts or tools."
+  }
+]
