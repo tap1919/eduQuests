@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-p=Path("manim/rendered/ten_explains_calm_v2.mp4")
+p=Path("manim/rendered/ten_explains_vector_v3.mp4")
 m=json.loads(Path("manim/rendered/preview_metadata.json").read_text())
 v=next(s for s in m["streams"] if s["codec_type"]=="video")
 a=next(s for s in m["streams"] if s["codec_type"]=="audio")
