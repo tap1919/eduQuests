@@ -1,0 +1,50 @@
+name: HYDRA Manim render pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [hydra/manim-render-pilot]
+    paths: ['manim/**', '.github/workflows/manim-render.yml']
+permissions:
+  contents: read
+concurrency:
+  group: hydra-manim-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native renderer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libcairo2-dev libpango1.0-dev ffmpeg fonts-dejavu-core
+      - name: Install pinned Manim release
+        run: |
+          python -m pip install -r manim/requirements.txt
+          python -m manim --version
+          python -m pip check
+      - name: Check math
+        run: python manim/verify_math.py
+      - name: Render fixed pilot scene
+        run: |
+          python -m manim -qm --media_dir "$RUNNER_TEMP/manim" -o hidden_values_preview manim/scenes/hidden_values.py HiddenValues
+          mkdir -p manim/rendered
+          mapfile -t files < <(find "$RUNNER_TEMP/manim" -name hidden_values_preview.mp4 -type f)
+          test "${#files[@]}" -eq 1
+          ffmpeg -hide_banner -loglevel error -y -i "${files[0]}" -c:v libx264 -crf 23 -preset fast -pix_fmt yuv420p -movflags +faststart -an manim/rendered/hidden_values_preview.mp4
+          ffprobe -v error -show_format -show_streams -of json manim/rendered/hidden_values_preview.mp4 > manim/rendered/preview_metadata.json
+          python manim/verify_video.py
+          sha256sum manim/rendered/hidden_values_preview.mp4 > manim/rendered/sha256.txt
+      - name: Save preview for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: hidden-values-preview
+          path: manim/rendered/
+          if-no-files-found: error
+          retention-days: 7
