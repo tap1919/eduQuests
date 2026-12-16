@@ -1,0 +1,40 @@
+name: HYDRA Playtest Lab
+on:
+  push:
+    paths: ['power-of-ten/**', 'hydra_game_development/playtest_lab/**', '.github/workflows/hydra-playtest.yml']
+  pull_request:
+    paths: ['power-of-ten/**', 'hydra_game_development/playtest_lab/**', '.github/workflows/hydra-playtest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hydra-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  falling-seals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Test Chapter Two
+        run: python hydra_game_development/playtest_lab/check.py
+      - name: Record verdict
+        if: always()
+        run: |
+          if test -f reports/summary.md; then cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"; else echo 'BLOCKED — missing test report' >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hydra-falling-seals-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/
+          retention-days: 7
+          if-no-files-found: warn
