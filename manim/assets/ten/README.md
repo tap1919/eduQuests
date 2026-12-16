@@ -1,0 +1,2 @@
+# TEN render art
+Approved for public pilot branch by Creative Director in chat. Three 1448x362 strips, four 362px cells each, derived from TEN_Animation_Collection.zip sheets TEN_explain, TEN_point, TEN_celebrate. Transcoded to WebP at original dimensions with alpha and quality 91. Fixed cell and consistent placement; 5fps looping gesture frames, celebration holds last. No mouth added per character DNA. Draft narration uses local eSpeak NG on runner (no third-party art upload or voice clone). No new game rights or release implied. Source originals unchanged.

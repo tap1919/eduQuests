@@ -1,0 +1,61 @@
+{
+  "examples": [
+    {
+      "number": "246",
+      "digits": [
+        "2",
+        "4",
+        "6"
+      ],
+      "places": [
+        "Hundreds",
+        "Tens",
+        "Ones"
+      ],
+      "values": [
+        "200",
+        "40",
+        "6"
+      ]
+    },
+    {
+      "number": "42.06",
+      "digits": [
+        "4",
+        "2",
+        "0",
+        "6"
+      ],
+      "places": [
+        "Tens",
+        "Ones",
+        "Tenths",
+        "Hundredths"
+      ],
+      "values": [
+        "40",
+        "2",
+        "0",
+        "0.06"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "speech": "Hello explorers. I am Ten. Every digit has a hidden value. Let's find those values using expanded form.",
+      "caption": "Every digit has a hidden value.\nLet's discover expanded form."
+    },
+    {
+      "speech": "In two hundred forty six, the two is worth two hundred, the four is worth forty, and the six is worth six. Add the values together.",
+      "caption": "246 = 200 + 40 + 6"
+    },
+    {
+      "speech": "Now look at forty two point zero six. Four tens, two ones, zero tenths, and six hundredths. Zero holds its place. We leave the zero term out.",
+      "caption": "42.06 = 40 + 2 + 0.06\nThe zero holds the tenths place."
+    },
+    {
+      "speech": "Excellent! You have discovered the hidden values. Now it is your turn to restore the Crystal Heart.",
+      "caption": "Your turn: restore the Crystal Heart!"
+    }
+  ]
+}
