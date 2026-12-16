@@ -31,20 +31,23 @@ jobs:
           python -m pip check
       - name: Check math
         run: python manim/verify_math.py && python manim/verify_ten.py
-      - name: Render fixed pilot scene
+      - name: Prepare audible narration and beat timing
+        run: python manim/prepare_ten_voice.py
+      - name: Render calm TEN scene
         run: |
-          python -m manim -qm --media_dir "$RUNNER_TEMP/manim" -o ten_explains_preview manim/scenes/ten_explains.py TENExplains
+          python -m manim -qm --media_dir "$RUNNER_TEMP/manim" -o ten_explains_calm_v2 manim/scenes/ten_explains.py TENExplains
           mkdir -p manim/rendered
-          mapfile -t files < <(find "$RUNNER_TEMP/manim" -name ten_explains_preview.mp4 -type f)
+          mapfile -t files < <(find "$RUNNER_TEMP/manim" -name ten_explains_calm_v2.mp4 -type f)
           test "${#files[@]}" -eq 1
-          ffmpeg -hide_banner -loglevel error -y -i "${files[0]}" -c:v libx264 -crf 23 -preset fast -pix_fmt yuv420p -movflags +faststart -map 0:v:0 -map 0:a:0 -c:a aac -b:a 96k manim/rendered/ten_explains_preview.mp4
-          ffprobe -v error -show_format -show_streams -of json manim/rendered/ten_explains_preview.mp4 > manim/rendered/preview_metadata.json
+          ffmpeg -hide_banner -loglevel error -y -i "${files[0]}" -i manim/.voice/narration.wav -c:v libx264 -crf 23 -preset fast -pix_fmt yuv420p -movflags +faststart -map 0:v:0 -map 1:a:0 -c:a aac -b:a 128k -ac 2 -ar 48000 manim/rendered/ten_explains_calm_v2.mp4
+          ffprobe -v error -show_format -show_streams -of json manim/rendered/ten_explains_calm_v2.mp4 > manim/rendered/preview_metadata.json
           python manim/verify_ten_video.py
-          sha256sum manim/rendered/ten_explains_preview.mp4 > manim/rendered/sha256.txt
+          cp manim/.voice/narration.wav manim/rendered/narration_check.wav
+          sha256sum manim/rendered/ten_explains_calm_v2.mp4 > manim/rendered/sha256.txt
       - name: Save preview for review
         uses: actions/upload-artifact@v4
         with:
-          name: ten-explains-preview
+          name: ten-explains-calm-v2
           path: manim/rendered/
           if-no-files-found: error
           retention-days: 7

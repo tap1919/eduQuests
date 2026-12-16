@@ -1,6 +1,6 @@
-"""TEN animated narrator pilot. Approved 362px sprite cells; no lip animation."""
+"""Calm TEN narration pilot: static intentional pose per teaching beat."""
 from pathlib import Path
-import wave, subprocess, json
+import json
 from PIL import Image
 import numpy as np
 from manim import Scene, ImageMobject, Group, VGroup, Text, RoundedRectangle, FadeIn, FadeOut, UP, DOWN, RIGHT, LEFT, WHITE, GOLD, TEAL
@@ -19,33 +19,14 @@ class TENExplains(Scene):
         board = RoundedRectangle(width=8.2,height=4.95,corner_radius=.2,stroke_color=gold,fill_color="#203D38",fill_opacity=1).move_to(RIGHT*2.05+DOWN*.12)
         ten_label=Text("TEN",font_size=27,color=gold).move_to(LEFT*4.55+DOWN*2.25)
         self.add(title,subtitle,teacher,board,ten_label)
-        frames={}
-        for action in ("explain","point","celebrate"):
-            sheet=Image.open(ROOT/"assets"/"ten"/(action+".webp")).convert("RGBA")
-            assert sheet.size==(1448,362)
-            ims=[]
-            for i in range(4):
-                frame=sheet.crop((362*i,0,362*(i+1),362))
-                obj=ImageMobject(np.array(frame)).scale_to_fit_height(4.0).move_to(LEFT*4.55+UP*.1)
-                obj.set_opacity(0)
-                ims.append(obj)
-            frames[action]=ims
-        allframes=Group(*[im for seq in frames.values() for im in seq])
-        self.add(allframes)
-        current={"action":"explain","elapsed":0.0,"shown":None}
-        def updater(group,dt):
-            current["elapsed"]+=dt
-            action=current["action"]
-            n=int(current["elapsed"]*5)
-            idx=min(3,n) if action=="celebrate" else n%4
-            key=(action,idx)
-            if key!=current["shown"]:
-                for seq in frames.values():
-                    for im in seq: im.set_opacity(0)
-                frames[action][idx].set_opacity(1)
-                current["shown"]=key
-        allframes.add_updater(updater)
-        updater(allframes,0)
+        poses={}
+        # Hold a single expressive pose per beat; no repetitive loop.
+        for action,i in (("explain",2),("point",3),("celebrate",2)):
+            strip=Image.open(ROOT/"assets"/"ten"/(action+".webp")).convert("RGBA")
+            frame=strip.crop((362*i,0,362*(i+1),362))
+            poses[action]=ImageMobject(np.array(frame)).scale_to_fit_height(4.0).move_to(LEFT*4.55+UP*.1)
+        current_pose=None
+        timing=json.loads((ROOT/".voice"/"timing.json").read_text())
         def board_content(row):
             number=row["number"]
             header=Text(number,font_size=56,color=gold).move_to(RIGHT*2.05+UP*1.45)
@@ -63,11 +44,13 @@ class TENExplains(Scene):
             return VGroup(header,cards,expression)
         caption=None
         shown=None
-        voice_dir=ROOT/".voice";voice_dir.mkdir(exist_ok=True)
         def beat(i,action,display):
-            nonlocal caption, shown
+            nonlocal caption, shown, current_pose
             if shown is not None: self.remove(shown)
             if caption is not None: self.remove(caption)
+            if current_pose is not None: self.remove(current_pose)
+            current_pose=poses[action]
+            self.add(current_pose)
             if display is not None: self.add(display)
             shown=display
             line=DATA["beats"][i]
@@ -75,17 +58,11 @@ class TENExplains(Scene):
             if label.width>12.6: label.scale_to_fit_width(12.6)
             label.to_edge(DOWN,buff=.35)
             caption=label;self.add(caption)
-            current.update(action=action,elapsed=0.0,shown=None)
-            updater(allframes,0)
-            wav=voice_dir/f"beat_{i}.wav"
-            subprocess.run(["espeak-ng","-v","en-us","-s","145","-p","39","-w",str(wav),line["speech"]],check=True)
-            with wave.open(str(wav),"rb") as w: dur=w.getnframes()/w.getframerate()
-            self.add_sound(str(wav),gain=-3)
-            self.wait(dur+.30,frozen_frame=False)
+            # Exact frame-aligned hold, external narration muxed after rendering.
+            self.wait(timing["beats"][i]["frames"]/30,frozen_frame=True)
         intro=VGroup(Text("Every digit has a value.",font_size=37,color=gold),Text("Break a number into its parts.",font_size=26,color=cream)).arrange(DOWN,buff=.4).move_to(RIGHT*2.05)
         beat(0,"explain",intro)
         beat(1,"point",board_content(DATA["examples"][0]))
         beat(2,"explain",board_content(DATA["examples"][1]))
         ending=VGroup(Text("You found the hidden values!",font_size=36,color=gold),Text("Now try one on your own.",font_size=27,color=cream)).arrange(DOWN,buff=.4).move_to(RIGHT*2.05)
         beat(3,"celebrate",ending)
-        allframes.clear_updaters()
