@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Opposites Battle cast: concept v1</title>
+<style>
+body{margin:0; background:#131418; color:#fff; font:16px system-ui,sans-serif; padding:18px}
+h1{font:400 30px Impact,sans-serif; margin:0 0 4px; color:#ff2e97} p{margin:0 0 14px; color:#ccc}
+.row{display:grid; grid-template-columns:repeat(5,1fr); gap:12px}
+.card{background:radial-gradient(ellipse at 50% 40%, color-mix(in srgb,var(--c) 35%, transparent), transparent 70%),#1d1a24; border:3px solid var(--c); border-radius:14px; padding:8px 6px 10px; text-align:center}
+.card .castbox{height:240px}
+.card b{font:400 18px Impact,sans-serif; letter-spacing:.04em; color:var(--c)}
+.card small{display:block; color:#aaa; font-size:12px}
+.bar{display:flex; gap:8px; margin:0 0 12px; flex-wrap:wrap}
+.bar button{background:#2c2e35; color:#fff; border:1px solid #555; border-radius:8px; padding:6px 12px; cursor:pointer}
+.bar button[aria-pressed=true]{background:#9dff3b; color:#151515}
+.flip svg.cast{transform:scaleX(-1)}
+</style></head><body>
+<h1>Opposites Battle cast · concept v1 (proposed)</h1>
+<p>Original vector art drawn in code. Pick a state to see each pose. Rivals face left in the arena; You faces right.</p>
+<div class="bar" id="bar"></div>
+<div class="row" id="row"></div>
+<script src="cast.js"></script>
+<script>
+const st = document.createElement('style'); st.textContent = CAST.CSS; document.head.appendChild(st);
+const ids = ['you','mumble','copycat','backwards','thesaurus'];
+const col = {you:'#9dff3b', mumble:'#18c8ff', copycat:'#9dff3b', backwards:'#ff8a1f', thesaurus:'#c77dff'};
+const tag = {you:'The student', mumble:'Rival 1 · 84 BPM', copycat:'Rival 2 · 94 BPM', backwards:'Rival 3 · 104 BPM', thesaurus:'Final boss · 116 BPM'};
+const bpm = {you:94, mumble:84, copycat:94, backwards:104, thesaurus:116};
+row.innerHTML = ids.map(id=>`<div class="card" style="--c:${col[id]}"><div class="castbox ${id==='mumble'?'mumbler':''} ${id!=='you'?'flip':''}" data-st="idle" style="--beat:${(60/bpm[id]).toFixed(3)}s">${CAST.svg(id)}</div><b>${CAST.DNA[id].name}</b><small>${tag[id]}</small></div>`).join('');
+const states = ['idle','rap','hit','win','lose'];
+bar.innerHTML = states.map(s=>`<button data-s="${s}" aria-pressed="${s==='idle'}">${s}</button>`).join('');
+bar.onclick = e=>{ const s = e.target.dataset.s; if(!s) return; bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.s===s)); document.querySelectorAll('.castbox').forEach(c=>{ c.dataset.st=''; void c.offsetWidth; c.dataset.st=s; }); };
+const q = new URLSearchParams(location.search).get('s'); if (q) bar.querySelector(`[data-s=${q}]`).click();
+</script></body></html>
