@@ -1,0 +1,7 @@
+# HYDRA Game Studio v1.4.3
+
+Version 1.4.3 | 2026-12-17 | Published on setup/initial-import (D19)
+
+One shared knowledge pack for Claude (primary) and ChatGPT. Start with [00_START_HERE.md](00_START_HERE.md), then [SETUP_CLAUDE.md](SETUP_CLAUDE.md) or [SETUP_CHATGPT.md](SETUP_CHATGPT.md). Built on the published v1.3 pack (kept unchanged in `../studio_v1.3/`), adding the verified inspection of the four external resources and the rules learned from the Decimal Dojo review. v1.4.1 is a documentation-only administrative update of v1.4 (kept unchanged in `../studio_v1.4/` as the historical version): status labels, decision records, routing paths, operating modes and validation; no profile or creative content changed. Final configuration (D02, D04, D05, D09, D14–D17) recorded in [06_DECISION_REGISTER.md](06_DECISION_REGISTER.md); root-instruction sync recorded in [INSTRUCTION_UPDATES.md](INSTRUCTION_UPDATES.md). v1.4.2 (D18) adds the BUILD CHECKLIST rule from a production lesson (LESSONS.md) and keeps v1.4.1 unchanged in `../studio_v1.4.1/`. The studio architecture is frozen (D17). See [CHANGELOG.md](CHANGELOG.md). It contains no external code, assets or executables. All runtime tests remain NOT RUN.
+
+v1.4.3 (D19) adds editorial routing and scoped Chief of Staff discretion from a static Power of Ten pilot. No new heads, commands, factories, modules or playbooks. Prior v1.4.2 remains unchanged; root instructions stay on v1.4.2 pending separate approval. See LESSONS.md, 03_RESOURCE_REGISTRY.md and INSTRUCTION_UPDATES.md.
