@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Climb II · Teacher</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>.gamesbar{margin-top:10px;padding:8px 12px;background:#f1f1ee;border-radius:12px;color:#141018}.gsw{display:inline-flex;align-items:center;font-weight:600;min-height:44px;margin-right:6px}.gsw input[type=checkbox]{width:22px;height:22px}.gsw select{margin-left:6px;padding:6px;border-radius:8px}</style>
+</head>
+<body>
+<main class="tpage">
+  <div style="display:flex;align-items:center;gap:18px;margin:6px 0 10px"><div class="logo mid"><span class="w">Word</span><span class="c">Climb II</span></div><span class="stk" style="background:#ffd60a;font-size:18px">TEACHER</span></div>
+  <p style="margin:0 0 16px;color:#c9d1f0" id="status">Loading…</p>
+
+  <div class="panel" id="newClassPanel">
+    <h2 style="margin-top:0">Classes</h2>
+    <form id="newClass" class="tbar">
+      <input id="newClassName" placeholder="Class name, e.g. Period 3" maxlength="40" style="padding:10px;border:2px solid #c9d1f0;border-radius:10px;font-size:16px;min-width:260px">
+      <button class="btn small" type="submit">Add a class</button>
+    </form>
+    <p class="muted" id="noClasses">Add a class to get a class code for your students.</p>
+  </div>
+
+  <div id="classes"></div>
+
+  <div class="panel">
+    <h3 style="margin-top:0">Good to know</h3>
+    <ul class="muted" style="line-height:1.6;margin:0;padding-left:20px">
+      <li>This page only opens on the computer running Word Climb. Students cannot see it.</li>
+      <li>Students sign in with the class code, first name, last initial and a 4-number PIN. PINs are scrambled before saving; nobody can read them back. If a student forgets, set a new PIN here.</li>
+      <li>Extra time gives that student a longer run (7½ or 10 minutes). Every student can pause.</li>
+      <li>Games on for this class: turn Classic Climb or Wall Dash off for a lesson. Wall Dash opens after a student finishes one Classic run (or right away if Classic is off). "Falling junk" can be set to Slower or Off for students who need a calmer game.</li>
+      <li>Scores are saved in: <code id="dataFile"></code>. Copy that folder to back up.</li>
+    </ul>
+  </div>
+</main>
+
+<div class="modal hidden" id="modal"><div class="panel" id="modalBody"></div></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const H = { 'Content-Type': 'application/json', 'X-Word-Climb': 'teacher' };
+  let state = null, modalOpen = false;
+  const fmtDate = s => s ? new Date(s).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—';
+  const TIME = { standard: '5 min', 'extra-50': '7½ min', 'extra-100': '10 min' };
+
+  async function post(path, body) {
+    const r = await fetch(path, { method: 'POST', headers: H, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Something went wrong');
+    return d;
+  }
+  function el(tag, attrs = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+    }
+    kids.forEach(k => k != null && e.append(k));
+    return e;
+  }
+
+  function modal(title, fields, okText, onOk, danger) {
+    modalOpen = true;
+    const body = $('modalBody'); body.textContent = '';
+    body.append(el('h3', { style: 'margin-top:0', text: title }));
+    const inputs = {};
+    fields.forEach(f => {
+      if (f.note) { body.append(el('p', { text: f.note })); return; }
+      const i = el('input', { value: f.value || '', maxlength: f.max || 40, inputmode: f.numeric ? 'numeric' : 'text' });
+      inputs[f.key] = i;
+      body.append(el('label', { class: 'field' }, document.createTextNode(f.label), i));
+    });
+    const err = el('p', { class: 'err' });
+    body.append(err);
+    const close = () => { $('modal').classList.add('hidden'); modalOpen = false; };
+    const ok = el('button', { class: 'btn small' + (danger ? ' danger' : ''), type: 'button', text: okText, onclick: async () => {
+      const vals = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value]));
+      try { await onOk(vals); close(); load(); } catch (e) { err.textContent = e.message; }
+    } });
+    body.append(el('div', { class: 'tbar' }, ok, el('button', { class: 'btn small secondary', type: 'button', text: 'Cancel', onclick: close })));
+    $('modal').classList.remove('hidden');
+    const first = body.querySelector('input'); (first || ok).focus();
+  }
+
+  function render() {
+    $('status').textContent = state.addresses.length
+      ? `Running. Students join at http://${state.addresses[0]}:${state.port}`
+      : 'Running, but this computer is not on a network. Connect it to the school Wi-Fi.';
+    $('dataFile').textContent = state.dataFile;
+    $('noClasses').classList.toggle('hidden', state.classes.length > 0);
+    const wrap = $('classes'); wrap.textContent = '';
+    state.classes.forEach(c => {
+      const p = el('div', { class: 'panel', 'data-code': c.code });
+      p.append(el('div', { class: 'tbar', style: 'justify-content:space-between' },
+        el('div', {}, el('h2', { style: 'margin:0', text: c.name }), el('div', {}, document.createTextNode('Class code '), el('span', { class: 'codebig', text: c.code }))),
+        el('div', { class: 'tbar' },
+          el('a', { class: 'btn small', href: '/board?c=' + c.code, target: '_blank', style: 'text-decoration:none', text: 'Open board + QR' }),
+          el('a', { class: 'btn small secondary', href: '/api/teacher/export.csv?c=' + c.code, style: 'text-decoration:none', text: 'Download scores (CSV)' }),
+          el('button', { class: 'btn small secondary', text: 'Rename class', onclick: () => modal('Rename class', [{ key: 'name', label: 'Class name', value: c.name }], 'Save', v => post('/api/teacher/class/rename', { code: c.code, name: v.name })) }),
+          el('button', { class: 'btn small danger', text: 'Reset board', onclick: () => modal('Reset the ' + c.name + ' board?', [
+            { note: 'This clears every best score, run count and missed-word list in this class. Students keep their names and PINs. This cannot be undone. Tip: download the CSV first.' },
+            { key: 'confirm', label: 'Type RESET to confirm', max: 10 }], 'Reset board', v => post('/api/teacher/class/reset-board', { code: c.code, confirm: v.confirm.trim().toUpperCase() }), true) }),
+        )));
+      const gsw = (key, label) => {
+        const cb = el('input', { type: 'checkbox', onchange: async e => { try { await post('/api/teacher/class/games', { code: c.code, game: key, on: e.target.checked }); } catch (x) { e.target.checked = !e.target.checked; alert(x.message); } load(); } });
+        cb.checked = !!c.games[key];
+        return el('label', { class: 'gsw' }, cb, document.createTextNode(' ' + label));
+      };
+      const calm = el('select', { 'aria-label': 'Wall Dash falling junk', onchange: async e => { try { await post('/api/teacher/class/calm', { code: c.code, calm: e.target.value }); } catch (x) { alert(x.message); } } });
+      [['normal', 'Normal'], ['slow', 'Slower'], ['off', 'Off']].forEach(([k, v]) => calm.append(new Option(v, k, false, k === c.calm)));
+      p.append(el('div', { class: 'tbar gamesbar' }, el('b', { text: 'Games on for this class:' }), gsw('classic', 'Classic Climb'), gsw('dash', 'Wall Dash'),
+        el('label', { class: 'gsw' }, document.createTextNode('Wall Dash falling junk: '), calm)));
+      if (c.lastReset) p.append(el('p', { class: 'muted', style: 'margin:6px 0 0', text: 'Board last reset ' + fmtDate(c.lastReset) }));
+      if (!c.players.length) {
+        p.append(el('p', { class: 'muted', text: 'No students yet. Click "Open board + QR" and put it on the screen.' }));
+      } else {
+        const t = el('table');
+        t.append(el('tr', {}, ...['Name', 'Classic best', 'Level', 'Runs', 'Wall Dash best', 'Level', 'Runs', 'First try', 'Most missed', 'Last played', 'Run time', ''].map(h => el('th', { text: h }))));
+        c.players.forEach(s => {
+          const sel = el('select', { 'aria-label': 'Run time for ' + s.name, onchange: async e => { try { await post('/api/teacher/player/time', { code: c.code, pid: s.pid, time: e.target.value }); } catch (x) { alert(x.message); } } });
+          Object.entries(TIME).forEach(([k, v]) => sel.append(new Option(v, k, false, k === s.time)));
+          t.append(el('tr', {},
+            el('td', { class: 'nm' }, el('b', { text: s.name }), s.playing ? el('span', { class: 'pill live', style: 'margin-left:6px', text: 'climbing' }) : s.dashing ? el('span', { class: 'pill live', style: 'margin-left:6px', text: 'wall dash' }) : null),
+            el('td', { text: String(s.best) }), el('td', { text: s.bestLevel ? String(s.bestLevel) : '—' }), el('td', { text: String(s.runs) }),
+            el('td', { text: String(s.dashBest) }), el('td', { text: s.dashLevel ? String(s.dashLevel) : '—' }), el('td', { text: String(s.dashRuns) }),
+            el('td', { text: s.accuracy == null ? '—' : s.accuracy + '%' }),
+            el('td', { text: s.missed.map(m => m.w).join(', ') || '—' }),
+            el('td', { text: fmtDate(s.lastPlayed) }),
+            el('td', {}, sel),
+            el('td', { style: 'white-space:nowrap' },
+              el('button', { class: 'btn small secondary', text: 'Rename', onclick: () => modal('Rename ' + s.name, [{ key: 'first', label: 'First name', value: s.first, max: 20 }, { key: 'initial', label: 'Last initial', value: s.initial, max: 1 }], 'Save', v => post('/api/teacher/player/rename', { code: c.code, pid: s.pid, first: v.first, initial: v.initial })) }),
+              document.createTextNode(' '),
+              el('button', { class: 'btn small secondary', text: 'New PIN', onclick: () => modal('New PIN for ' + s.name, [{ key: 'pin', label: '4-number PIN (tell the student)', max: 4, numeric: true }], 'Set PIN', v => post('/api/teacher/player/pin', { code: c.code, pid: s.pid, pin: v.pin.trim() })) }),
+              document.createTextNode(' '),
+              el('button', { class: 'btn small danger', text: 'Remove', onclick: () => modal('Remove ' + s.name + '?', [{ note: 'This deletes the student and their scores from this class.' }], 'Remove', () => post('/api/teacher/player/remove', { code: c.code, pid: s.pid }), true) }),
+            )));
+        });
+        p.append(el('div', { style: 'overflow-x:auto;margin-top:12px' }, t));
+        if (c.classMissed.length) p.append(el('p', { style: 'margin-bottom:0' }, el('b', { text: 'Most missed in this class: ' }), document.createTextNode(c.classMissed.map(m => `${m.w} (${m.n})`).join(', '))));
+      }
+      wrap.append(p);
+    });
+  }
+
+  async function load() {
+    try {
+      const r = await fetch('/api/teacher/state', { headers: H });
+      state = await r.json();
+      if (!r.ok) { $('status').textContent = state.error; return; }
+      render();
+    } catch (e) { $('status').textContent = 'Word Climb is not running. Double-click the Start file again.'; }
+  }
+  $('newClass').addEventListener('submit', async e => {
+    e.preventDefault();
+    await post('/api/teacher/class/create', { name: $('newClassName').value });
+    $('newClassName').value = ''; load();
+  });
+  load();
+  setInterval(() => { if (!modalOpen && !document.querySelector('select:focus')) load(); }, 5000);
+})();
+</script>
+</body>
+</html>

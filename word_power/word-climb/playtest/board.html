@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Climb · Playtest board</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<style>.btabs{display:flex;gap:8px;margin:10px 0}.btab{font-family:var(--block);font-size:14px;padding:8px 14px;border-radius:10px;border:3px solid #141018;background:#f1f1ee;color:#141018;box-shadow:0 4px 0 #141018;min-height:44px;cursor:pointer}.btab.on{background:var(--lime)}</style></head>
+<body>
+<main class="board">
+  <section>
+    <div class="logo big"><span class="w">Word</span><span class="c">Climb</span></div>
+    <p class="sub">Playtest board</p>
+    <div class="btabs" role="tablist"><button type="button" class="btab" id="tabClassic" role="tab">CLASSIC CLIMB</button><button type="button" class="btab" id="tabDash" role="tab">WALL DASH</button></div>
+    <p class="meta" id="meta"></p>
+    <ol class="lb" id="lb"></ol>
+    <div class="board-sensei" id="emptyWrap"><div class="sn" id="bSensei" aria-hidden="true"></div><div class="say">No scores yet. Play a run first!</div></div>
+  </section>
+  <aside class="join" style="text-align:left">
+    <div class="jh">PLAYTEST EDITION</div>
+    <p>Everything here is saved in this browser only. The classroom version runs on a server and adds the QR join, class codes and the Teacher page.</p>
+    <p><a class="btn lime" href="index.html">Play</a></p>
+    <label class="field">RUN TIME FOR EVERYONE (TO TRY EXTRA TIME)
+      <select id="time" style="padding:6px;border-radius:8px;border:3px solid #141018;font-family:var(--read)"><option value="5">5 min</option><option value="7.5">7½ min</option><option value="10">10 min</option></select>
+    </label>
+    <label class="field">WALL DASH FALLING JUNK (CALM OPTION)
+      <select id="calm" style="padding:6px;border-radius:8px;border:3px solid #141018;font-family:var(--read)"><option value="normal">Normal</option><option value="slow">Slower</option><option value="off">Off</option></select>
+    </label>
+    <p><button class="btn small danger" id="reset">Reset board</button></p>
+    <p class="muted" id="msg" style="font-size:14px"></p>
+  </aside>
+</main>
+<script src="words.js"></script><script src="game.js"></script><script src="local-api.js"></script><script src="art/sensei.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const st = document.createElement('style'); st.textContent = SENSEI_CSS; document.head.append(st);
+  $('bSensei').innerHTML = senseiSVG('happy');
+  let game = new URLSearchParams(location.search).get('game') === 'dash' ? 'dash' : 'classic';
+  function tabs() { $('tabClassic').classList.toggle('on', game === 'classic'); $('tabDash').classList.toggle('on', game === 'dash');
+    $('tabClassic').setAttribute('aria-selected', String(game === 'classic')); $('tabDash').setAttribute('aria-selected', String(game === 'dash')); }
+  $('tabClassic').onclick = () => { game = 'classic'; tabs(); refresh(); };
+  $('tabDash').onclick = () => { game = 'dash'; tabs(); refresh(); };
+  $('calm').value = WC_PLAYTEST.getCalm();
+  $('calm').onchange = e => { WC_PLAYTEST.setCalm(e.target.value); $('msg').textContent = 'Saved. Applies to the next Wall Dash run.'; };
+  tabs();
+  function refresh() {
+    const top = game === 'dash' ? WC_PLAYTEST.dashBoard() : WC_PLAYTEST.board();
+    $('meta').textContent = WC_PLAYTEST.players() + ' players on this computer';
+    const lb = $('lb'); lb.textContent = '';
+    top.slice(0, 15).forEach((r, i) => {
+      const li = document.createElement('li');
+      const s = (c, t) => { const e = document.createElement('span'); e.className = c; e.textContent = t; li.append(e); };
+      s('r', '#' + (i + 1)); s('n', r.name); s('l', 'LEVEL ' + r.level); s('s', r.best); lb.append(li);
+    });
+    $('emptyWrap').classList.toggle('hidden', top.length > 0);
+  }
+  $('time').onchange = e => { WC_PLAYTEST.setTime(+e.target.value); $('msg').textContent = 'Saved. Applies to the next run for every player.'; };
+  let armed = false;
+  $('reset').onclick = () => {
+    if (!armed) { armed = true; $('reset').textContent = 'Click again to clear all players and scores'; setTimeout(() => { armed = false; $('reset').textContent = 'Reset board'; }, 4000); return; }
+    WC_PLAYTEST.reset(); armed = false; $('reset').textContent = 'Reset board'; $('msg').textContent = 'Board cleared.'; refresh();
+  };
+  refresh(); setInterval(refresh, 2000);
+})();
+</script>
+</body></html>

@@ -16,7 +16,7 @@ Status: working copy, not yet played by a person, not yet tested in a real Schoo
 | `art-source/battle-cast-v1/` | Opposites Battle character rig (`cast.js`), preview page, Character DNA, pose sheet. Approved by the director, not yet wired into the game. | project files |
 | `art-source/lex-sensei-v1/` | DJ Sensei (Lex the word coach) vector source, preview, mood sheet. The same art is already inside `game/index.html`. | project files |
 
-Not included on purpose: Say What?! (idioms book), Word Climb, Book 2, the older `word-power-series-working.zip` (superseded by the play build),
+Say What?!, Word Power II, Word Climb and Word Climb II now live in their own folders under `word_power/` (see `word_power/README.md`). The printable workbook is in `workbook/`. Not included on purpose: the older `word-power-series-working.zip` (superseded by the play build),
 the built SCORM zip (rebuild it with the script), and the 3.4 MB battle-cast GIF (preview only).
 
 ## Build the SCORM 1.2 package
