@@ -1,0 +1,25 @@
+# Falling Seals (timed): two practice rounds, then a timed round that is paused
+# and resumed. Answers are read from the page's own globals (examples, options,
+# roundIndex) so the script does not depend on the random lane order.
+goto falling-seals.html
+clear
+click #begin
+eval answer(options.indexOf(examples[roundIndex][1])); find('feedback').textContent
+click #advance
+eval answer(options.indexOf(examples[roundIndex][1])); find('feedback').textContent
+click #advance
+eval roundIndex + ' ' + find('round').textContent
+sleep 1800
+click #pause
+eval [paused, find('time-left').style.width]
+sleep 1500
+eval find('time-left').style.width
+ss seals-paused
+press P
+sleep 500
+eval [paused, find('time-left').style.width]
+# wrong lane on purpose: the seal stays for a guided retry
+eval answer((options.indexOf(examples[roundIndex][1]) + 1) % 3); find('feedback').textContent
+ss seals-wrong
+errors
+quit
