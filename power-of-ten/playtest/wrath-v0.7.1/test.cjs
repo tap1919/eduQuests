@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');const bank=JSON.parse(fs.readFileSync('bank.json'));
+const code=fs.readFileSync('engine.js','utf8');let ctx=vm.createContext({bank,Math,console});vm.runInContext(code,ctx);const run=s=>vm.runInContext(s,ctx);
+assert(run("normalize('1,000.00')==='1000'&&normalize('.03')==='0.03'&&normalize('0.03')==='0.03'&&normalize('1e3')===null&&normalize('1,00')===null"));
+run('let pool=createPool(bank),seen=new Set();for(let i=0;i<200;i++)for(let j=0;j<5;j++){let q=pool.draw(j);if(seen.has(q.id))throw Error("repeat");seen.add(q.id)}');assert.equal(run('seen.size'),1000);
+assert(run('pool.remaining().every(n=>n===0)'));run('for(let j=0;j<5;j++)pool.draw(j)');assert(run('pool.remaining().every(n=>n===199)'));
+run('pool=createPool(bank);let b=createBattle(pool);let used=new Set();let sample=()=>{const q=b.state.q;used.add(q.id);return q}');
+assert(run('b.state.hero===100&&b.state.boss===160'));
+assert(run("b.attack('')===null&&b.state.log.length===0"));
+assert(run('b.hint()===1&&b.hint()===2&&b.hint()===2&&b.state.hero===100'));
+assert(run('sample();b.attack(b.state.q.answer).ok&&b.state.boss===150&&b.state.hero===100'));
+assert(run('b.attack(b.state.q.answer)===null&&b.state.log.length===1'));assert(run('b.next()&&!b.next()'));
+run('while(b.state.status==="battle"){sample();b.attack(b.state.q.answer);b.next()}');assert(run('b.state.status==="victory"&&b.state.boss===0&&b.state.hits===16&&b.state.log.length===16&&b.state.hero===100&&b.state.scores.every(n=>n>=3)'));
+assert(run('!b.next()&&b.attack(b.state.q.answer)===null'));
+run('b=createBattle(pool);function wrong(q){return q.options?q.options.find(v=>v!==q.answer):"999999999999999"};while(b.state.status==="battle"){let q=sample();b.attack(wrong(q));b.next()}');assert(run('b.state.status==="defeat"&&b.state.hero===0&&b.state.boss===160&&b.state.log.length===5'));assert.equal(run('used.size'),21);
+run('b=createBattle(pool);let ph=[];for(let i=0;i<20&&b.state.status==="battle";i++){let q=sample();let outcome=b.attack(i<4?wrong(q):q.answer);ph.push(outcome.phase);b.next()}');assert(run('b.state.status==="victory"&&b.state.hero===20&&b.state.boss===0&&b.state.log.length===20&&b.state.hits===16&&b.state.misses===4'));assert(run('ph.includes(1)&&ph.includes(2)&&ph.includes(3)'));assert.equal(run('used.size'),41);
+run('let outcomes={victory:0,defeat:0};for(let i=0;i<2000;i++){let t=createBattle(createPool(bank));while(t.state.status==="battle"){let q=t.state.q;t.attack(Math.random()<.8?q.answer:wrong(q));t.next()}if(t.state.hero<0||t.state.boss<0||t.state.log.length>20||t.state.asked.some(v=>v>4)||t.state.status==="victory"&&t.state.boss!==0||t.state.status==="defeat"&&t.state.hero!==0)throw Error("invariant");outcomes[t.state.status]++}');console.log('PASS fresh decks, balanced cycles, invalid and repeated input, free hints, 16-hit win, 5-miss defeat, 20-turn boundary, phase transitions, 2,000 randomized battles',run('outcomes'));
+const html=fs.readFileSync('../Power_of_Ten_Wrath_of_the_Pharaoh_v0.7.1.html','utf8');let scripts=[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)];new vm.Script(scripts[0][1]);new vm.Script(scripts[2][1]);assert.equal(JSON.parse(scripts[1][1]).length,1000);assert(!html.includes('@@'));console.log('PASS packaged script syntax and embedded bank');
