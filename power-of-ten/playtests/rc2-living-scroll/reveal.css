@@ -1,0 +1,19 @@
+dialog.ls-reveal{box-sizing:border-box;width:min(690px,94vw);max-width:94vw;max-height:94vh;margin:auto;padding:clamp(12px,2.2vw,22px);overflow:auto;border:1px solid #a59462;border-radius:12px;color:#f9e9be;background:radial-gradient(ellipse at center,#234944 0%,#142b31 52%,#0b1a21 100%);text-align:center;box-shadow:0 20px 80px #0009}
+dialog.ls-reveal::backdrop{background:#07171bd6}
+.ls-reveal .ls-title{font:bold clamp(21px,4vw,32px)/1.18 Georgia,serif;color:#f9e9be;margin:0 0 6px}
+.ls-stage{position:relative;width:min(100%,580px,62vh);aspect-ratio:742/336;margin:auto;isolation:isolate;filter:drop-shadow(0 7px 8px #0008)}
+.ls-stage img{position:absolute;display:block;object-fit:contain;pointer-events:none;max-width:none;max-height:none;margin:0;border:0}
+.ls-paper{width:88.95%;height:80.36%;left:5.525%;top:9.82%;clip-path:inset(0 43.5%);animation:ls-paper 1.2s cubic-bezier(.3,.05,.2,1) forwards}
+.ls-left,.ls-right{width:11.05%;height:100%;top:0;z-index:2}
+.ls-left{left:44.2%;animation:ls-left 1.2s cubic-bezier(.3,.05,.2,1) forwards}
+.ls-right{right:44.2%;animation:ls-right 1.2s cubic-bezier(.3,.05,.2,1) forwards}
+.ls-emblem{width:19%;height:42%;left:40.5%;top:29%;z-index:3;filter:drop-shadow(0 0 10px #f4bf5e99);animation:ls-seal 1.2s ease both}
+@keyframes ls-paper{to{clip-path:inset(0 0)}}@keyframes ls-left{to{left:0}}@keyframes ls-right{to{right:0}}
+@keyframes ls-seal{0%,18%{opacity:1}38%{opacity:0;transform:translateY(-18%)}72%{opacity:0;transform:none}100%{opacity:1;transform:none}}
+.ls-reveal.ls-static .ls-stage img{animation:none}.ls-static .ls-paper{clip-path:inset(0 0)}.ls-static .ls-left{left:0}.ls-static .ls-right{right:0}
+.ls-status{color:#f5e9c9;font-size:16px;margin:8px 0}
+.ls-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.ls-actions button{font:700 16px/1.2 system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid #c5a96e;cursor:pointer}
+.ls-actions .ls-read{background:#e9c578;color:#30220f}.ls-actions .ls-skip{background:#183a42;color:#fff4d9}
+.ls-actions button:disabled{opacity:.45;cursor:default}.ls-actions button[hidden]{display:none}.ls-actions button:focus-visible{outline:3px solid #70e4da;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.ls-reveal .ls-stage img{animation:none}.ls-reveal .ls-paper{clip-path:inset(0 0)}.ls-reveal .ls-left{left:0}.ls-reveal .ls-right{right:0}}
