@@ -1,0 +1,3 @@
+# Narrated Teaching Academy — local reproduction
+Requires Python with Pillow, ffmpeg/ffprobe, DejaVu fonts and the three approved Vector MP3 tracks (kept private). The .json files have the corresponding aligned transcript, not audio credentials. Original assets extracted only from an exact previous campaign HTML locally.
+Run render.py BASE_HTML one, seals, scribes; it renders the three matching films. Run build.py BASE_HTML BASE_PREVIEW OUTPUT_DIR. Run test.cjs BASE_HTML OUTPUT_CAMPAIGN OUTPUT_PREVIEW. Source-only branch; retrieve finished playable HTML and private media from Creative Director's saved files. No external runtime dependency or live deployment. Prior captioned browser fallback remains. Previous artifact is rollback.
