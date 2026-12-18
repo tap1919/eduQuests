@@ -1,0 +1,585 @@
+{
+  "k": "scribes",
+  "words": [
+    {
+      "text": "Welcome",
+      "type": "word",
+      "start": 0,
+      "end": 0.4
+    },
+    {
+      "text": "to",
+      "type": "word",
+      "start": 0.453,
+      "end": 0.56
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 0.58,
+      "end": 0.64
+    },
+    {
+      "text": "Chamber",
+      "type": "word",
+      "start": 0.69,
+      "end": 1.04
+    },
+    {
+      "text": "of",
+      "type": "word",
+      "start": 1.067,
+      "end": 1.12
+    },
+    {
+      "text": "Scribes.",
+      "type": "word",
+      "start": 1.24,
+      "end": 1.84
+    },
+    {
+      "text": "Let's",
+      "type": "word",
+      "start": 2.06,
+      "end": 2.88
+    },
+    {
+      "text": "turn",
+      "type": "word",
+      "start": 2.912,
+      "end": 3.04
+    },
+    {
+      "text": "number",
+      "type": "word",
+      "start": 3.086,
+      "end": 3.36
+    },
+    {
+      "text": "words",
+      "type": "word",
+      "start": 3.467,
+      "end": 4
+    },
+    {
+      "text": "into",
+      "type": "word",
+      "start": 4.064,
+      "end": 4.32
+    },
+    {
+      "text": "digits.",
+      "type": "word",
+      "start": 4.411,
+      "end": 5.04
+    },
+    {
+      "text": "Three",
+      "type": "word",
+      "start": 5.187,
+      "end": 5.92
+    },
+    {
+      "text": "thousand",
+      "type": "word",
+      "start": 5.991,
+      "end": 6.56
+    },
+    {
+      "text": "forty-two",
+      "type": "word",
+      "start": 6.6,
+      "end": 7.12
+    },
+    {
+      "text": "means",
+      "type": "word",
+      "start": 7.2,
+      "end": 7.6
+    },
+    {
+      "text": "three",
+      "type": "word",
+      "start": 7.653,
+      "end": 7.92
+    },
+    {
+      "text": "thousands,",
+      "type": "word",
+      "start": 7.992,
+      "end": 8.88
+    },
+    {
+      "text": "zero",
+      "type": "word",
+      "start": 8.96,
+      "end": 9.28
+    },
+    {
+      "text": "hundreds,",
+      "type": "word",
+      "start": 9.333,
+      "end": 10.16
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 10.192,
+      "end": 10.32
+    },
+    {
+      "text": "tens",
+      "type": "word",
+      "start": 10.432,
+      "end": 10.88
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 10.94,
+      "end": 11.12
+    },
+    {
+      "text": "two",
+      "type": "word",
+      "start": 11.2,
+      "end": 11.44
+    },
+    {
+      "text": "ones.",
+      "type": "word",
+      "start": 11.552,
+      "end": 12.08
+    },
+    {
+      "text": "Four",
+      "type": "word",
+      "start": 12.272,
+      "end": 13.04
+    },
+    {
+      "text": "thousand",
+      "type": "word",
+      "start": 13.084,
+      "end": 13.44
+    },
+    {
+      "text": "five",
+      "type": "word",
+      "start": 13.52,
+      "end": 13.84
+    },
+    {
+      "text": "needs",
+      "type": "word",
+      "start": 13.92,
+      "end": 14.32
+    },
+    {
+      "text": "zeros",
+      "type": "word",
+      "start": 14.427,
+      "end": 14.96
+    },
+    {
+      "text": "in",
+      "type": "word",
+      "start": 15.013,
+      "end": 15.12
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 15.14,
+      "end": 15.2
+    },
+    {
+      "text": "hundreds",
+      "type": "word",
+      "start": 15.262,
+      "end": 15.76
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 15.8,
+      "end": 15.92
+    },
+    {
+      "text": "tens",
+      "type": "word",
+      "start": 16.032,
+      "end": 16.48
+    },
+    {
+      "text": "places.",
+      "type": "word",
+      "start": 16.549,
+      "end": 17.12
+    },
+    {
+      "text": "Write",
+      "type": "word",
+      "start": 17.293,
+      "end": 18.16
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 18.24,
+      "end": 18.56
+    },
+    {
+      "text": "thousand",
+      "type": "word",
+      "start": 18.613,
+      "end": 19.04
+    },
+    {
+      "text": "five,",
+      "type": "word",
+      "start": 19.152,
+      "end": 20
+    },
+    {
+      "text": "not",
+      "type": "word",
+      "start": 20.08,
+      "end": 20.32
+    },
+    {
+      "text": "forty-five.",
+      "type": "word",
+      "start": 20.387,
+      "end": 21.28
+    },
+    {
+      "text": "In",
+      "type": "word",
+      "start": 21.52,
+      "end": 22
+    },
+    {
+      "text": "these",
+      "type": "word",
+      "start": 22.04,
+      "end": 22.24
+    },
+    {
+      "text": "inscriptions,",
+      "type": "word",
+      "start": 22.3,
+      "end": 23.04
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 23.14,
+      "end": 23.44
+    },
+    {
+      "text": "separates",
+      "type": "word",
+      "start": 23.504,
+      "end": 24.08
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 24.1,
+      "end": 24.16
+    },
+    {
+      "text": "whole",
+      "type": "word",
+      "start": 24.213,
+      "end": 24.48
+    },
+    {
+      "text": "number",
+      "type": "word",
+      "start": 24.537,
+      "end": 24.88
+    },
+    {
+      "text": "from",
+      "type": "word",
+      "start": 24.928,
+      "end": 25.12
+    },
+    {
+      "text": "its",
+      "type": "word",
+      "start": 25.16,
+      "end": 25.28
+    },
+    {
+      "text": "decimal",
+      "type": "word",
+      "start": 25.35,
+      "end": 25.84
+    },
+    {
+      "text": "part.",
+      "type": "word",
+      "start": 25.92,
+      "end": 26.4
+    },
+    {
+      "text": "Six",
+      "type": "word",
+      "start": 26.74,
+      "end": 27.76
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 27.84,
+      "end": 28.08
+    },
+    {
+      "text": "nine",
+      "type": "word",
+      "start": 28.16,
+      "end": 28.48
+    },
+    {
+      "text": "hundredths",
+      "type": "word",
+      "start": 28.53,
+      "end": 29.04
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 29.227,
+      "end": 29.6
+    },
+    {
+      "text": "six",
+      "type": "word",
+      "start": 29.72,
+      "end": 30.08
+    },
+    {
+      "text": "point",
+      "type": "word",
+      "start": 30.147,
+      "end": 30.48
+    },
+    {
+      "text": "zero",
+      "type": "word",
+      "start": 30.544,
+      "end": 30.8
+    },
+    {
+      "text": "nine.",
+      "type": "word",
+      "start": 30.928,
+      "end": 31.52
+    },
+    {
+      "text": "Four",
+      "type": "word",
+      "start": 31.744,
+      "end": 32.64
+    },
+    {
+      "text": "thousand",
+      "type": "word",
+      "start": 32.693,
+      "end": 33.12
+    },
+    {
+      "text": "five",
+      "type": "word",
+      "start": 33.2,
+      "end": 33.52
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 33.56,
+      "end": 33.68
+    },
+    {
+      "text": "eight",
+      "type": "word",
+      "start": 33.72,
+      "end": 33.92
+    },
+    {
+      "text": "hundredths",
+      "type": "word",
+      "start": 33.97,
+      "end": 34.48
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 34.693,
+      "end": 35.12
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 35.168,
+      "end": 35.36
+    },
+    {
+      "text": "thousand",
+      "type": "word",
+      "start": 35.431,
+      "end": 36
+    },
+    {
+      "text": "five",
+      "type": "word",
+      "start": 36.064,
+      "end": 36.32
+    },
+    {
+      "text": "point",
+      "type": "word",
+      "start": 36.4,
+      "end": 36.8
+    },
+    {
+      "text": "zero",
+      "type": "word",
+      "start": 36.88,
+      "end": 37.2
+    },
+    {
+      "text": "eight.",
+      "type": "word",
+      "start": 37.28,
+      "end": 37.84
+    },
+    {
+      "text": "Remember",
+      "type": "word",
+      "start": 37.991,
+      "end": 39.2
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 39.24,
+      "end": 39.36
+    },
+    {
+      "text": "empty",
+      "type": "word",
+      "start": 39.453,
+      "end": 39.92
+    },
+    {
+      "text": "tenths",
+      "type": "word",
+      "start": 40,
+      "end": 40.4
+    },
+    {
+      "text": "place.",
+      "type": "word",
+      "start": 40.48,
+      "end": 40.96
+    },
+    {
+      "text": "Read",
+      "type": "word",
+      "start": 41.152,
+      "end": 41.92
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 41.94,
+      "end": 42
+    },
+    {
+      "text": "words,",
+      "type": "word",
+      "start": 42.093,
+      "end": 42.96
+    },
+    {
+      "text": "place",
+      "type": "word",
+      "start": 43.013,
+      "end": 43.28
+    },
+    {
+      "text": "each",
+      "type": "word",
+      "start": 43.344,
+      "end": 43.6
+    },
+    {
+      "text": "digit,",
+      "type": "word",
+      "start": 43.667,
+      "end": 44.4
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 44.44,
+      "end": 44.56
+    },
+    {
+      "text": "check",
+      "type": "word",
+      "start": 44.627,
+      "end": 44.96
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 45,
+      "end": 45.12
+    },
+    {
+      "text": "zeros.",
+      "type": "word",
+      "start": 45.213,
+      "end": 45.76
+    },
+    {
+      "text": "Let's",
+      "type": "word",
+      "start": 46.06,
+      "end": 47.04
+    },
+    {
+      "text": "decode",
+      "type": "word",
+      "start": 47.131,
+      "end": 47.68
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 47.7,
+      "end": 47.76
+    },
+    {
+      "text": "inscriptions!",
+      "type": "word",
+      "start": 47.82,
+      "end": 48.72
+    }
+  ],
+  "lines": [
+    "Welcome to the Chamber of Scribes. Let's turn number words into digits.",
+    "Three thousand forty-two means three thousands, zero hundreds, four tens and two ones.",
+    "Four thousand five needs zeros in the hundreds and tens places. Write four thousand five, not forty-five.",
+    "In these inscriptions, and separates the whole number from its decimal part. Six and nine hundredths is six point zero nine.",
+    "Four thousand five and eight hundredths is four thousand five point zero eight. Remember the empty tenths place.",
+    "Read the words, place each digit, and check the zeros. Let's decode the inscriptions!"
+  ],
+  "duration": 48.72,
+  "id": "DudOhCtwAAxmC9nkXBGj"
+}
