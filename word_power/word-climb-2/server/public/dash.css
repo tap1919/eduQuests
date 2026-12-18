@@ -1,0 +1,85 @@
+/* Word Climb: Wall Dash v0.1 (playtest edition) */
+.gpick{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;gap:10px;margin:12px 0 4px}
+.gcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;background:#f1f1ee;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 12px;box-shadow:0 5px 0 var(--ink);min-height:92px;cursor:pointer;font-family:var(--read)}
+.gcard .gt{font-family:var(--block);font-size:15px}
+.gcard .gs{font-size:13px}
+.gcard .gb{font-size:12px;font-weight:600;margin-top:auto;background:#fff;border:2px solid var(--ink);border-radius:7px;padding:2px 6px}
+.gcard.on{background:var(--lime);box-shadow:0 5px 0 var(--ink),0 0 0 3px var(--cyan)}
+.gcard.locked{opacity:.65;cursor:not-allowed}
+.gcard:focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+.pickmsg{grid-column:1/-1;margin:0;font-size:13px;color:#a11;min-height:0}
+.dash-rules li:nth-child(1)::before{content:"🕹"} .dash-rules li:nth-child(2)::before{content:"⭐"} .dash-rules li:nth-child(3)::before{content:"💡"} .dash-rules li:nth-child(4)::before{content:"🥫"}
+
+.dash .hearts{display:flex;gap:4px;margin-right:auto;margin-left:10px}
+.dash .heart{width:36px;height:32px;display:inline-block}
+.dash .heart svg{width:100%;height:100%;display:block}
+.dash .heart.h0 .f,.dash .heart.h0 .h{display:none} .dash .heart.h1 .f{display:none} .dash .heart.h2 .h{display:none}
+.dstage{display:flex;justify-content:center;gap:16px;padding:12px 16px;min-height:0;max-width:1360px;width:100%;margin:0 auto}
+.dside{width:200px;display:flex;flex-direction:column;gap:12px;flex:none}
+.dcard{background:rgba(0,0,0,.55);border:3px solid #000;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
+.dcard h4{margin:0 0 6px;font-family:var(--block);font-weight:400;font-size:12px;letter-spacing:.06em;color:var(--lime)}
+.key{display:inline-block;min-width:24px;text-align:center;background:#f1f1ee;color:var(--ink);border:2px solid #000;border-radius:6px;font-family:var(--block);font-size:12px;padding:2px 5px;box-shadow:0 3px 0 #000;margin:2px}
+.gatebar{height:12px;border:2px solid #000;border-radius:6px;background:#2b2d35;margin-top:6px;overflow:hidden}
+.gatebar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .4s}
+.dsensei{display:flex;gap:8px;align-items:center} .dsensei .sn{width:60px;height:80px;flex:none}
+.dwall{position:relative;flex:1;max-width:620px;min-width:0;border:4px solid var(--ink);border-radius:18px;overflow:hidden;touch-action:none;
+  background:linear-gradient(180deg,rgba(24,200,255,.14),rgba(255,46,151,.12)),repeating-linear-gradient(0deg,#2b2d35 0 26px,#101115 26px 30px)}
+.dwall.hurt{box-shadow:inset 0 0 0 6px rgba(255,138,31,.8)}
+.dwall .lane{position:absolute;top:0;bottom:0;border-left:2px dashed rgba(255,255,255,.07)}
+.dwall .hold{position:absolute;width:22px;height:16px;margin:0 0 -8px -11px;border-radius:50%;border:3px solid var(--ink);background:#55525e}
+.dwall .ledge{position:absolute;left:8px;right:8px;height:14px;margin-bottom:-7px;border:3px solid var(--ink);border-radius:6px;background:repeating-linear-gradient(45deg,var(--yellow) 0 10px,var(--ink) 10px 16px)}
+.dwall .ledge.top:not(.open){background:repeating-linear-gradient(45deg,#777 0 10px,var(--ink) 10px 16px)}
+.dwall .lbl{position:absolute;left:50%;transform:translateX(-50%) rotate(-3deg);font-size:12px;z-index:2}
+.dwall .lock{position:absolute;right:12px;font-size:12px;background:#ccc;z-index:3}
+.dwall .lock.open{background:var(--lime)}
+.dwall .msg{position:absolute;left:50%;top:42%;transform:translateX(-50%) rotate(-3deg);font-size:15px;background:var(--orange);z-index:6;white-space:nowrap;max-width:92%;white-space:normal;text-align:center}
+.dwall .climber{position:absolute;left:0;bottom:0;width:76px;height:100px;margin:0 0 -14px -38px;z-index:4;will-change:transform}
+.dwall .junk{position:absolute;left:0;bottom:0;will-change:transform;width:52px;height:46px;margin:0 0 -23px -26px;z-index:5;pointer-events:none}
+.dwall .junk svg{width:100%;height:100%}
+.dwall .warn{position:absolute;top:6px;margin-left:-17px;width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid #000;color:#000;font-family:var(--block);display:flex;align-items:center;justify-content:center;font-size:20px;z-index:5;animation:warnPulse .5s ease-in-out infinite alternate}
+@keyframes warnPulse{to{transform:scale(1.15)}}
+.dwall .trail{position:absolute;top:44px;height:110px;width:6px;margin-left:-3px;background:linear-gradient(180deg,rgba(255,214,10,.6),rgba(255,214,10,0));z-index:1}
+.dwall .wtile{position:absolute;left:0;bottom:0;will-change:transform;z-index:4;pointer-events:none}
+.dwall .wtile span{display:block;transform:translate(-50%,50%);white-space:nowrap;padding:6px 10px;border-radius:12px;background:linear-gradient(#fff7b0,#ffd60a);border:3px solid #000;box-shadow:0 0 14px 4px rgba(157,255,59,.7);font-family:var(--block);font-size:17px;line-height:1;color:#141018;letter-spacing:.5px;animation:wordGlow .6s ease-in-out infinite alternate}
+.dwall .wtile.long span{font-size:14px;padding:6px 7px}
+@keyframes wordGlow{from{box-shadow:0 0 8px 2px rgba(157,255,59,.55)}to{box-shadow:0 0 18px 7px rgba(157,255,59,.85)}}
+@media (max-width:520px){.dwall .wtile span{font-size:13px;padding:5px 6px}.dwall .wtile.long span{font-size:11px;padding:5px 4px}}
+.dpad{display:none;position:fixed;left:0;right:0;bottom:10px;justify-content:space-between;padding:0 14px;pointer-events:none;z-index:20}
+.dpad .side{display:flex;gap:12px;pointer-events:auto}
+.dpad button{width:76px;height:76px;border-radius:20px;background:rgba(241,241,238,.94);border:4px solid #000;box-shadow:0 6px 0 #000;color:#000;font-size:32px;touch-action:none;-webkit-user-select:none;user-select:none}
+.dpad button.up{width:116px;background:var(--lime)}
+.dpad button:active{transform:translateY(3px);box-shadow:0 3px 0 #000}
+.dq{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(10,10,16,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30;overflow:auto}
+.dq .qcard,.dq .qcard.panel{width:min(720px,100%);flex:none;max-height:none;overflow:visible;padding:20px 24px}
+.dq .qcard>:first-child,.dq .qcard>:last-child{margin-top:0;margin-bottom:0}
+.dq .qcard .prompt{text-align:center;font-size:26px}
+.dq .qcard .qtype{align-self:center}
+.dq .choices{grid-template-columns:1fr}
+.dq .choices.words{grid-template-columns:1fr 1fr}
+.dq .coach{margin-top:6px;min-height:96px}
+.dpause{text-align:center;width:min(440px,100%)} .dpause .sn{width:120px;height:160px;margin:0 auto}
+.dpause .btn{margin:4px}
+
+@media (hover: none) and (pointer: coarse){ .dpad{display:flex} .dash .dstage{padding-bottom:104px} }
+@media (max-width: 1100px){ .dside:last-child{display:none} }
+@media (max-width: 860px){ .dside{display:none} .dwall{max-width:none} }
+@media (max-width: 760px){ .dpad{display:flex} .dash .dstage{padding:8px 8px 100px} .dash .hearts .heart{width:28px;height:25px} .dash .topbar .logo{display:none} .dq .choices.words{grid-template-columns:1fr} .gpick{grid-template-columns:1fr} }
+@media (max-height: 520px) and (min-width: 761px){ .dpad{display:none} .dash .dstage{padding:6px 12px} .dside{display:none} }
+/* phone or tablet held sideways: buttons stand in the side margins, beside the wall */
+@media (max-height: 520px) and (hover: none) and (pointer: coarse){
+  .dpad{display:flex;align-items:flex-end;bottom:8px} .dpad .side{flex-direction:column}
+  .dpad button{width:68px;height:68px} .dpad button.up{width:68px;height:120px}
+  .dash .dstage{padding:6px 96px} }
+@media (prefers-reduced-motion: reduce){ .dwall .warn,.dwall .wtile span{animation:none} .gatebar i{transition:none} }
+
+.dwall .splat{position:absolute;left:0;bottom:0;z-index:6;pointer-events:none;width:0;height:0}
+.dwall .splat .blob{position:absolute;left:-72px;bottom:-22px;width:144px;height:63px;transform-origin:50% 90%;animation:splatSquash 2.3s cubic-bezier(.2,1.6,.4,1) forwards;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.dwall .splat .sw{position:absolute;left:0;bottom:-2px;transform:translateX(-50%);font-family:var(--block);font-size:14px;color:#141018;white-space:nowrap;animation:splatText 2.3s ease-out forwards}
+.dwall .splat .minus{position:absolute;left:0;bottom:34px;transform:translateX(-50%);font-family:var(--block);font-size:26px;color:#ff2e97;-webkit-text-stroke:1.5px #000;white-space:nowrap;animation:splatRise 1.3s ease-out forwards}
+.dwall .splat .drop{position:absolute;left:-7px;bottom:0;width:14px;height:14px;border-radius:50% 50% 50% 0;background:#ffd60a;border:2px solid #141018;transition:transform .55s cubic-bezier(.15,.7,.4,1),opacity .5s ease-in .45s}
+@keyframes splatSquash{0%{transform:scale(.5,1.4)}12%{transform:scale(1.25,.55)}26%{transform:scale(.95,1.08)}38%{transform:scale(1,1)}80%{opacity:1}100%{transform:scale(1,1);opacity:0}}
+@keyframes splatText{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes splatRise{0%{transform:translate(-50%,10px) scale(.6);opacity:0}20%{transform:translate(-50%,0) scale(1.2);opacity:1}100%{transform:translate(-50%,-46px) scale(1);opacity:0}}
+.stat.timer.lose{background:#ff2e97;animation:timeHit .3s ease-in-out 2}
+@keyframes timeHit{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion: reduce){.dwall .splat .blob,.dwall .splat .sw,.dwall .splat .minus,.stat.timer.lose{animation:none}}
