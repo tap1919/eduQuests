@@ -1,0 +1,2 @@
+# Mummy's Last Stand v0.7 — source-only playtest
+From a prior v0.6 standalone HTML (exact SHA in build.py) and repository original mummy-boss.png, generate lossless equal-sized poses with `python prepare_assets.py /path/to/power-of-ten/assets/mummy-boss.png` (Pillow). Then `python build.py /path/to/Power_of_Ten_Complete_Campaign_Playtest_v0.6.html`. Default output is parent directory. For default-layout outputs, run `node test.cjs` here. Source-only; previous v0.6 standalone media is supplied separately from Library. No new network runtime dependencies, no live release. 
