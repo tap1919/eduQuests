@@ -1,0 +1,4 @@
+.ta-dialog.ta-film{width:min(960px,96vw);max-width:96vw;max-height:96vh}
+.ta-film video{display:block;width:100%;max-height:66vh;background:#08171b;border:1px solid #ab8c58;border-radius:7px;object-fit:contain}
+.ta-film #ta-film-status{color:#d4e8df;font-size:14px;margin:7px 0 10px}
+@media(max-height:600px){.ta-film video{max-height:58vh}.ta-film .ta-head{margin-bottom:4px}.ta-film #ta-film-status{margin:4px 0}}
