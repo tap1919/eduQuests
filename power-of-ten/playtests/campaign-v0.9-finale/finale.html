@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Grand Archive Awakens</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#071317;color:#fdf0d3;font-family:system-ui,sans-serif}body{min-height:100svh;display:grid;place-items:center}button,input{font:inherit}button{min-height:44px;border:1px solid #c5a568;background:#162f32;color:#fff2cd;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer}button.gold{background:linear-gradient(135deg,#f7dc9e,#b48334);color:#24170a;border-color:#ffe1a0}button:focus-visible,input:focus-visible{outline:3px solid #7cebdc;outline-offset:3px}button[hidden],[hidden]{display:none!important}
+main{width:min(100%,calc((100svh - 156px)*1.77778),1450px);min-width:0;margin:auto;padding:8px}.scene{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#111f26;border:1px solid #ae854c;border-radius:10px;box-shadow:0 14px 50px #0008}.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity 1s ease,filter 1s ease;filter:brightness(.72);pointer-events:none}.plate#city{object-fit:cover}.plate.active{opacity:1}.plate.restored{filter:brightness(1.14) saturate(1.14)}.shade{position:absolute;inset:0;background:linear-gradient(#071417b0,transparent 28%,transparent 72%,#061317a8);pointer-events:none}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:clamp(11px,1.4vw,16px);color:#ffe1a0;text-shadow:0 2px 4px #000}.scene-head{position:absolute;z-index:6;inset:4% 5% auto;text-align:center;text-shadow:0 2px 9px #000}.scene-head h1{font-family:Georgia,serif;font-size:clamp(21px,4.1vw,52px);margin:3px 0;line-height:1.05;color:#fff3d1}.scene-head p{margin:5px 0;font-size:clamp(11px,1.7vw,19px);font-weight:700}.pedestal{position:absolute;width:12%;height:24%;top:35%;left:var(--x);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:2;opacity:0;transition:opacity .5s;pointer-events:none}.pedestal img{width:86%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 12px #f8ca66);transform:translateY(-25%);transition:transform .8s ease}.pedestal.on{opacity:1}.pedestal.on img{transform:translateY(0)}.pedestal span{font-size:clamp(9px,1.25vw,17px);line-height:1.06;font-weight:800;background:#0e2629df;padding:4px 5px;border:1px solid #c3a35b;border-radius:5px;white-space:nowrap;box-shadow:0 2px 7px #0007}.portal-light{position:absolute;left:30%;top:12%;width:40%;height:51%;border-radius:50%;background:radial-gradient(ellipse,#d4fff34d,#5ee6d068 28%,#4cd8af0d 62%,transparent 74%);opacity:0;transition:opacity 1.5s;pointer-events:none;z-index:1}.portal-light.on{opacity:1}.actor{position:absolute;bottom:3%;height:52%;width:auto;object-fit:contain;z-index:4;opacity:0;filter:drop-shadow(0 7px 5px #0009);transition:opacity .6s,transform .6s;transform:translateY(9%);pointer-events:none}.actor.on{opacity:1;transform:translateY(0)}#hero{left:7%;height:55%}#ten{right:5%;height:43%}.honor{position:absolute;z-index:5;left:24%;right:24%;top:37%;text-align:center;background:linear-gradient(135deg,#132e31eb,#071b20ed);padding:3% 2%;border:1px solid #d8b870;border-radius:12px;box-shadow:0 0 28px #e7c06924;opacity:0;transform:scale(.96);transition:opacity .8s,transform .8s}.honor.on{opacity:1;transform:scale(1)}.honor b{font-family:Georgia,serif;font-size:clamp(17px,3.5vw,46px);line-height:1.02;display:block;color:#ffdc8b}.honor p{font-size:clamp(10px,1.4vw,17px);margin:8px 0 0}.honor .seals{display:flex;justify-content:center;margin:8px auto 0;gap:2%;max-width:92%}.honor .seals img{width:18%;aspect-ratio:1;object-fit:contain}.dragon{position:absolute;z-index:4;top:32%;left:20%;width:60%;height:auto;object-fit:contain;opacity:0;transform:scale(.87);filter:drop-shadow(0 0 18px #f5a44593);transition:transform 1.2s,opacity 1.2s}.dragon.on{opacity:1;transform:scale(1)}.citylight{position:absolute;inset:10% 5% 0;opacity:0;background:radial-gradient(ellipse at 50% 52%,#ffc66e44,transparent 55%),radial-gradient(ellipse at 25% 68%,#ffe7a54a,transparent 20%),radial-gradient(ellipse at 75% 68%,#ffe7a528,transparent 24%);transition:opacity 1.2s}.citylight.on{opacity:1}.particles{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}.caption{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;min-height:66px;margin-top:7px;padding:8px 14px;background:#14292c;border:1px solid #a88a58;border-radius:8px;font-size:clamp(14px,1.6vw,19px);line-height:1.35}.caption strong{color:#ffe2a0}.caption .who{font-weight:800;color:#8be4d6}.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}.controls .spacer{flex:1}.settings{display:flex;align-items:center;gap:7px;font-size:13px}.settings input[type=range]{width:65px;accent-color:#d9b96e}.progress{height:4px;margin-top:7px;background:#314b4e;border-radius:6px;overflow:hidden}.progress div{height:100%;width:0;background:#e6c476}.preview{font-size:12px;color:#ffe2a0}.reduced *{transition:none!important;animation:none!important}.reduced canvas{display:none}.pause-msg{position:absolute;z-index:8;inset:0;background:#051318b0;display:grid;place-items:center;font-weight:800;font-size:clamp(21px,4vw,45px);text-align:center}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:720px){main{width:100%;padding:4px}.caption{min-height:64px;padding:7px 9px;gap:7px}.controls{gap:4px}button{padding:6px 9px;font-size:13px}.settings{font-size:12px}.controls .spacer{display:none}.scene-head p{font-size:11px}.honor{padding:2% 1%}.pedestal span{padding:2px 3px}.settings input[type=range]{width:55px}}@media(max-height:540px) and (min-width:721px){main{width:min(95%,calc((100svh - 140px)*1.77778));padding:4px}.caption{min-height:44px;font-size:14px;padding:5px 9px}button{font-size:13px;padding:4px 8px}.controls{margin-top:4px}}
+</style></head><body><main id="main">
+<div id="preview" class="preview" hidden>Ending preview · sample victory only · no campaign rewards</div>
+<div class="scene" id="scene" aria-label="Animated cinematic of the Grand Archive restoration">
+<img class="plate active" id="archive" src="@@POTASSET_48@@" alt=""><img class="plate" id="city" src="@@POTASSET_35@@" alt=""><img class="plate" id="portal" src="@@POTASSET_53@@" alt="">
+<div class="citylight" id="citylight"></div><div class="portal-light" id="portal-light"></div><div class="shade"></div><div class="scene-head"><div class="eyebrow" id="chapter">Finale · The Lost Civilization</div><h1 id="title">The Grand Archive</h1><p id="sub">Five seals. One final restoration.</p></div>
+<div id="pedestals" aria-hidden="true"></div><canvas id="particles" class="particles" aria-hidden="true"></canvas>
+<img id="hero" class="actor" src="@@POTASSET_67@@" alt="Explorer celebrating"><img id="ten" class="actor" src="@@POTASSET_72@@" alt="TEN">
+<div id="honor" class="honor" aria-hidden="true"><b id="honor-title"></b><p id="honor-text"></p><div id="mini-seals" class="seals"></div></div>
+<img id="dragon" class="dragon" src="@@POTASSET_49@@" alt="Crimson Dragon Scroll"><div id="paused" class="pause-msg" hidden>Paused</div>
+</div>
+<div class="caption" aria-live="polite"><span class="who" id="speaker">TEN</span><span id="caption">The Pharaoh has fallen. Let's return the seals to the Archive.</span></div>
+<div class="progress" role="progressbar" id="progress" aria-label="Finale playback" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0"><div id="fill"></div></div>
+<div class="controls"><button class="gold" id="play">Play finale ▶</button><button id="skip">Skip to final reveal</button><button id="replay" hidden>Replay finale</button><button class="gold" id="continue" hidden>Expedition summary →</button><span class="spacer"></span><button id="variant" hidden>Preview: Guardian</button><button id="sound" aria-pressed="true">Sound on</button><label class="settings">Volume <input id="volume" type="range" min="0" max="100" value="100"></label><label class="settings"><input type="checkbox" id="motion"> Reduced motion</label></div>
+<audio id="music" loop preload="auto" src="@@POTASSET_5@@"></audio><audio id="victory" preload="auto" src="@@POTASSET_86@@"></audio><audio id="chime" preload="auto" src="@@POTASSET_85@@"></audio>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const preview=@@POT_PREVIEW@@;let guardian=@@POT_GUARDIAN@@,music=@@POT_MUSIC@@,volume=@@POT_VOLUME@@,reduced=@@POT_REDUCE@@||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SEALS=[['Stonebreaker','@@POTASSET_3@@'],['Scribes','@@POTASSET_6@@'],['Hidden Values','@@POTASSET_7@@'],['Ten','@@POTASSET_8@@'],['Precision','@@POTASSET_9@@']];
+const starts=[3,4.6,6.2,7.8,9.4],xs=[14.6,32.1,50,67.9,85.6],duration=33;
+$('pedestals').innerHTML=SEALS.map((s,i)=>'<div id="seal-'+i+'" class="pedestal" style="--x:'+xs[i]+'%"><img alt="" src="'+s[1]+'"><span>'+s[0]+'</span></div>').join('');
+$('mini-seals').innerHTML=SEALS.map(s=>'<img alt="" src="'+s[1]+'">').join('');
+let state='ready',time=0,last=null,raf=0,previous=-1,sealCount=0,finished=false,visibilityPause=false;
+const audio=[$('music'),$('victory'),$('chime')],poses=['@@POTASSET_72@@','@@POTASSET_73@@','@@POTASSET_74@@'];
+const scenes=[
+ {at:0,plate:'archive',title:'The Grand Archive',sub:'Five seals. One final restoration.',copy:'The Pharaoh has fallen. Let’s return the seals to the Archive.'},
+ {at:3,plate:'archive',title:'The seals awaken',sub:'Five earned seals return to their pedestals.',copy:'Stonebreaker, Scribes, Hidden Values, Ten and Precision. Every seal carries what you learned.'},
+ {at:11,plate:'portal',title:'The Archive awakens',sub:'All five seals restored',copy:'The power is flowing again! You have brought the Grand Archive back to life.'},
+ {at:16,plate:'city',title:'The Lost Civilization restored',sub:'Your expedition has made a difference.',copy:'From the first digit to the final battle, you restored the city one challenge at a time.'},
+ {at:21,plate:'portal',title:'Victory!',sub:'Expedition complete',copy:()=>guardian?'You defeated the Pharaoh and proved your mastery across all five skills. You are a Guardian of Ten!':'You defeated the Pharaoh and restored the Archive. With more practice, you can return for the Guardian of Ten distinction.'},
+ {at:27,plate:'portal',title:'The Crimson Dragon Scroll',sub:'A new journey awaits',copy:'Look! A message from a distant dojo. The knowledge we restored here will serve you well in Decimal Dojo.'}
+];
+function idx(t){let i=0;for(let j=1;j<scenes.length;j++)if(t>=scenes[j].at)i=j;return i}
+function setOn(id,on){$(id).classList.toggle('on',on)}
+function sound(a){if(!music||volume===0||state!=='playing')return;try{const p=a.play();p?.catch(()=>{})}catch{}}
+function stop(reset=false){audio.forEach(a=>{a.pause();if(reset)a.currentTime=0})}
+function levels(){$('music').volume=.38*volume/100;$('victory').volume=.58*volume/100;$('chime').volume=.25*volume/100}
+function syncSettings(){$('motion').checked=reduced;document.body.classList.toggle('reduced',reduced);$('sound').textContent=music?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(music));$('volume').value=String(volume);levels()}
+function render(t,force=false){
+ const i=idx(t),s=scenes[i],restored=i>=2,on=i===1;
+ if(force||i!==previous){
+  for(const k of ['archive','portal','city']){$(k).classList.toggle('active',k===s.plate);$(k).classList.toggle('restored',restored)}
+  $('title').textContent=s.title;$('sub').textContent=s.sub;$('caption').textContent=typeof s.copy==='function'?s.copy():s.copy;
+  $('honor-title').textContent=guardian?'Guardian of Ten':'Pharaoh defeated';$('honor-text').textContent=guardian?'All five skills · mastery demonstrated':'Five seals restored · victory earned';
+  $('ten').src=i===4?poses[2]:i===5?poses[1]:poses[0];
+  setOn('portal-light',i===2||i>=4);setOn('citylight',i===3);setOn('hero',i===4);setOn('ten',i===4||i===5);setOn('honor',i===4);setOn('dragon',i===5);
+  if(!force&&i===2){$('victory').currentTime=0;sound($('victory'))}
+  previous=i;
+ }
+ const count=starts.filter(x=>t>=x).length;
+ for(let j=0;j<5;j++)setOn('seal-'+j,on&&j<count);
+ if(on&&count>sealCount&&!force){$('chime').currentTime=0;sound($('chime'))}
+ sealCount=count;
+ $('fill').style.width=(Math.min(t,duration)/duration*100)+'%';$('progress').setAttribute('aria-valuenow',String(Math.floor(t)));
+ draw(t,i);
+}
+const canvas=$('particles'),ctx=canvas.getContext('2d');
+function draw(t,i){if(!ctx)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(w<=0||h<=0)return;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}ctx.clearRect(0,0,w,h);if(reduced||i===0)return;const n=i===4?64:32;for(let j=0;j<n;j++){const seed=(j*173+19)%997/997,x=(seed*w+Math.sin(t*.9+j)*w*.025+w)%w,y=((j*83%101)/101*h-t*(10+j%4*3)+h*10)%h;const a=.32+.22*Math.sin(t*1.6+j);ctx.globalAlpha=Math.max(0,a);ctx.fillStyle=j%3===0?'#8fffe0':'#ffe6a0';ctx.beginPath();ctx.arc(x,y,1.3+j%3*.75,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;}
+function controls(){const playing=state==='playing';$('play').hidden=state==='ended';$('play').textContent=playing?'Pause Ⅱ':state==='paused'?'Resume ▶':'Play finale ▶';$('paused').hidden=state!=='paused';$('skip').hidden=state==='ended';$('replay').hidden=state!=='ended';$('continue').hidden=state!=='ended'}
+function tick(now){if(state!=='playing')return;if(last!==null)time=Math.min(duration,time+Math.min(.1,(now-last)/1000));last=now;render(time);if(time>=duration)end();else raf=requestAnimationFrame(tick)}
+function play(){if(state==='playing'){pause();return}if(state==='ended')return;state='playing';last=null;controls();sound($('music'));cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function pause(){if(state!=='playing')return;state='paused';cancelAnimationFrame(raf);raf=0;stop();controls()}
+function end(){time=duration;state='ended';cancelAnimationFrame(raf);raf=0;stop(true);render(time,true);controls();$('continue').focus()}
+function replay(){stop(true);cancelAnimationFrame(raf);state='ready';time=0;last=null;previous=-1;sealCount=0;finished=false;render(0,true);controls();$('play').focus()}
+$('play').onclick=play;$('skip').onclick=end;$('replay').onclick=replay;
+$('continue').onclick=()=>{if(state!=='ended'||finished)return;finished=true;stop(true);if(preview){replay();return}parent.postMessage({type:'pot:finale-finish',reduced,music,volume},'*')};
+$('sound').onclick=()=>{music=!music;syncSettings();if(!music)stop();else if(state==='playing')sound($('music'))};
+$('volume').oninput=()=>{volume=Number($('volume').value);levels();if(volume===0)stop();else if(state==='playing'&&music&&$('music').paused)sound($('music'))};
+$('motion').onchange=()=>{reduced=$('motion').checked;syncSettings();render(time,true)};
+$('preview').hidden=!preview;$('variant').hidden=!preview;$('continue').textContent=preview?'Back to preview start':'Expedition summary →';
+$('variant').onclick=()=>{guardian=!guardian;$('variant').textContent=guardian?'Preview: Guardian':'Preview: victory only';replay()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing'){visibilityPause=true;pause()}else if(!document.hidden&&visibilityPause){visibilityPause=false}});
+window.addEventListener('pagehide',()=>{stop(true);cancelAnimationFrame(raf)});
+syncSettings();render(0,true);controls();
+</script></body></html>
