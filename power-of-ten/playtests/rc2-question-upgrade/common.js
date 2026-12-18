@@ -1,0 +1,9 @@
+const QTIERS={explorer:'Explorer',adventurer:'Adventurer',master:'Master'};
+let qTier='adventurer';
+function qShuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function qSelect(id,descriptions){return '<label for="'+id+'">Difficulty</label> <select id="'+id+'" class="q-tier">'+Object.keys(QTIERS).map(k=>'<option value="'+k+'" '+(k===qTier?'selected':'')+'>'+QTIERS[k]+' — '+descriptions[k]+'</option>').join('')+'</select>'}
+const qSmall=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],qTens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function qWords(n){if(n<20)return qSmall[n];if(n<100)return qTens[Math.floor(n/10)]+(n%10?'-'+qSmall[n%10]:'');if(n<1000)return qSmall[Math.floor(n/100)]+' hundred'+(n%100?' '+qWords(n%100):'');return qWords(Math.floor(n/1000))+' thousand'+(n%1000?' '+qWords(n%1000):'')}
+function qDecimalWords(n){const [w,f='']=n.split('.');if(!f||!Number(f))return qWords(Number(w));let suffix=['','tenth','hundredth','thousandth'][f.length];return qWords(Number(w))+' and '+qWords(Number(f))+' '+suffix+(Number(f)===1?'':'s')}
+function qCanonical(n){const [a,b='']=String(n).split('.');return String(Number(a||0))+(b.replace(/0+$/,'')?'.'+b.replace(/0+$/,''):'')}
+function qDraw(pools,level,factory,count){if(!pools[level])pools[level]=qShuffle(factory(level));const used=pools[level].splice(0,count);if(used.length<count){const keys=new Set(used.map(x=>JSON.stringify(x)));pools[level]=qShuffle(factory(level));const rest=pools[level].filter(x=>!keys.has(JSON.stringify(x))),extra=rest.slice(0,count-used.length),selected=new Set(extra.map(x=>JSON.stringify(x)));pools[level]=pools[level].filter(x=>!selected.has(JSON.stringify(x)));used.push(...extra)}return used}
