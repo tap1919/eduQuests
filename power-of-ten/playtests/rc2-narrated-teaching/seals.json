@@ -1,0 +1,591 @@
+{
+  "k": "seals",
+  "words": [
+    {
+      "text": "Explorer,",
+      "type": "word",
+      "start": 0,
+      "end": 0.96
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 1,
+      "end": 1.12
+    },
+    {
+      "text": "falling",
+      "type": "word",
+      "start": 1.17,
+      "end": 1.52
+    },
+    {
+      "text": "seals",
+      "type": "word",
+      "start": 1.613,
+      "end": 2.08
+    },
+    {
+      "text": "test",
+      "type": "word",
+      "start": 2.144,
+      "end": 2.4
+    },
+    {
+      "text": "your",
+      "type": "word",
+      "start": 2.432,
+      "end": 2.56
+    },
+    {
+      "text": "knowledge",
+      "type": "word",
+      "start": 2.6,
+      "end": 2.96
+    },
+    {
+      "text": "of",
+      "type": "word",
+      "start": 3.013,
+      "end": 3.12
+    },
+    {
+      "text": "digit",
+      "type": "word",
+      "start": 3.173,
+      "end": 3.44
+    },
+    {
+      "text": "positions.",
+      "type": "word",
+      "start": 3.504,
+      "end": 4.48
+    },
+    {
+      "text": "Find",
+      "type": "word",
+      "start": 4.544,
+      "end": 4.8
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 4.84,
+      "end": 4.96
+    },
+    {
+      "text": "decimal",
+      "type": "word",
+      "start": 5.01,
+      "end": 5.36
+    },
+    {
+      "text": "point.",
+      "type": "word",
+      "start": 5.453,
+      "end": 6.16
+    },
+    {
+      "text": "Ones",
+      "type": "word",
+      "start": 6.512,
+      "end": 7.92
+    },
+    {
+      "text": "are",
+      "type": "word",
+      "start": 7.96,
+      "end": 8.08
+    },
+    {
+      "text": "immediately",
+      "type": "word",
+      "start": 8.127,
+      "end": 8.64
+    },
+    {
+      "text": "to",
+      "type": "word",
+      "start": 8.693,
+      "end": 8.8
+    },
+    {
+      "text": "its",
+      "type": "word",
+      "start": 8.86,
+      "end": 9.04
+    },
+    {
+      "text": "left,",
+      "type": "word",
+      "start": 9.104,
+      "end": 9.6
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 9.66,
+      "end": 9.84
+    },
+    {
+      "text": "tenths",
+      "type": "word",
+      "start": 9.92,
+      "end": 10.4
+    },
+    {
+      "text": "are",
+      "type": "word",
+      "start": 10.44,
+      "end": 10.56
+    },
+    {
+      "text": "immediately",
+      "type": "word",
+      "start": 10.6,
+      "end": 11.04
+    },
+    {
+      "text": "to",
+      "type": "word",
+      "start": 11.12,
+      "end": 11.28
+    },
+    {
+      "text": "its",
+      "type": "word",
+      "start": 11.32,
+      "end": 11.44
+    },
+    {
+      "text": "right.",
+      "type": "word",
+      "start": 11.507,
+      "end": 12.08
+    },
+    {
+      "text": "In",
+      "type": "word",
+      "start": 12.213,
+      "end": 12.48
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 12.544,
+      "end": 12.8
+    },
+    {
+      "text": "thousand",
+      "type": "word",
+      "start": 12.862,
+      "end": 13.36
+    },
+    {
+      "text": "two",
+      "type": "word",
+      "start": 13.4,
+      "end": 13.52
+    },
+    {
+      "text": "hundred",
+      "type": "word",
+      "start": 13.57,
+      "end": 13.92
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 13.984,
+      "end": 14.24
+    },
+    {
+      "text": "point",
+      "type": "word",
+      "start": 14.307,
+      "end": 14.64
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 14.672,
+      "end": 14.8
+    },
+    {
+      "text": "zero",
+      "type": "word",
+      "start": 14.912,
+      "end": 15.36
+    },
+    {
+      "text": "six,",
+      "type": "word",
+      "start": 15.46,
+      "end": 16
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 16.04,
+      "end": 16.16
+    },
+    {
+      "text": "highlighted",
+      "type": "word",
+      "start": 16.2,
+      "end": 16.64
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 16.736,
+      "end": 17.12
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 17.2,
+      "end": 17.36
+    },
+    {
+      "text": "in",
+      "type": "word",
+      "start": 17.413,
+      "end": 17.52
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 17.54,
+      "end": 17.6
+    },
+    {
+      "text": "tenths",
+      "type": "word",
+      "start": 17.68,
+      "end": 18.08
+    },
+    {
+      "text": "place,",
+      "type": "word",
+      "start": 18.147,
+      "end": 18.72
+    },
+    {
+      "text": "worth",
+      "type": "word",
+      "start": 18.773,
+      "end": 19.04
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 19.104,
+      "end": 19.36
+    },
+    {
+      "text": "tenths.",
+      "type": "word",
+      "start": 19.44,
+      "end": 20.24
+    },
+    {
+      "text": "In",
+      "type": "word",
+      "start": 20.64,
+      "end": 21.44
+    },
+    {
+      "text": "eight",
+      "type": "word",
+      "start": 21.48,
+      "end": 21.68
+    },
+    {
+      "text": "thousand",
+      "type": "word",
+      "start": 21.751,
+      "end": 22.32
+    },
+    {
+      "text": "five",
+      "type": "word",
+      "start": 22.368,
+      "end": 22.56
+    },
+    {
+      "text": "hundred",
+      "type": "word",
+      "start": 22.6,
+      "end": 22.88
+    },
+    {
+      "text": "thirty",
+      "type": "word",
+      "start": 22.949,
+      "end": 23.36
+    },
+    {
+      "text": "point",
+      "type": "word",
+      "start": 23.427,
+      "end": 23.76
+    },
+    {
+      "text": "seven",
+      "type": "word",
+      "start": 23.813,
+      "end": 24.08
+    },
+    {
+      "text": "two,",
+      "type": "word",
+      "start": 24.14,
+      "end": 24.8
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 24.82,
+      "end": 24.88
+    },
+    {
+      "text": "highlighted",
+      "type": "word",
+      "start": 24.927,
+      "end": 25.44
+    },
+    {
+      "text": "three",
+      "type": "word",
+      "start": 25.533,
+      "end": 26
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 26.107,
+      "end": 26.32
+    },
+    {
+      "text": "in",
+      "type": "word",
+      "start": 26.347,
+      "end": 26.4
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 26.42,
+      "end": 26.48
+    },
+    {
+      "text": "tens",
+      "type": "word",
+      "start": 26.56,
+      "end": 26.88
+    },
+    {
+      "text": "place.",
+      "type": "word",
+      "start": 26.947,
+      "end": 27.36
+    },
+    {
+      "text": "Its",
+      "type": "word",
+      "start": 27.46,
+      "end": 27.76
+    },
+    {
+      "text": "value",
+      "type": "word",
+      "start": 27.827,
+      "end": 28.16
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 28.24,
+      "end": 28.4
+    },
+    {
+      "text": "thirty.",
+      "type": "word",
+      "start": 28.469,
+      "end": 29.68
+    },
+    {
+      "text": "When",
+      "type": "word",
+      "start": 29.84,
+      "end": 30.48
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 30.5,
+      "end": 30.56
+    },
+    {
+      "text": "seal",
+      "type": "word",
+      "start": 30.656,
+      "end": 31.04
+    },
+    {
+      "text": "asks",
+      "type": "word",
+      "start": 31.12,
+      "end": 31.44
+    },
+    {
+      "text": "for",
+      "type": "word",
+      "start": 31.48,
+      "end": 31.6
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 31.62,
+      "end": 31.68
+    },
+    {
+      "text": "place,",
+      "type": "word",
+      "start": 31.76,
+      "end": 32.32
+    },
+    {
+      "text": "choose",
+      "type": "word",
+      "start": 32.377,
+      "end": 32.72
+    },
+    {
+      "text": "tens,",
+      "type": "word",
+      "start": 32.832,
+      "end": 33.44
+    },
+    {
+      "text": "not",
+      "type": "word",
+      "start": 33.54,
+      "end": 33.84
+    },
+    {
+      "text": "thirty.",
+      "type": "word",
+      "start": 33.92,
+      "end": 34.72
+    },
+    {
+      "text": "Locate",
+      "type": "word",
+      "start": 34.857,
+      "end": 35.68
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 35.7,
+      "end": 35.76
+    },
+    {
+      "text": "decimal",
+      "type": "word",
+      "start": 35.81,
+      "end": 36.16
+    },
+    {
+      "text": "point,",
+      "type": "word",
+      "start": 36.227,
+      "end": 36.96
+    },
+    {
+      "text": "find",
+      "type": "word",
+      "start": 37.024,
+      "end": 37.28
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 37.3,
+      "end": 37.36
+    },
+    {
+      "text": "highlighted",
+      "type": "word",
+      "start": 37.4,
+      "end": 37.84
+    },
+    {
+      "text": "digit,",
+      "type": "word",
+      "start": 37.92,
+      "end": 38.48
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 38.52,
+      "end": 38.64
+    },
+    {
+      "text": "choose",
+      "type": "word",
+      "start": 38.686,
+      "end": 38.96
+    },
+    {
+      "text": "its",
+      "type": "word",
+      "start": 39.02,
+      "end": 39.2
+    },
+    {
+      "text": "place.",
+      "type": "word",
+      "start": 39.28,
+      "end": 40
+    },
+    {
+      "text": "You",
+      "type": "word",
+      "start": 40.1,
+      "end": 40.4
+    },
+    {
+      "text": "can",
+      "type": "word",
+      "start": 40.46,
+      "end": 40.64
+    },
+    {
+      "text": "do",
+      "type": "word",
+      "start": 40.747,
+      "end": 40.96
+    },
+    {
+      "text": "this!",
+      "type": "word",
+      "start": 41.024,
+      "end": 41.68
+    }
+  ],
+  "lines": [
+    "Explorer, the falling seals test your knowledge of digit positions.",
+    "Find the decimal point. Ones are immediately to its left, and tenths are immediately to its right.",
+    "In four thousand two hundred four point four zero six, the highlighted four is in the tenths place, worth four tenths.",
+    "In eight thousand five hundred thirty point seven two, the highlighted three is in the tens place. Its value is thirty.",
+    "When the seal asks for the place, choose tens, not thirty.",
+    "Locate the decimal point, find the highlighted digit, and choose its place. You can do this!"
+  ],
+  "duration": 41.68,
+  "id": "KVinFOtgLvJoL9QcE7SV"
+}
