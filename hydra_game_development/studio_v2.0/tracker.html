@@ -4,23 +4,160 @@
 <header><strong>HYDRA / 2.0 RC1</strong><span id="count"></span></header><h1>Production review</h1>
 <select aria-label="Project" id="project"></select>
 <p><label>Build or commit<input id="ref" placeholder="Enter the exact build"></label></p>
-<section><strong>Preserve</strong><ul id="locks"></ul></section>
+<section id="phase2"><strong>Phase 2 · Browser testing</strong><h2 id="phaseStatus"></h2><small id="phaseBuild"></small><ul id="phaseChecks"></ul><h3>Open findings</h3><ul id="phaseDefects"></ul><p id="phaseNext"></p></section><section><strong>Preserve</strong><ul id="locks"></ul></section>
 <section><strong>Review checklist</strong><div id="items"></div></section>
 <section><strong>Release evidence</strong><div id="gate"></div><label>Findings, issue severity, evidence and rollback<textarea rows="5" id="notes" placeholder="Record expected and observed behavior. Leave out student names."></textarea></label></section>
 <footer><button id="save">Export review</button><small id="status">Local browser only. Export before closing.</small></footer>
 <script>
 const data={
- "version":"2.0-rc1",
- "projects":{
-  "ORBIT Academy":{"baseline":"tap1919/orbitAcademy playtest/arrival-v0.4","protect":["Commander voice and accepted V0.3 lip-sync","ship arrival concept","First Patrol preview is separate from qualification"],"pending":["Watch and listen to V0.4 in a real browser","Check the docking cut, crossfade and one welcome only","Verify reduced motion, offline playback and hangar return"]},
-  "Power of Ten":{"protect":["Living Scrolls","Mummy last stand retry","approved mastery requirements","TEN Vector recordings"],"pending":["Audit all six TEN lessons, explanations and transitions","Check Falling Seals music and impacts, Scribes celebrations, typed answers and cross-run repeats","Verify certificate and Crystal of Magnitude"]},
-  "Decimal Dojo":{"protect":["Ink wash opening","belt identity"],"pending":["Check story replay and portal handoff","Verify belt evidence and scroll order"]},
-  "EDU Universe":{"protect":["Nexus hero and portal","full-screen world map","Nexus Gauntlet direction"],"pending":["Resolve original Power of Ten → ORBIT → Dojo order versus later Dojo after Power of Ten request before any unlock edit","Test card lock states and music continuity"]}
- },
- "resourceStatus":{"Manim":"local use reported, shared runner unverified","ElevenLabs":"existing recordings only, new spend requires approval","Playwright":"runner supplied, browser validation pending","GitHub Actions":"manual template only","Rhubarb, alexjercan/lip-sync, Spark, lemo-opuscar, no-ai-slop":"evaluate separately, no new installation","Sprite Forge and Pixel FX":"inherit the source registry and verify each game separately"},
- "handoff":{"project":"","ref":"","owner":"","approval":"","protected":[],"change":"","acceptance":[],"rollback":"","evidence":[]},
- "defect":{"build":"","environment":"","steps":[],"expected":"","actual":"","severity":"","owner":"","retest":"NOT RUN"},
- "release":{"rights":false,"accessibility":false,"content":false,"saves":false,"devices":false,"offline":false,"humanPlaytest":false,"directorApproval":false,"openMajorIssues":[]}
+  "version": "2.0-rc1",
+  "projects": {
+    "ORBIT Academy": {
+      "baseline": "tap1919/orbitAcademy playtest/arrival-v0.4",
+      "protect": [
+        "Commander voice and accepted V0.3 lip-sync",
+        "ship arrival concept",
+        "First Patrol preview is separate from qualification"
+      ],
+      "pending": [
+        "Watch and listen to V0.4 in a real browser",
+        "Check the docking cut, crossfade and one welcome only",
+        "Verify reduced motion, offline playback and hangar return",
+        "Address ORB-UI-01: Return to title below fold at 1024 × 768",
+        "Address ORB-UI-02: Begin training below fold on landscape phone"
+      ]
+    },
+    "Power of Ten": {
+      "protect": [
+        "Living Scrolls",
+        "Mummy last stand retry",
+        "approved mastery requirements",
+        "TEN Vector recordings"
+      ],
+      "pending": [
+        "Audit all six TEN lessons, explanations and transitions",
+        "Check Falling Seals music and impacts, Scribes celebrations, typed answers and cross-run repeats",
+        "Verify certificate and Crystal of Magnitude"
+      ]
+    },
+    "Decimal Dojo": {
+      "protect": [
+        "Ink wash opening",
+        "belt identity"
+      ],
+      "pending": [
+        "Check story replay and portal handoff",
+        "Verify belt evidence and scroll order"
+      ]
+    },
+    "EDU Universe": {
+      "protect": [
+        "Nexus hero and portal",
+        "full-screen world map",
+        "Nexus Gauntlet direction"
+      ],
+      "pending": [
+        "Resolve original Power of Ten → ORBIT → Dojo order versus later Dojo after Power of Ten request before any unlock edit",
+        "Test card lock states and music continuity"
+      ]
+    }
+  },
+  "resourceStatus": {
+    "Manim": "local use reported, shared runner unverified",
+    "ElevenLabs": "existing recordings only, new spend requires approval",
+    "Playwright": "1.62.1 verified with separately approved @sparticuz/chromium 152.0.0 (Chromium 152.0.7977.0) on Linux x64; official Chromium download blocked HTTP 403.",
+    "GitHub Actions": "manual template only",
+    "Rhubarb, alexjercan/lip-sync, Spark, lemo-opuscar, no-ai-slop": "evaluate separately, no new installation",
+    "Sprite Forge and Pixel FX": "inherit the source registry and verify each game separately"
+  },
+  "handoff": {
+    "project": "",
+    "ref": "",
+    "owner": "",
+    "approval": "",
+    "protected": [],
+    "change": "",
+    "acceptance": [],
+    "rollback": "",
+    "evidence": []
+  },
+  "defect": {
+    "build": "",
+    "environment": "",
+    "steps": [],
+    "expected": "",
+    "actual": "",
+    "severity": "",
+    "owner": "",
+    "retest": "NOT RUN"
+  },
+  "release": {
+    "rights": false,
+    "accessibility": false,
+    "content": false,
+    "saves": false,
+    "devices": false,
+    "offline": false,
+    "humanPlaytest": false,
+    "directorApproval": false,
+    "openMajorIssues": []
+  },
+  "phase2": {
+    "date": "2026-12-22",
+    "status": "Browser operational; pilot HOLD",
+    "build": "ORBIT Academy V0.4, archive SHA-256 e8e27a66e5ef39a93a6adb15d1721fb671c811e9c8d2e2ad7350e702821444c0",
+    "checks": [
+      {
+        "name": "Browser launch and DOM interaction",
+        "status": "PASS"
+      },
+      {
+        "name": "V0.4 full cinematic, advancing media, Commander visible, hangar",
+        "status": "PASS"
+      },
+      {
+        "name": "Seven viewport arrival-to-hangar routes",
+        "status": "PASS (six skip routes, one full)"
+      },
+      {
+        "name": "Strict seven-viewport matrix",
+        "status": "6 PASS, 1 FAIL (Return to title below fold)"
+      },
+      {
+        "name": "Scroll, replay, skip, embedded First Patrol launch",
+        "status": "PASS"
+      },
+      {
+        "name": "First Patrol hint, pause, extra time, correct shot",
+        "status": "PASS (1/15, 100 points)"
+      },
+      {
+        "name": "Muted reduced-motion full arrival, decoded frames",
+        "status": "PASS"
+      },
+      {
+        "name": "Static assets and media streams, 9,900-item regression",
+        "status": "PASS"
+      },
+      {
+        "name": "Audio listening, actual devices, complete campaign",
+        "status": "NOT RUN"
+      }
+    ],
+    "defects": [
+      {
+        "id": "ORB-UI-01",
+        "severity": "P2",
+        "detail": "1024×768 Return to title starts at y=988; reachable after scrolling. Six other matrix rows pass their skip checks."
+      },
+      {
+        "id": "ORB-UI-02",
+        "severity": "P2",
+        "detail": "844×390 exploratory landscape phone: Begin training extends below the viewport; first patrol is fully visible."
+      }
+    ],
+    "next": "On isolated ORBIT branch, improve hangar navigation and retest; then obtain real-device and listening checks. No changes made to game."
+  }
 }
 ,el=id=>document.getElementById(id),project=el('project');
 let memory={};try{memory=JSON.parse(localStorage.getItem('hydra-v2-review')||'{}')}catch{}
@@ -28,10 +165,17 @@ for(const name of Object.keys(data.projects))project.add(new Option(name,name));
 function update(){
  const checks=[...document.querySelectorAll('input[type=checkbox]')],done=checks.filter(x=>x.checked);
  el('count').textContent=done.length+' / '+checks.length+' reviewed';
- memory[project.value]={project:project.value,ref:el('ref').value,notes:el('notes').value,reviewed:done.map(x=>x.value),remaining:checks.filter(x=>!x.checked).map(x=>x.value),release:'Manual sign-off required'};
+ memory[project.value]={project:project.value,ref:el('ref').value,notes:el('notes').value,reviewed:done.map(x=>x.value),remaining:checks.filter(x=>!x.checked).map(x=>x.value),release:'Manual sign-off required',phase2:project.value==='ORBIT Academy'?data.phase2:null};
  try{localStorage.setItem('hydra-v2-review',JSON.stringify(memory))}catch{el('status').textContent='Storage unavailable. Export to keep this review.'}
 }
 function show(){
+ el('phase2').hidden=project.value!=='ORBIT Academy';
+ if(!el('phase2').hidden){
+  const q=data.phase2;el('phaseStatus').textContent=q.status;el('phaseBuild').textContent=q.date+' · '+q.build;
+  const items=(id,list)=>el(id).replaceChildren(...list.map(text=>{let l=document.createElement('li');l.textContent=text;return l}));
+  items('phaseChecks',q.checks.map(x=>x.status+' — '+x.name));items('phaseDefects',q.defects.map(x=>x.id+' · '+x.severity+' — '+x.detail));el('phaseNext').textContent=q.next;
+ }
+
  const p=data.projects[project.value],s=memory[project.value]||{};
  el('ref').value=s.ref||p.baseline||'';el('notes').value=s.notes||'';
  el('locks').replaceChildren(...p.protect.map(t=>{let l=document.createElement('li');l.textContent=t;return l}));
