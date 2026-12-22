@@ -1,5 +1,5 @@
 {
-  "version": "2.0-rc1",
+  "version": "2.0-rc2",
   "projects": {
     "ORBIT Academy": {
       "baseline": "tap1919/orbitAcademy playtest/arrival-v0.4",
