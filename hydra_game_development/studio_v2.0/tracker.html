@@ -1,7 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HYDRA • Production review</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#091621;color:#f2f7f9;font:16px/1.5 system-ui;max-width:940px;padding:4vw}header,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}strong{letter-spacing:.18em;color:#76e2d0;font-size:13px}h1{font:normal clamp(32px,5vw,52px) Georgia;margin:20px 0}button,select,input,textarea{font:inherit;padding:10px 13px;border:1px solid #537182;color:inherit;background:#112936;border-radius:6px}section{padding:20px 0;border-top:1px solid #38505d}label{display:block;margin:10px 0}input{accent-color:#73e8d6}textarea{width:100%}button{cursor:pointer;color:#091621;background:#76e2d0;font-weight:bold}p,li{color:#c7d8e0}#count{margin-left:auto;color:#ffcf8b}#ref{width:100%}small{color:#a8c3cf}</style>
-<header><strong>HYDRA / 2.0 RC1</strong><span id="count"></span></header><h1>Production review</h1>
+<header><strong>HYDRA / 2.0 RC2</strong><span id="count"></span></header><h1>Production review</h1>
+<details open style="margin-bottom:24px;padding:18px;border:1px solid #405a6b;border-radius:14px"><summary style="cursor:pointer;color:#92eada">Studio roadmap · 2.0 RC2</summary>
+<p>7/7 studio checks passed. ORBIT 6/7. Release on hold.</p>
+<ol><li>Controller and tracker — built</li><li>Browser runner — operational</li><li>Regression suite — tested</li><li>Cinematic playback — demo</li><li>Commander animation — existing recording</li><li>Audio mixing — demo, listening pending</li><li>Typed decimal practice — tested</li><li>Shield battle and retries — tested</li><li>Unlocks and printable awards — simulation</li><li>Validation — human and device checks pending</li></ol>
+<small>Run Station trials from demo/index.html in the studio package.</small></details>
 <select aria-label="Project" id="project"></select>
 <p><label>Build or commit<input id="ref" placeholder="Enter the exact build"></label></p>
 <section id="phase2"><strong>Phase 2 · Browser testing</strong><h2 id="phaseStatus"></h2><small id="phaseBuild"></small><ul id="phaseChecks"></ul><h3>Open findings</h3><ul id="phaseDefects"></ul><p id="phaseNext"></p></section><section><strong>Preserve</strong><ul id="locks"></ul></section>
@@ -10,7 +14,7 @@
 <footer><button id="save">Export review</button><small id="status">Local browser only. Export before closing.</small></footer>
 <script>
 const data={
-  "version": "2.0-rc1",
+  "version": "2.0-rc2",
   "projects": {
     "ORBIT Academy": {
       "baseline": "tap1919/orbitAcademy playtest/arrival-v0.4",
