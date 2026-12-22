@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HYDRA • Production review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#091621;color:#f2f7f9;font:16px/1.5 system-ui;max-width:940px;padding:4vw}header,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}strong{letter-spacing:.18em;color:#76e2d0;font-size:13px}h1{font:normal clamp(32px,5vw,52px) Georgia;margin:20px 0}button,select,input,textarea{font:inherit;padding:10px 13px;border:1px solid #537182;color:inherit;background:#112936;border-radius:6px}section{padding:20px 0;border-top:1px solid #38505d}label{display:block;margin:10px 0}input{accent-color:#73e8d6}textarea{width:100%}button{cursor:pointer;color:#091621;background:#76e2d0;font-weight:bold}p,li{color:#c7d8e0}#count{margin-left:auto;color:#ffcf8b}#ref{width:100%}small{color:#a8c3cf}</style>
+<header><strong>HYDRA / 2.0 RC1</strong><span id="count"></span></header><h1>Production review</h1>
+<select aria-label="Project" id="project"></select>
+<p><label>Build or commit<input id="ref" placeholder="Enter the exact build"></label></p>
+<section><strong>Preserve</strong><ul id="locks"></ul></section>
+<section><strong>Review checklist</strong><div id="items"></div></section>
+<section><strong>Release evidence</strong><div id="gate"></div><label>Findings, issue severity, evidence and rollback<textarea rows="5" id="notes" placeholder="Record expected and observed behavior. Leave out student names."></textarea></label></section>
+<footer><button id="save">Export review</button><small id="status">Local browser only. Export before closing.</small></footer>
+<script>
+const data={
+ "version":"2.0-rc1",
+ "projects":{
+  "ORBIT Academy":{"baseline":"tap1919/orbitAcademy playtest/arrival-v0.4","protect":["Commander voice and accepted V0.3 lip-sync","ship arrival concept","First Patrol preview is separate from qualification"],"pending":["Watch and listen to V0.4 in a real browser","Check the docking cut, crossfade and one welcome only","Verify reduced motion, offline playback and hangar return"]},
+  "Power of Ten":{"protect":["Living Scrolls","Mummy last stand retry","approved mastery requirements","TEN Vector recordings"],"pending":["Audit all six TEN lessons, explanations and transitions","Check Falling Seals music and impacts, Scribes celebrations, typed answers and cross-run repeats","Verify certificate and Crystal of Magnitude"]},
+  "Decimal Dojo":{"protect":["Ink wash opening","belt identity"],"pending":["Check story replay and portal handoff","Verify belt evidence and scroll order"]},
+  "EDU Universe":{"protect":["Nexus hero and portal","full-screen world map","Nexus Gauntlet direction"],"pending":["Resolve original Power of Ten → ORBIT → Dojo order versus later Dojo after Power of Ten request before any unlock edit","Test card lock states and music continuity"]}
+ },
+ "resourceStatus":{"Manim":"local use reported, shared runner unverified","ElevenLabs":"existing recordings only, new spend requires approval","Playwright":"runner supplied, browser validation pending","GitHub Actions":"manual template only","Rhubarb, alexjercan/lip-sync, Spark, lemo-opuscar, no-ai-slop":"evaluate separately, no new installation","Sprite Forge and Pixel FX":"inherit the source registry and verify each game separately"},
+ "handoff":{"project":"","ref":"","owner":"","approval":"","protected":[],"change":"","acceptance":[],"rollback":"","evidence":[]},
+ "defect":{"build":"","environment":"","steps":[],"expected":"","actual":"","severity":"","owner":"","retest":"NOT RUN"},
+ "release":{"rights":false,"accessibility":false,"content":false,"saves":false,"devices":false,"offline":false,"humanPlaytest":false,"directorApproval":false,"openMajorIssues":[]}
+}
+,el=id=>document.getElementById(id),project=el('project');
+let memory={};try{memory=JSON.parse(localStorage.getItem('hydra-v2-review')||'{}')}catch{}
+for(const name of Object.keys(data.projects))project.add(new Option(name,name));
+function update(){
+ const checks=[...document.querySelectorAll('input[type=checkbox]')],done=checks.filter(x=>x.checked);
+ el('count').textContent=done.length+' / '+checks.length+' reviewed';
+ memory[project.value]={project:project.value,ref:el('ref').value,notes:el('notes').value,reviewed:done.map(x=>x.value),remaining:checks.filter(x=>!x.checked).map(x=>x.value),release:'Manual sign-off required'};
+ try{localStorage.setItem('hydra-v2-review',JSON.stringify(memory))}catch{el('status').textContent='Storage unavailable. Export to keep this review.'}
+}
+function show(){
+ const p=data.projects[project.value],s=memory[project.value]||{};
+ el('ref').value=s.ref||p.baseline||'';el('notes').value=s.notes||'';
+ el('locks').replaceChildren(...p.protect.map(t=>{let l=document.createElement('li');l.textContent=t;return l}));
+ for(const [id,list] of [['items',p.pending],['gate',['Rights cleared','Accessibility checked','Answers verified','Save and reset tested','Devices tested','Offline launch checked','Human playtest completed','No unresolved P0 or P1 defects','Director approval recorded']]]){
+ el(id).replaceChildren(...list.map(t=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=t;c.checked=s.reviewed?.includes(t)||false;c.onchange=update;l.append(c,' '+t);return l}))}update()
+}
+project.onchange=show;el('notes').oninput=update;el('ref').onchange=()=>{document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);update()};
+el('save').onclick=()=>{update();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(memory[project.value],null,2)],{type:'application/json'}));a.download=project.value+'-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};show()
+</script></html>
