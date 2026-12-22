@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "name": "7 • 2,997 exact shifts and typed equivalents",
+      "status": "PASS"
+    },
+    {
+      "name": "7 • No repeats before pool exhaustion",
+      "status": "PASS"
+    },
+    {
+      "name": "8 • Hints, defeat and terminal state",
+      "status": "PASS"
+    },
+    {
+      "name": "9 • Lock, award once and replay",
+      "status": "PASS"
+    },
+    {
+      "name": "4–6 • Synced briefing, audio control and skip",
+      "status": "PASS"
+    },
+    {
+      "name": "7–9 • Lesson, loss, retry, victory, reload and reset",
+      "status": "PASS"
+    },
+    {
+      "name": "10 • Tracker navigation and persistence",
+      "status": "PASS"
+    }
+  ],
+  "release": "HOLD",
+  "humanReview": "NOT RUN"
+}
