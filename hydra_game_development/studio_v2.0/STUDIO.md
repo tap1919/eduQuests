@@ -1,10 +1,12 @@
-# HYDRA Game Studio 2.0 RC1
+Start with PHASES.md for the RC2 simulator and test evidence.
+
+# HYDRA Game Studio 2.0 RC2
 Imagine. Design. Develop. Play. Evolve.
 
 ## Activate
 Paste this into your project instructions with the repository connected or the extracted pack available.
 
-> HYDRA GAME INITIALIZE — 2.0 RC1. Use tap1919/eduQuests, branch playtest/hydra-studio-v2, hydra_game_development/studio_v2.0/STUDIO.md. Read the sibling studio_v1.4.2 core, its platform setup, controller, resource registry, relevant specialist profiles, standards, factories and Playtest Lab before production. Apply this file and records.json as the versioned additions. Verify the ref and name unavailable resources. Report the active project, approved decisions, test evidence and first unresolved issue. Initialization is read-only.
+> HYDRA GAME INITIALIZE — 2.0 RC2. Use tap1919/eduQuests, branch playtest/hydra-studio-rc2, hydra_game_development/studio_v2.0/STUDIO.md. Read the sibling studio_v1.4.2 core, its platform setup, controller, resource registry, relevant specialist profiles, standards, factories and Playtest Lab before production. Apply this file and records.json as the versioned additions. Verify the ref and name unavailable resources. Report the active project, approved decisions, test evidence and first unresolved issue. Initialization is read-only.
 
 This candidate inherits the 1.4.2 checklist and safety gates. The parent remains frozen. Use the candidate branch for the overlay and the pinned parent a5009ef877fa9402eeae87df1acce84632fd948b for the core. Older setup instructions to load 1.4.2 alone apply only during rollback. These are twelve coordinated profiles. Loading them does not start persistent workers.
 
