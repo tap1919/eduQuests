@@ -1,4 +1,6 @@
-# Start here • HYDRA 2.0 RC1
+Start with PHASES.md for the RC2 simulator and test evidence.
+
+# Start here • HYDRA 2.0 RC2
 
 Open tracker.html for the four project checklists. No server or account is needed. Export before changing the build or clearing browser data. The tracker stores one draft per game on this device. Changing the build clears checks. The exported review is a human record, never an automatic release approval.
 
