@@ -30,3 +30,10 @@ browser-check.yml.example is inactive. Before enabling, review action versions a
 Hybrid, Standard. 12 Architecture leads with 11 QA and 05 Programming. Profiles 01–12 informed the workflow changes. The approved scope is a studio candidate only. No game changes. Protect the entire 1.4.2 tree. Verify its manifest, run negative fixtures, then exercise the lab on ORBIT V0.4. Roll back by switching to setup/initial-import. Read start, platform setup, controller, registry, specialist profiles, standards including EDUCATION, factory documentation and Playtest Lab in the inherited core. Library skill used for packaging. edu-game-polish unavailable, educational standards applied. No new game art or effects.
 
 Pilot evidence is in the downloadable pack. Browser execution, dashboard interaction, CI, physical devices, actual listening, student review and release approval remain open. Next test is Chromium on the same machine as the extracted game. The six production workflows are guidance. No new game engine or previously unapproved services are bundled.
+
+## Phase 2: Linux browser fallback
+The official Playwright download returned HTTP 403 on December 22, 2026. The director separately approved @sparticuz/chromium@152.0.0 for this test environment. It is a third-party Linux x64 Chromium binary, tested with Playwright 1.62.1. Keep it outside game builds. This is optional and should not be installed on a classroom device. From the studio directory, with Playwright already available:
+    npm ci --prefix browser-fallback --ignore-scripts --no-audit --no-fund
+    node browser-fallback/run.cjs "/path/to/extracted/game" "/path/to/new/evidence"
+
+The exact dependency lock is included. The installed binary is not included. This is a local test runner, not a publicly hosted preview. Do not use it on other platforms without separate validation.
