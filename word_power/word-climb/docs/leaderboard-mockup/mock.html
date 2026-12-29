@@ -1,0 +1,133 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<style>
+body{margin:0;padding:34px 40px;width:2320px;box-sizing:border-box}
+h1.t{font-family:var(--block);font-size:34px;margin:0 0 4px;color:#fff}
+.tsub{font-family:var(--marker);font-size:22px;color:rgba(255,255,255,.75);margin:0 0 22px}
+.row{display:flex;align-items:flex-start}
+.lab{font-family:var(--block);font-size:18px;color:var(--lime);margin:0 0 10px;letter-spacing:1px}
+/* projector */
+.screen{width:1500px;height:844px;border:10px solid #000;border-radius:18px;box-shadow:0 0 0 4px #333,0 20px 50px rgba(0,0,0,.6);overflow:hidden;position:relative;
+ background:linear-gradient(rgba(15,14,22,.55),rgba(15,14,22,.75)),repeating-linear-gradient(0deg,transparent 0 38px,rgba(0,0,0,.35) 38px 41px),#2a2333;padding:22px 26px;box-sizing:border-box;display:flex;flex-direction:column}
+.top{display:flex;align-items:center}
+.top .logo{font-size:54px}
+.cls{margin-left:22px}
+.cls b{display:block;font-family:var(--block);font-size:26px}
+.cls span{font-family:var(--marker);font-size:18px;color:rgba(255,255,255,.75)}
+.chips{margin-left:auto;display:flex}
+.chip{font-family:var(--block);font-size:15px;padding:8px 14px;border:3px solid #000;border-radius:999px;background:#2b2b33;color:#fff;margin-left:8px}
+.chip.on{background:var(--yellow);color:#000}
+.main{display:flex;flex:1;margin-top:16px;min-height:0}
+.game{flex:1;margin-right:18px;background:rgba(0,0,0,.35);border:4px solid #000;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column}
+.gh{display:flex;align-items:center;font-family:var(--block);font-size:24px;margin-bottom:22px}
+.gh .tag{font-size:12px;margin-left:10px;padding:4px 8px;border-radius:8px;border:2px solid #000}
+.classic .gh{color:var(--cyan)} .classic .tag{background:var(--cyan);color:#000}
+.dash .gh{color:var(--pink)} .dash .tag{background:var(--pink);color:#fff}
+.pod{display:flex;align-items:flex-end;justify-content:center;height:200px;margin-bottom:8px}
+.p{width:150px;margin:0 6px;text-align:center}
+.av{width:62px;height:62px;border-radius:50%;border:4px solid #000;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-family:var(--block);font-size:22px;color:#000}
+.p .nm{font-weight:700;font-size:20px;white-space:nowrap}
+.p .sc{font-family:var(--block);font-size:16px;color:var(--yellow)}
+.blk{margin-top:6px;border:4px solid #000;border-radius:10px 10px 0 0;font-family:var(--block);font-size:34px;color:#000;display:flex;align-items:flex-start;justify-content:center;padding-top:4px}
+.p1 .blk{height:70px;background:var(--yellow)} .p2 .blk{height:48px;background:#e6e6ef} .p3 .blk{height:42px;font-size:28px;background:#ffc89a}
+.p1 .av{width:74px;height:74px;font-size:26px;box-shadow:0 0 0 5px var(--yellow),0 0 24px 8px rgba(255,214,10,.6)}
+.crown{font-size:28px;line-height:1;height:28px}
+ol.mini{list-style:none;margin:0;padding:0}
+ol.mini li{display:flex;align-items:center;background:#f1f1ee;color:var(--ink);border:3px solid #000;border-radius:12px;padding:4px 12px;margin-bottom:5px;font-size:19px}
+ol.mini .r{font-family:var(--block);width:40px} ol.mini .n{font-weight:600;flex:1} ol.mini .lv{font-family:var(--block);font-size:11px;background:var(--ink);color:#fff;padding:3px 7px;border-radius:7px;margin-right:12px} ol.mini .s{font-family:var(--block);font-size:18px}
+ol.mini li.new{background:var(--lime)}
+ol.mini li .up{font-family:var(--block);font-size:11px;color:#0a7a3a;margin-right:10px}
+.join{width:250px;background:#fff;color:#000;border:4px solid #000;border-radius:18px;padding:14px;text-align:center;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
+.join .jh{font-family:var(--block);font-size:16px}
+.join img{width:190px;height:190px;margin:10px 0;image-rendering:pixelated}
+.join .code{font-family:var(--block);font-size:40px;letter-spacing:4px}
+.join .u{font-size:14px;color:#444}
+.join .sn{width:120px;height:120px;margin-top:auto}
+.ticker{margin-top:12px;background:var(--ink);border:3px solid #000;border-radius:12px;padding:9px 16px;font-family:var(--block);font-size:18px;color:#fff;white-space:nowrap;overflow:hidden}
+.ticker b{color:var(--lime)} .ticker i{font-style:normal;color:var(--yellow);margin:0 14px}
+/* phone */
+.phone{width:410px;height:860px;border:12px solid #000;border-radius:44px;box-shadow:0 0 0 4px #333,0 20px 50px rgba(0,0,0,.6);overflow:hidden;
+ background:linear-gradient(rgba(15,14,22,.55),rgba(15,14,22,.75)),repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.35) 30px 33px),#2a2333;padding:18px 16px;box-sizing:border-box}
+.phone .logo{font-size:30px;text-align:center}
+.tabs{display:flex;margin:12px 0}
+.tabs div{flex:1;text-align:center;font-family:var(--block);font-size:14px;padding:9px 0;border:3px solid #000;background:#2b2b33}
+.tabs div:first-child{border-radius:12px 0 0 12px} .tabs div:last-child{border-radius:0 12px 12px 0;border-left:0}
+.tabs .on{background:var(--pink);color:#fff}
+.you{background:var(--yellow);color:#000;border:4px solid #000;border-radius:18px;padding:12px 14px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.6)}
+.you .k{font-family:var(--block);font-size:14px}
+.you .big{font-family:var(--block);font-size:58px;line-height:1}
+.you .of{font-family:var(--marker);font-size:18px}
+.near{margin-top:14px}
+.near .lab2{font-family:var(--block);font-size:13px;color:rgba(255,255,255,.8);margin-bottom:6px}
+.near li.me{background:var(--pink);color:#fff;transform:scale(1.03)}
+.near li.me .lv{background:#fff;color:#000}
+.goal{display:flex;align-items:center;margin-top:12px;background:rgba(0,0,0,.45);border:3px solid #000;border-radius:16px;padding:10px}
+.goal .sn{width:78px;height:78px;flex:none}
+.goal p{margin:0 0 0 8px;font-size:17px;line-height:1.3}
+.goal b{color:var(--lime)}
+.pb{display:flex;margin-top:12px}
+.pb div{flex:1;background:#f1f1ee;color:#000;border:3px solid #000;border-radius:12px;padding:8px;text-align:center;margin-right:8px}
+.pb div:last-child{margin-right:0}
+.pb b{display:block;font-family:var(--block);font-size:22px}
+.pb span{font-size:12px}
+.btn2{display:block;margin-top:14px;text-align:center;font-family:var(--block);font-size:20px;padding:14px;border:4px solid #000;border-radius:16px;background:var(--lime);color:#000;box-shadow:0 5px 0 #000}
+/* notes */
+.notes{margin-top:16px;display:flex;flex-wrap:wrap}
+.note{background:#fbfaf7;color:#141018;border:3px solid #000;border-radius:12px;padding:8px 12px;font-size:16px;margin:0 10px 10px 0;max-width:432px}
+.note b{font-family:var(--block);font-size:13px;color:#fff;background:var(--pink);border-radius:50%;display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;margin-right:6px}
+.pin{position:absolute;font-family:var(--block);font-size:13px;color:#fff;background:var(--pink);border:2px solid #000;border-radius:50%;width:26px;height:26px;line-height:24px;text-align:center;z-index:9}
+.rel{position:relative}
+</style></head><body>
+<h1 class="t">WORD CLIMB LEADERBOARDS · DRAFT 1</h1>
+<p class="tsub">Mockup only, with sample names. Students show as first name + last initial, as they do now.</p>
+<div class="row">
+<div class="rel">
+<div class="lab">1. CLASS PROJECTOR BOARD (front of the room, 16:9)</div>
+<div class="screen" id="scr">
+ <div class="top"><div class="logo"><span class="w">Word</span><span class="c">Climb</span></div>
+  <div class="cls"><b>PERIOD 3 · ROOM 114</b><span>Updates live as students finish runs</span></div>
+  <div class="chips"><div class="chip">TODAY</div><div class="chip on">THIS WEEK</div><div class="chip">ALL TIME</div></div></div>
+ <div class="main">
+  <div class="game classic" id="gc"></div>
+  <div class="game dash" id="gd"></div>
+  <div class="join"><div class="jh">JOIN ON YOUR DEVICE</div><img src="qr.svg" alt=""><div class="u">http://192.168.1.20:8080</div><div style="font-family:var(--block);font-size:12px;margin-top:8px">CLASS CODE</div><div class="code">7B4K</div><div class="sn" id="sn1"></div></div>
+ </div>
+ <div class="ticker"><b>NEW BEST!</b> Maya R. reached Level 6 in Wall Dash <i>★</i> <b>MOVED UP!</b> Leo P. jumped to #4 in Classic <i>★</i> <b>STREAK!</b> Ana G. got 10 right in a row</div>
+</div>
+</div>
+<div style="margin-left:60px" class="rel">
+<div class="lab">2. STUDENT'S OWN BOARD (after a run)</div>
+<div class="phone">
+ <div class="logo"><span class="w">Word</span><span class="c">Climb</span></div>
+ <div class="tabs"><div>CLASSIC</div><div class="on">WALL DASH</div></div>
+ <div class="you"><div class="k">YOUR RANK THIS WEEK</div><div class="big">#5</div><div class="of">out of 27 climbers in Period 3</div></div>
+ <div class="near"><div class="lab2">THE CLIMBERS AROUND YOU</div><ol class="mini" id="near"></ol></div>
+ <div class="goal"><div class="sn" id="sn2"></div><p>Just <b>15 points</b> to pass <b>Jordan T.</b> One more caught word could do it!</p></div>
+ <div class="pb"><div><b>230</b><span>Your best</span></div><div><b>Lvl 5</b><span>Highest level</span></div><div><b>+40</b><span>Better than last run</span></div></div>
+ <div class="btn2">PLAY AGAIN</div>
+</div>
+</div>
+</div>
+<div class="notes">
+ <div class="note"><b>1</b>Both games side by side so the class sees Classic and Wall Dash at once. Top 3 on a podium, then ranks 4 to 10.</div>
+ <div class="note"><b>2</b>TODAY / THIS WEEK / ALL TIME lets late joiners still reach the board. The teacher picks it.</div>
+ <div class="note"><b>3</b>A green row and the ticker show new bests as they happen. No wrong answers or low scores are ever shown.</div>
+ <div class="note"><b>4</b>Students see only their rank and the 2 climbers above and below them, not the whole bottom of the list.</div>
+ <div class="note"><b>5</b>DJ Sensei names the next goal ("15 points to pass Jordan T."), so every student has a reachable target.</div>
+</div>
+<script src="art/sensei.js"></script>
+<script>
+const st=document.createElement('style');st.textContent=SENSEI_CSS;document.head.append(st);
+document.getElementById('sn1').innerHTML=senseiSVG('happy');document.getElementById('sn2').innerHTML=senseiSVG('happy');
+const C=['#18c8ff','#9dff3b','#ff8a1f','#ff2e97','#39ffbe','#ffd60a','#c79bff'];
+function ini(n){return n.split(' ').map(x=>x[0]).join('')}
+function board(id,title,tag,rows){
+ const g=document.getElementById(id);
+ const pod=[rows[1],rows[0],rows[2]].map((r,i)=>{const pl=[2,1,3][i];return `<div class="p p${pl}"><div class="crown">${pl===1?'👑':''}</div><div class="av" style="background:${C[(r[0].length+pl)%C.length]}">${ini(r[0])}</div><div class="nm">${r[0]}</div><div class="sc">${r[1]} pts · L${r[2]}</div><div class="blk">${pl}</div></div>`}).join('');
+ const rest=rows.slice(3).map((r,i)=>`<li class="${r[3]?'new':''}"><span class="r">${i+4}</span><span class="n">${r[0]}</span>${r[3]?'<span class="up">▲ NEW BEST</span>':''}<span class="lv">LVL ${r[2]}</span><span class="s">${r[1]}</span></li>`).join('');
+ g.innerHTML=`<div class="gh">${title}<span class="tag">${tag}</span></div><div class="pod">${pod}</div><ol class="mini">${rest}</ol>`;
+}
+board('gc','CLASSIC CLIMB','TOP 10',[['Ana G.',410,7],['Sam K.',385,7],['Priya D.',350,6],['Leo P.',320,6,1],['Noah W.',300,5],['Zoe M.',275,5],['Eli B.',260,5],['Kai L.',240,4],['Ivy S.',225,4],['Omar H.',210,4]]);
+board('gd','WALL DASH','TOP 10',[['Maya R.',365,6],['Jayden F.',340,6],['Lily C.',315,5],['Jordan T.',245,5],['Ben A.',230,5,1],['Rosa V.',225,5],['Finn O.',215,4],['Ella N.',200,4],['Theo J.',185,4],['Mia Q.',170,3]]);
+document.getElementById('near').innerHTML=[['3','Lily C.',315,5],['4','Jordan T.',245,5],['5','You · Ben A.',230,5,1],['6','Rosa V.',225,5],['7','Finn O.',215,4]].map(r=>`<li class="${r[4]?'me':''}"><span class="r">${r[0]}</span><span class="n">${r[1]}</span><span class="lv">LVL ${r[3]}</span><span class="s">${r[2]}</span></li>`).join('');
+</script></body></html>

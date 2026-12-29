@@ -1,0 +1,66 @@
+WORD CLIMB - teacher setup (about 10 minutes the first time)
+=============================================================
+
+Word Climb is a pair of 5-minute vocabulary games on the 60 Word Power Book 1 words:
+CLASSIC CLIMB (answer questions to climb) and WALL DASH (climb, dodge junk, catch
+falling words). Wall Dash opens after a student finishes one Classic run.
+It runs on ONE classroom computer (Windows, Mac or Ubuntu Linux). Students play on their own
+devices over the school Wi-Fi. No internet is needed and no emails are collected.
+
+ONE-TIME SETUP
+1. Install Node.js 18 or newer (free):
+   - Windows / Mac: go to https://nodejs.org, download the "LTS" version, and
+     install it with the normal settings. (If the school computer blocks installs,
+     ask IT to install "Node.js LTS".)
+   - Ubuntu: open a Terminal and run:  sudo snap install node --classic --channel=22
+     (Ubuntu's own "apt install nodejs" is often too old.)
+2. Unzip this folder somewhere you will keep it, for example Documents\Word Climb.
+   Do not run it from inside the zip.
+
+EACH CLASS
+1. Start it:
+   - Windows: double-click "Start Word Climb (Windows).bat"
+     (If a blue "Windows protected your PC" box appears, click More info, then Run anyway.)
+   - Mac: double-click "Start Word Climb (Mac).command"
+     (The first time, macOS may refuse. Right-click the file, choose Open, then Open.)
+   - Ubuntu: open a Terminal in the Word Climb folder and run:
+         ./"Start Word Climb (Ubuntu).sh"
+     (or right-click the file in Files and choose "Run as a Program").
+     If the Ubuntu firewall is on, allow students in once with:  sudo ufw allow 8080/tcp
+   A black window opens. KEEP IT OPEN while students play. Closing it stops the game.
+2. Windows may ask "Allow Node.js on networks?" Tick PRIVATE networks and click Allow.
+   (Without this, students cannot connect.) A Mac may ask to "accept incoming
+   connections" - click Allow.
+3. Your browser opens the Teacher page. The first time, type a class name
+   (e.g. "Period 3") and click "Add a class". You get a 4-letter class code.
+4. Click "Open board + QR" and put that page on the projector.
+   Students scan the QR code (or type the web address shown) and sign in with:
+   class code + first name + last initial + a 4-number PIN they make up.
+5. Students play 5-minute runs as many times as you like. The board updates by itself.
+
+TEACHER PAGE (only opens on this computer)
+- See every student's best score, level, runs, first-try %, and most-missed words.
+- Rename a student (for silly or wrong names), set a new PIN, or remove a student.
+- Give a student extra time (7.5 or 10 minutes). Everyone can pause.
+- Reset board: clears the scores for that class (students keep names and PINs).
+- Download scores as a CSV file for your gradebook or records (both games).
+- Turn Classic Climb or Wall Dash on or off for each class.
+- Wall Dash falling junk: Normal, Slower or Off (for students who need a calmer game).
+
+WHERE SCORES ARE KEPT
+- In the "saved-scores" folder next to the Start files. Copy that folder to back up.
+- To move to a new computer, copy the whole Word Climb folder, including saved-scores.
+
+IF STUDENTS CANNOT CONNECT
+- Check the black window is still open.
+- Students must be on the SAME Wi-Fi as this computer (not cellular data, not guest Wi-Fi).
+- Make sure you clicked Allow on the firewall question. On Windows you can re-check in
+  Windows Security > Firewall > Allow an app through firewall > Node.js (Private).
+- Some school Wi-Fi networks block devices from talking to each other. If the address
+  works on this computer but no student device can open it, ask IT to allow it, or
+  use a classroom hotspot.
+- If the black window shows several "or:" addresses, try the next one.
+
+PRIVACY
+- Stored: first name, last initial, a scrambled PIN (cannot be read back), scores,
+  and which words were missed. Nothing leaves this computer.

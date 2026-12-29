@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Climb II · Class board</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh}
+.bd{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box;padding:clamp(10px,2vh,22px) clamp(12px,2vw,28px)}
+.bd-top{display:flex;align-items:center;flex-wrap:wrap}
+.bd-top .logo{font-size:clamp(34px,5vh,58px)}
+.bd-cls{margin-left:20px}
+.bd-cls b{display:block;font-family:var(--block);font-size:clamp(18px,2.8vh,28px)}
+.bd-cls span{font-family:var(--marker);font-size:clamp(13px,1.8vh,18px);color:rgba(255,255,255,.75)}
+.chips{margin-left:auto;display:flex}
+.chip{font-family:var(--block);font-size:15px;padding:8px 14px;min-height:40px;border:3px solid #000;border-radius:999px;background:#2b2b33;color:#fff;margin-left:8px;cursor:pointer}
+.chip.on{background:var(--yellow);color:#000}
+.bd-main{display:flex;flex:1;margin-top:clamp(8px,1.6vh,16px);min-height:0}
+.bgame{flex:1;min-width:0;margin-right:16px;background:rgba(0,0,0,.35);border:4px solid #000;border-radius:18px;padding:10px 16px;display:flex;flex-direction:column}
+.bgame.hidden{display:none}
+.gh{display:flex;align-items:center;font-family:var(--block);font-size:clamp(18px,2.8vh,26px);margin-bottom:clamp(10px,2.2vh,22px)}
+.gh .tag{font-size:12px;margin-left:10px;padding:4px 8px;border-radius:8px;border:2px solid #000}
+.g-classic .gh{color:var(--cyan)} .g-classic .tag{background:var(--cyan);color:#000}
+.g-dash .gh{color:var(--pink)} .g-dash .tag{background:var(--pink);color:#fff}
+.pod{display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
+.p{width:30%;max-width:160px;margin:0 6px;text-align:center}
+.p.empty{visibility:hidden}
+.av{width:clamp(44px,6.5vh,62px);height:clamp(44px,6.5vh,62px);border-radius:50%;border:4px solid #000;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-family:var(--block);font-size:clamp(16px,2.4vh,22px);color:#000}
+.p .nm{font-weight:700;font-size:clamp(15px,2.1vh,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p .sc{font-family:var(--block);font-size:clamp(12px,1.7vh,16px);color:var(--yellow)}
+.blk{margin-top:6px;border:4px solid #000;border-radius:10px 10px 0 0;font-family:var(--block);color:#000;display:flex;align-items:flex-start;justify-content:center;padding-top:2px}
+.p1 .blk{height:clamp(44px,7vh,70px);background:var(--yellow);font-size:clamp(24px,3.6vh,34px)} .p2 .blk{height:clamp(32px,5vh,48px);background:#e6e6ef;font-size:clamp(22px,3vh,30px)} .p3 .blk{height:clamp(28px,4.2vh,42px);background:#ffc89a;font-size:clamp(20px,2.8vh,28px)}
+.p1 .av{width:clamp(54px,7.8vh,74px);height:clamp(54px,7.8vh,74px);box-shadow:0 0 0 5px var(--yellow),0 0 24px 8px rgba(255,214,10,.6)}
+.crown{font-size:clamp(20px,2.8vh,28px);line-height:1;height:clamp(20px,2.8vh,28px)}
+ol.mini{list-style:none;margin:0;padding:0}
+ol.mini li{display:flex;align-items:center;background:#f1f1ee;color:var(--ink);border:3px solid #000;border-radius:12px;padding:clamp(2px,.5vh,5px) 12px;margin-bottom:clamp(3px,.6vh,6px);font-size:clamp(14px,2vh,19px)}
+ol.mini .r{font-family:var(--block);width:40px;flex:none} ol.mini .n{font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ol.mini .lv{font-family:var(--block);font-size:11px;background:var(--ink);color:#fff;padding:3px 7px;border-radius:7px;margin-right:12px;flex:none} ol.mini .s{font-family:var(--block);font-size:clamp(14px,2vh,18px)}
+ol.mini li.new{background:var(--lime)}
+ol.mini .up{font-family:var(--block);font-size:11px;color:#0a7a3a;margin-right:10px;flex:none}
+.gempty{display:flex;align-items:center;flex:1}
+.gempty .sn{width:90px;height:120px;flex:none}
+.gempty p{font-family:var(--marker);font-size:20px;margin-left:10px}
+.join{width:clamp(200px,17vw,260px);flex:none;transform:none;padding:14px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
+.join img{width:100%;max-width:200px}
+.join .url{font-size:15px}
+.join .code{font-size:clamp(28px,4.5vh,44px)}
+.join .sn{width:110px;height:140px;margin-top:auto}
+.ticker{margin-top:clamp(8px,1.4vh,12px);background:var(--ink);border:3px solid #000;border-radius:12px;padding:9px 0;font-family:var(--block);font-size:clamp(14px,2vh,18px);color:#fff;white-space:nowrap;overflow:hidden;position:relative}
+.ticker .tk{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+.ticker b{color:var(--lime)} .ticker i{font-style:normal;color:var(--yellow);margin:0 14px}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion: reduce){.ticker .tk{animation:none;padding-left:16px}}
+@media (max-width:900px){.bd-main{flex-wrap:wrap}.bgame{min-width:100%;margin:0 0 12px}.join{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:center}.join img{max-width:160px}.join .sn{display:none}}
+</style>
+</head>
+<body>
+<main class="bd">
+  <div class="bd-top">
+    <div class="logo"><span class="w">Word</span><span class="c">Climb II</span></div>
+    <div class="bd-cls"><b id="cls">Loading…</b><span id="meta"></span></div>
+    <div class="chips" role="radiogroup" aria-label="Which scores to show">
+      <button type="button" class="chip" data-r="today" role="radio">TODAY</button>
+      <button type="button" class="chip" data-r="week" role="radio">THIS WEEK</button>
+      <button type="button" class="chip" data-r="all" role="radio">ALL TIME</button>
+    </div>
+  </div>
+  <div class="bd-main">
+    <section class="bgame g-classic" id="gClassic" aria-label="Classic Climb top 10"></section>
+    <section class="bgame g-dash" id="gDash" aria-label="Wall Dash top 10"></section>
+    <aside class="join" id="join">
+      <div class="jh">JOIN ON YOUR DEVICE</div>
+      <img id="qr" alt="QR code to open Word Climb">
+      <div class="url" id="url"></div>
+      <div class="muted" style="margin-top:8px;font-family:var(--block);font-size:12px">CLASS CODE</div>
+      <div class="code" id="code"></div>
+      <select id="addr" class="hidden" style="margin-top:10px" aria-label="Network address"></select>
+      <div class="sn" id="bSensei" aria-hidden="true"></div>
+    </aside>
+  </div>
+  <div class="ticker" id="ticker" aria-live="polite"><span class="tk" id="tk"></span></div>
+</main>
+<script src="art/sensei.js"></script>
+<script>
+(() => {
+  const st = document.createElement('style'); st.textContent = SENSEI_CSS; document.head.append(st);
+  document.getElementById('bSensei').innerHTML = senseiSVG('happy');
+  const $ = id => document.getElementById(id);
+  const qs = new URLSearchParams(location.search);
+  const code = (qs.get('c') || '').toUpperCase();
+  let range = ['today', 'week', 'all'].indexOf(qs.get('range')) >= 0 ? qs.get('range') : 'week';
+  const RANGE_TXT = { today: 'today', week: 'this week', all: 'all time' };
+  const COLORS = ['#18c8ff', '#9dff3b', '#ff8a1f', '#ff2e97', '#39ffbe', '#ffd60a', '#c79bff'];
+  let host = location.host, prevBest = {}, firstLoad = true, lastTicker = '';
+  function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function initials(n) { return n.replace(/\./g, '').split(' ').map(x => x.charAt(0)).join('').slice(0, 2); }
+  function colorFor(n) { let h = 0; for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0; return COLORS[h % COLORS.length]; }
+  function drawChips() {
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), c => { const on = c.getAttribute('data-r') === range; c.classList.toggle('on', on); c.setAttribute('aria-checked', String(on)); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), c => c.onclick = () => {
+    range = c.getAttribute('data-r'); drawChips(); prevBest = {}; firstLoad = true;
+    const u = new URL(location.href); u.searchParams.set('range', range); history.replaceState(null, '', u);
+    refresh();
+  });
+  async function setupJoin() {
+    const info = await (await fetch('/api/info')).json();
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(location.host);
+    if (local) {
+      if (!info.addresses.length) { $('url').textContent = 'This computer is not on a network. Connect to the school Wi-Fi.'; return; }
+      host = info.addresses[0] + ':' + info.port;
+      if (info.addresses.length > 1) {
+        const s = $('addr'); s.classList.remove('hidden');
+        info.addresses.forEach(a => s.append(new Option(a, a)));
+        s.onchange = () => { host = s.value + ':' + info.port; drawJoin(); };
+      }
+    }
+    drawJoin();
+  }
+  function drawJoin() {
+    const u = 'http://' + host + '/?c=' + encodeURIComponent(code);
+    $('qr').src = '/qr.svg?t=' + encodeURIComponent(u);
+    $('url').textContent = 'http://' + host;
+    $('code').textContent = code;
+  }
+  function drawGame(box, key, title, rows) {
+    const pod = [rows[1], rows[0], rows[2]].map((r, i) => {
+      const pl = [2, 1, 3][i];
+      if (!r) return '<div class="p p' + pl + ' empty"><div class="blk">' + pl + '</div></div>';
+      return '<div class="p p' + pl + '"><div class="crown">' + (pl === 1 ? '👑' : '') + '</div><div class="av" style="background:' + colorFor(r.name) + '">' + esc(initials(r.name)) + '</div>' +
+        '<div class="nm">' + esc(r.name) + '</div><div class="sc">' + r.best + ' pts · L' + r.level + '</div><div class="blk">' + pl + '</div></div>';
+    }).join('');
+    const fresh = r => !firstLoad && prevBest[key + r.name] !== r.best;
+    const rest = rows.slice(3).map((r, i) => '<li class="' + (fresh(r) ? 'new' : '') + '"><span class="r">' + (i + 4) + '</span><span class="n">' + esc(r.name) + '</span>' +
+      (fresh(r) ? '<span class="up">▲ NEW BEST</span>' : '') + '<span class="lv">LVL ' + r.level + '</span><span class="s">' + r.best + '</span></li>').join('');
+    box.innerHTML = '<div class="gh">' + title + '<span class="tag">TOP 10</span></div>' + (rows.length
+      ? '<div class="pod">' + pod + '</div><ol class="mini">' + rest + '</ol>'
+      : '<div class="gempty"><div class="sn">' + senseiSVG('happy') + '</div><p>No scores ' + RANGE_TXT[range] + ' yet. Be the first!</p></div>');
+  }
+  async function refresh() {
+    try {
+      const r = await fetch('/api/board?c=' + encodeURIComponent(code) + '&range=' + range);
+      const d = await r.json();
+      if (!r.ok) { $('cls').textContent = code ? 'Class code ' + code + ' was not found.' : 'Open this board from the teacher page.'; $('join').classList.add('hidden'); return; }
+      $('cls').textContent = d.className;
+      $('meta').textContent = d.players + ' signed up · ' + d.climbing + ' climbing now';
+      $('gClassic').classList.toggle('hidden', !d.games.classic);
+      $('gDash').classList.toggle('hidden', !d.games.dash);
+      drawGame($('gClassic'), 'c', 'CLASSIC CLIMB', d.classic);
+      drawGame($('gDash'), 'd', 'WALL DASH', d.dash);
+      d.classic.forEach(x => { prevBest['c' + x.name] = x.best; }); d.dash.forEach(x => { prevBest['d' + x.name] = x.best; });
+      firstLoad = false;
+      const LBL = { best: 'NEW BEST!', up: 'MOVED UP!', streak: 'STREAK!' };
+      const items = d.feed.length ? d.feed.slice().reverse().map(f => '<b>' + LBL[f.kind] + '</b> ' + esc(f.text)) : ['<b>READY?</b> Scan the code, sign in, and climb!'];
+      const html = items.join('<i>★</i>');
+      if (html !== lastTicker) { $('tk').innerHTML = html; lastTicker = html; }
+    } catch (e) { $('meta').textContent = 'Lost connection to Word Climb. Retrying…'; }
+  }
+  drawChips();
+  if (code) setupJoin();
+  refresh(); setInterval(refresh, 4000);
+})();
+</script>
+</body>
+</html>

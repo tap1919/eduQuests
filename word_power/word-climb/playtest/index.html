@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Climb · Playtest edition</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dash.css">
+</head>
+<body>
+
+<!-- sign in -->
+<section id="scrSignin" class="center">
+  <div class="hero">
+    <div class="left">
+      <div class="logo big"><span class="w">Word</span><span class="c">Climb</span></div>
+      <div class="tagline">Say it. Use it. Climb it.</div>
+      <div class="cards-collage" id="collage" aria-hidden="true"></div>
+    </div>
+    <form class="panel signin" id="signinForm" autocomplete="off">
+      <h2>Sign in to climb</h2>
+      <p class="muted" style="margin:0 0 4px">Word Power Book 1 · 60 words</p>
+      <p class="notice"><b>Playtest edition.</b> Scores stay in this browser on this computer only. Class code is <b>PLAY</b>. <a href="board.html">Open the board</a></p>
+      <label class="field">CLASS CODE
+        <input id="inCode" maxlength="8" autocapitalize="characters" spellcheck="false" required>
+      </label>
+      <div class="row2">
+        <label class="field">FIRST NAME
+          <input id="inFirst" maxlength="20" spellcheck="false" required>
+        </label>
+        <label class="field">LAST INITIAL
+          <input id="inInitial" maxlength="1" spellcheck="false" required>
+        </label>
+      </div>
+      <label class="field pin">4-NUMBER PIN
+        <input id="inPin" inputmode="numeric" pattern="\d{4}" maxlength="4" type="password" required>
+      </label>
+      <p class="muted" style="font-size:13px;margin:0">New here? Make up a PIN you will remember. Do not use your real last name or email.</p>
+      <p class="err" id="signinErr" role="alert"></p>
+      <div id="confirmNew" class="hidden notice">
+        <b id="confirmName"></b> is new in this class. Is that you?
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button type="button" class="btn small lime" id="btnYesNew">Yes, join</button>
+          <button type="button" class="btn small secondary" id="btnNoNew">Fix my name</button>
+        </div>
+      </div>
+      <button class="btn" type="submit" id="btnSignin" style="width:100%">Sign in</button>
+    </form>
+  </div>
+</section>
+
+<!-- ready -->
+<section id="scrReady" class="center hidden">
+  <div class="hero">
+    <div class="left">
+      <div class="logo mid"><span class="w">Word</span><span class="c">Climb</span></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sn" id="readySensei"></div>
+        <div class="you" id="readyYou"></div>
+      </div>
+      <div class="say" id="readySay">Yo! I'm DJ Sensei. Climb the wall one word at a time.</div>
+    </div>
+    <div class="panel signin">
+      <h2>Hi <span id="rdName"></span>!</h2>
+      <p class="muted" style="margin:0" id="rdClass"></p>
+      <p id="rdBest" style="font-weight:600;margin:8px 0 0"></p>
+      <ul class="rules">
+        <li>You have <b id="rdMin">5</b> minutes. Pause any time.</li>
+        <li>Get 5 right to climb a level. Levels get harder.</li>
+        <li>Hints are free. A wrong answer gets a hint and another try.</li>
+        <li>Right on the first try builds your streak bonus.</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn lime" id="btnStart">Start climbing</button>
+        <a class="btn secondary small" id="lnkBoard" href="#" style="align-self:center">See the board</a>
+        <button class="btn secondary small" id="btnSignout" style="align-self:center">Not you?</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- game -->
+<section id="scrGame" class="game hidden">
+  <header class="topbar">
+    <div class="logo small"><span class="w">Word</span><span class="c">Climb</span></div>
+    <span class="who" id="gName"></span>
+    <div class="stat timer" id="stTimer"><b id="gTime">5:00</b><small>TIME</small></div>
+    <div class="stat pts" id="stScore"><b id="gScore">0</b><small>POINTS</small></div>
+    <div class="stat lv" id="stLevel"><b id="gLevel">1</b><small>LEVEL</small></div>
+    <div class="stat streak" id="stStreak"><b id="gStreak">0</b><small>STREAK</small></div>
+    <button class="stat mute" id="btnMute" type="button">🔊</button>
+    <button class="btn small secondary" id="btnPause" aria-label="Pause">❚❚ Pause</button>
+  </header>
+  <div class="main">
+    <aside class="climb" id="wall" aria-hidden="true"></aside>
+    <div class="qwrap">
+      <div class="panel qcard" id="qcard" aria-live="polite"></div>
+      <div class="overlay hidden" id="pauseOv">
+        <h2>Paused</h2>
+        <div class="sn" id="pauseSensei" aria-hidden="true"></div>
+        <p>The clock is stopped. Take your time.</p>
+        <button class="btn lime" id="btnResume">Resume</button>
+        <button class="btn small secondary" id="btnRestart">Restart run</button>
+        <button class="btn small secondary" id="btnQuit">End this run</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- results -->
+<section id="scrResults" class="center hidden">
+  <div class="results-wrap">
+    <div class="results-art" aria-hidden="true">
+      <div class="you" id="resYou"></div>
+    </div>
+    <div class="panel">
+      <span class="qtype t-learn" id="resWhy">Time is up!</span>
+      <div style="margin-top:10px"><span class="bigscore" id="resScore">0</span> <span class="muted" style="font-family:var(--block)">points</span><span class="newbest hidden" id="resNew">New personal best!</span></div>
+      <p id="resBest" class="muted" style="margin:6px 0 0"></p>
+      <div class="grid3">
+        <div><b id="resLevel">1</b>Level reached</div>
+        <div><b id="resAcc">0%</b>Right on first try</div>
+        <div><b id="resStreak">0</b>Best streak</div>
+      </div>
+      <div id="resAround"></div>
+      <div id="resPracticeWrap">
+        <h3 class="ptitle">Words to practice</h3>
+        <ul class="practice" id="resPractice"></ul>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn lime" id="btnAgain">Climb again</button>
+        <a class="btn secondary" id="lnkBoard2" href="#">See the board</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="words.js"></script>
+<script src="game.js"></script>
+<script src="local-api.js"></script>
+<script src="art/cast.js"></script>
+<script src="art/sensei.js"></script>
+<script src="art.js"></script>
+<script src="around.js"></script>
+<script src="play.js"></script>
+<script src="dash.js"></script>
+</body>
+</html>

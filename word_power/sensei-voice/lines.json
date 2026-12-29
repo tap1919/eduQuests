@@ -1,0 +1,80 @@
+{
+ "voice": "ElevenLabs Eric Indigo (q3baUP3d32m7rTMSxx0y)",
+ "model": "eleven_v4",
+ "made": "2026-12-19",
+ "note": "Word timings from ElevenLabs (seconds). Mouth-shape cues come later from Rhubarb. Lines 09-12 (games pack) made 2026-12-20, 1 take each, ~90 credits.",
+ "lines": [
+  {
+   "id": "01-welcome",
+   "when": "first open",
+   "text": "Yo, word warrior! Let's learn some new words.",
+   "secs": 3.12
+  },
+  {
+   "id": "02-correct",
+   "when": "correct answer",
+   "text": "That's it! You nailed it.",
+   "secs": 2.4
+  },
+  {
+   "id": "03-try-again",
+   "when": "wrong, first try",
+   "text": "Close! Check the hint and take another shot.",
+   "secs": 2.96
+  },
+  {
+   "id": "04-hint",
+   "when": "hint reminder",
+   "text": "Stuck? Tap the hint. Help is always free.",
+   "secs": 3.52
+  },
+  {
+   "id": "05-streak",
+   "when": "3 in a row",
+   "text": "Three in a row. You're on fire!",
+   "secs": 2.96
+  },
+  {
+   "id": "06-level-up",
+   "when": "level up / set done",
+   "text": "Level up! Your word power is growing.",
+   "secs": 3.12
+  },
+  {
+   "id": "07-test-start",
+   "when": "test start",
+   "text": "Take your time. You've got this.",
+   "secs": 2.48
+  },
+  {
+   "id": "08-goodbye",
+   "when": "leaving",
+   "text": "Great session. See you next time, word warrior.",
+   "secs": 3.2
+  },
+  {
+   "id": "09-battle-start",
+   "when": "Opposites Battle starts",
+   "text": "Battle time! Drop the opposite and take the mic.",
+   "secs": 3.36
+  },
+  {
+   "id": "10-battle-win",
+   "when": "Opposites Battle won",
+   "text": "You won the battle! Those opposites hit hard.",
+   "secs": 4.0
+  },
+  {
+   "id": "11-battle-lose",
+   "when": "Opposites Battle lost",
+   "text": "Good fight. Run it back, you've got this.",
+   "secs": 2.96
+  },
+  {
+   "id": "12-unscramble-close",
+   "when": "Unscramble miss with green letters",
+   "text": "So close! Check the green letters and try again.",
+   "secs": 3.84
+  }
+ ]
+}
