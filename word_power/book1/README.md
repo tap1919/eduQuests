@@ -1,14 +1,14 @@
 # Word Power — Book 1 (offline backup)
 
-Backup of the offline Word Power Book 1 build (60 vocabulary words) and its supporting files, as of 2026-12-16.
+Backup of the offline Word Power Book 1 build (60 vocabulary words) and its supporting files. Game updated 2026-12-29 to the DJ Sensei voice build.
 Status: working copy, not yet played by a person, not yet tested in a real Schoology course.
 
 ## What is here
 
 | Path | What it is | Source |
 |---|---|---|
-| `game/` | Playable offline build. Double-click `game/index.html`. Keep `wp/` next to it. No internet needed. | `word-power-play.zip` (2026-12-16 15:24, newest build) |
-| `game/wp/` | 61 word-card images (`.webp`, 720x1080) | same |
+| `game/` | Playable offline build. Double-click `game/index.html`. Keep `wp/` next to it. No internet needed. | `word-power-play-voice.zip` (2026-12-20, DJ Sensei voice build) |
+| `game/wp/` | 61 images (`.webp`, word cards 720x1080) and 12 DJ Sensei voice lines (`.mp3`) | same |
 | `words/word-power-book1-words.xlsx` | Book 1 word list (60 words) | project files |
 | `schoology/` | Pre- and post-exam question files (60 Q each) and answer keys, in Schoology import format | project files |
 | `scorm/build_scorm.py` | Builds the SCORM 1.2 package from `game/` | project files (adapted, see below) |
@@ -26,7 +26,7 @@ python3 word_power/book1/scorm/build_scorm.py word-power-scorm12.zip
 ```
 
 The script packs `game/index.html` as `words.html` plus `wp/` and writes `imsmanifest.xml`.
-Rebuilt output matched the existing `word-power-scorm12.zip` file for file (checked 2026-12-16).
+Rebuilt output matched the existing `word-power-scorm12.zip` file for file (checked 2026-12-16). Rebuilt from the voice build on 2026-12-29: every game file matched the voice SCORM zip; only the file order in the manifest differs.
 
 ## Rights
 

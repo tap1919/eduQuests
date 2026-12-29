@@ -178,6 +178,19 @@ button{font-family:inherit;color:inherit}
 .g-close svg{width:20px; height:20px}
 .g-mute{background:#18c8ff} .g-mute[aria-pressed="true"]{background:#f1f1ee}
 #gFx{position:fixed; inset:0; pointer-events:none; z-index:260}
+/* ---------- SENSEI VOICE: caption toast ---------- */
+#svToast{position:fixed; left:12px; bottom:12px; z-index:270; pointer-events:none; display:flex; align-items:center; max-width:min(440px, calc(100vw - 24px));
+  background:#fff; color:#141018; border:3px solid #141018; border-radius:16px; box-shadow:0 6px 0 rgba(0,0,0,.35); padding:6px 14px 6px 6px;
+  font:bold 17px/1.3 var(--read, "Trebuchet MS"), sans-serif; opacity:0; transform:translateY(16px); transition:opacity .18s ease-out, transform .22s cubic-bezier(.2,1.4,.4,1)}
+#svToast.on{opacity:1; transform:none}
+#svToast .sv-face{width:64px; height:75px; flex:0 0 64px; margin-right:10px; background:#9dff3b; border:3px solid #141018; border-radius:12px; overflow:hidden}
+#svToast .sv-face svg{width:100%; height:100%}
+@media (max-height:540px){ #svToast{left:50%; bottom:auto; top:6px; margin-left:-200px; width:400px; max-width:none; font-size:14px; padding:3px 10px 3px 3px; transform:translateY(-12px)}
+  #svToast.on{transform:none} #svToast .sv-face{width:40px; height:46px; flex-basis:40px; margin-right:8px} }
+@media (max-height:540px){ #svToast.low{left:6px; top:4px; bottom:auto; margin-left:0; width:300px} }
+@media (max-height:540px) and (max-width:430px){ #svToast{width:300px; margin-left:-150px} }
+@media (prefers-reduced-motion: reduce){ #svToast, #svToast.on{transition:none; transform:none} }
+
 
 .tagwall{display:flex; justify-content:center; align-items:flex-end; gap:4px; min-height:84px; position:relative}
 .tagwall .slot{width:58px; height:78px; display:flex; align-items:center; justify-content:center; font-family:var(--graf); font-size:68px; line-height:1; color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,.14); position:relative}
@@ -1008,6 +1021,7 @@ body.co-open{overflow:hidden}
 
 
 <canvas id="gFx" aria-hidden="true"></canvas>
+<div id="svToast" role="status" aria-live="polite"><div class="sv-face"></div><div class="sv-txt"></div></div>
 <div id="battle" hidden role="dialog" aria-modal="true" aria-labelledby="bTitle">
  <div class="b-wrap">
   <div class="b-top">
@@ -1552,7 +1566,7 @@ const FX = (()=>{
 
   /* level 1: any win, 2: no misses and no hint, 3: every 5 in a row */
   function celebrate(level, streak, label){
-    size(); sound(level);
+    size(); sound(level); if (typeof SV!=="undefined") SV.celebrated(level, streak, label);
     if (reduce()){ addSplat(true); if (level===3) banner = {text: label || `${streak} IN A ROW!`, t:20}; start(); return; }
     const n = level===1 ? 45 : level===2 ? 80 : 120;
     burst(n, W*.02, 1); burst(n, W*.98, -1);
@@ -1567,6 +1581,73 @@ const FX = (()=>{
   function setMuted(m){ muted = m; store.set(KEY+'mute', m); }
   function clearPaint(){ splats = []; banner = null; }
   return {celebrate, clearPaint, isMuted: ()=>muted, setMuted};
+})();
+
+/* ---------- SENSEI VOICE (pilot 2026-12-19): 8 recorded lines, ElevenLabs voice "Eric Indigo",
+   mouth timings from Rhubarb Lip Sync. Captions always shown; uses the game's mute; reduced motion = still mouth. ---------- */
+var SV = (function(){
+  var LINES = {"01-welcome": {"t": "Yo, word warrior! Let's learn some new words.", "c": [[0.0, "X"], [0.04, "C"], [0.23, "E"], [0.44, "F"], [0.72, "E"], [0.86, "B"], [1.0, "E"], [1.14, "B"], [1.35, "E"], [1.49, "C"], [1.74, "H"], [1.81, "B"], [2.23, "A"], [2.31, "F"], [2.6, "E"], [2.67, "B"], [3.02, "X"]]}, "02-correct": {"t": "That's it! You nailed it.", "c": [[0.0, "X"], [0.05, "B"], [0.24, "C"], [0.31, "B"], [1.06, "F"], [1.45, "C"], [1.59, "B"], [2.15, "X"]]}, "03-try-again": {"t": "Close! Check the hint and take another shot.", "c": [[0.0, "X"], [0.01, "E"], [0.29, "F"], [0.64, "X"], [0.92, "B"], [1.03, "C"], [1.1, "B"], [1.24, "C"], [1.31, "B"], [1.52, "C"], [1.87, "B"], [1.94, "C"], [2.29, "B"], [2.57, "D"], [2.64, "B"], [2.85, "X"]]}, "04-hint": {"t": "Stuck? Tap the hint. Help is always free.", "c": [[0.0, "X"], [0.18, "B"], [0.26, "C"], [0.54, "B"], [0.75, "X"], [0.91, "B"], [1.06, "C"], [1.13, "A"], [1.25, "B"], [2.03, "C"], [2.17, "A"], [2.25, "B"], [2.58, "E"], [2.79, "F"], [2.86, "B"], [3.0, "G"], [3.07, "B"], [3.42, "X"]]}, "05-streak": {"t": "Three in a row. You're on fire!", "c": [[0.0, "X"], [0.11, "B"], [0.51, "C"], [0.65, "E"], [1.07, "F"], [1.28, "B"], [1.49, "F"], [1.63, "B"], [1.7, "D"], [1.84, "C"], [2.05, "G"], [2.12, "D"], [2.26, "B"], [2.68, "X"]]}, "06-level-up": {"t": "Level up! Your word power is growing.", "c": [[0.0, "X"], [0.03, "H"], [0.21, "C"], [0.42, "H"], [0.49, "D"], [0.59, "C"], [0.63, "A"], [0.89, "B"], [1.0, "C"], [1.21, "E"], [1.35, "F"], [1.56, "B"], [1.63, "A"], [1.71, "C"], [1.94, "E"], [2.15, "B"], [2.43, "E"], [2.57, "F"], [2.64, "B"], [2.92, "X"]]}, "07-test-start": {"t": "Take your time. You've got this.", "c": [[0.0, "X"], [0.05, "B"], [0.11, "C"], [0.24, "F"], [0.38, "B"], [0.45, "D"], [0.73, "B"], [0.8, "A"], [0.94, "B"], [1.38, "F"], [1.54, "G"], [1.61, "D"], [1.8, "C"], [1.85, "B"], [2.38, "X"]]}, "08-goodbye": {"t": "Great session. See you next time, word warrior.", "c": [[0.0, "X"], [0.01, "B"], [0.3, "C"], [0.37, "B"], [0.58, "C"], [0.72, "B"], [0.86, "C"], [1.14, "X"], [1.35, "B"], [1.55, "F"], [1.62, "C"], [1.76, "B"], [1.9, "C"], [2.04, "B"], [2.11, "A"], [2.2, "F"], [2.27, "E"], [2.34, "B"], [2.41, "F"], [2.48, "E"], [2.55, "B"], [2.76, "E"], [2.9, "X"]]}, "09-battle-start": {"t": "Battle time! Drop the opposite and take the mic.", "c": [[0.0, "A"], [0.03, "C"], [0.24, "B"], [0.31, "C"], [0.38, "F"], [0.52, "D"], [0.73, "B"], [0.87, "A"], [0.99, "B"], [1.42, "A"], [1.5, "B"], [1.68, "D"], [1.75, "A"], [1.86, "B"], [2.09, "C"], [2.3, "B"], [2.44, "C"], [2.65, "B"], [2.79, "A"], [2.89, "C"], [2.95, "B"], [3.21, "X"]]}, "10-battle-win": {"t": "You won the battle! Those opposites hit hard.", "c": [[0.0, "X"], [0.03, "F"], [0.51, "C"], [0.65, "B"], [0.72, "C"], [0.79, "B"], [0.86, "A"], [0.94, "C"], [1.08, "B"], [1.15, "C"], [1.29, "H"], [1.43, "B"], [1.57, "X"], [1.95, "B"], [2.01, "E"], [2.06, "B"], [2.27, "D"], [2.34, "A"], [2.42, "C"], [2.55, "B"], [2.62, "C"], [2.69, "B"], [3.32, "D"], [3.51, "C"], [3.56, "B"], [3.81, "X"]]}, "11-battle-lose": {"t": "Good fight. Run it back, you've got this.", "c": [[0.0, "F"], [0.18, "B"], [0.25, "G"], [0.39, "C"], [0.46, "B"], [0.74, "X"], [1.01, "B"], [1.24, "A"], [1.32, "C"], [1.54, "B"], [1.95, "F"], [2.05, "C"], [2.12, "D"], [2.26, "B"], [2.82, "X"]]}, "12-unscramble-close": {"t": "So close! Check the green letters and try again.", "c": [[0.0, "X"], [0.04, "B"], [0.24, "E"], [0.45, "C"], [0.66, "E"], [0.94, "F"], [1.29, "B"], [1.85, "C"], [1.92, "B"], [1.99, "C"], [2.06, "B"], [2.34, "H"], [2.48, "B"], [2.55, "E"], [2.69, "B"], [2.83, "C"], [2.9, "B"], [3.11, "C"], [3.18, "B"], [3.25, "C"], [3.67, "X"]]}};
+  var MOOD = {'01-welcome':'happy','02-correct':'wow','03-try-again':'think','04-hint':'think','05-streak':'wow','06-level-up':'wow','07-test-start':'happy','08-goodbye':'happy','09-battle-start':'happy','10-battle-win':'wow','11-battle-lose':'think','12-unscramble-close':'think'};
+  var K='#141018', O='stroke="'+K+'" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"', DK='#6b1a2d', TG='#ff7a93', TH='#fff';
+  var MOUTH = {
+    A: '<path d="M107 148 Q120 152 133 148" fill="none" stroke="'+K+'" stroke-width="5.5" stroke-linecap="round"/>',
+    B: '<ellipse cx="120" cy="149" rx="13" ry="5.5" fill="'+DK+'" '+O+'/><rect x="109" y="145.5" width="22" height="5" rx="2" fill="'+TH+'"/>',
+    C: '<ellipse cx="120" cy="151" rx="13" ry="8.5" fill="'+DK+'" '+O+'/><ellipse cx="120" cy="156" rx="7" ry="3" fill="'+TG+'"/><rect x="110" y="143.5" width="20" height="3.5" rx="1.5" fill="'+TH+'"/>',
+    D: '<ellipse cx="120" cy="153" rx="15" ry="12.5" fill="'+DK+'" '+O+'/><ellipse cx="120" cy="161" rx="9" ry="4" fill="'+TG+'"/><rect x="109" y="142" width="22" height="4" rx="1.5" fill="'+TH+'"/>',
+    E: '<ellipse cx="120" cy="151" rx="10" ry="8.5" fill="'+DK+'" '+O+'/><ellipse cx="120" cy="155.5" rx="5.5" ry="2.5" fill="'+TG+'"/>',
+    F: '<ellipse cx="120" cy="150" rx="6.5" ry="6.5" fill="'+DK+'" stroke="'+K+'" stroke-width="6"/>',
+    G: '<ellipse cx="120" cy="150" rx="12" ry="5.5" fill="'+DK+'" '+O+'/><path d="M110 145 h20 v4.5 q-10 3 -20 0 Z" fill="'+TH+'"/>',
+    H: '<ellipse cx="120" cy="151" rx="13" ry="9" fill="'+DK+'" '+O+'/><ellipse cx="120" cy="148.5" rx="7" ry="3.5" fill="'+TG+'"/><rect x="110" y="143.5" width="20" height="3" rx="1.5" fill="'+TH+'"/>',
+    X: '<path d="M107 146 Q120 155 133 146" fill="none" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/>'
+  };
+  var FILE = {'01-welcome':1,'02-correct':1,'03-try-again':1,'04-hint':1,'05-streak':1,'06-level-up':1,'07-test-start':1,'08-goodbye':1};
+  var toast = null, face = null, txt = null, cur = null, raf = 0, hideT = 0, lastAt = {}, log = [];
+  function reduce(){ try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } }
+  function muted(){ try { return FX.isMuted(); } catch(e){ return false; } }
+  function els(){ if (!toast){ toast = document.getElementById('svToast'); if (toast){ face = toast.querySelector('.sv-face'); txt = toast.querySelector('.sv-txt'); } } return !!toast; }
+  function mouth(v){ var m = face && face.querySelector('.sn-mouth'); if (m) m.innerHTML = MOUTH[v] || MOUTH.X; }
+  function stop(){
+    if (cur){ try { cur.a.pause(); } catch(e){} cur.a.onended = null; }
+    cur = null; if (raf) cancelAnimationFrame(raf); raf = 0;
+  }
+  function hide(id){ clearTimeout(hideT); hideT = setTimeout(function(){ if (!cur && toast){ toast.className = ''; } }, 700); }
+  function tick(){
+    if (!cur) return;
+    var t = cur.a.currentTime, c = LINES[cur.id].c, v = 'X';
+    for (var k=0;k<c.length;k++){ if (c[k][0] <= t) v = c[k][1]; else break; }
+    if (v !== cur.v){ mouth(v); cur.v = v; }
+    raf = requestAnimationFrame(tick);
+  }
+  /* say(id, urgent): one line at a time; a busy voice drops the new line unless urgent; same line rests 25 s */
+  function say(id, urgent){
+    if (!LINES[id] || !els()) return false;
+    var now = Date.now();
+    if (cur && !urgent) return false;
+    if (!urgent && lastAt[id] && now - lastAt[id] < 25000) return false;
+    stop(); lastAt[id] = now; log.push(id);
+    var L = LINES[id], mood = MOOD[id] || 'happy';
+    face.innerHTML = senseiSVG(mood).replace('viewBox="0 0 240 320"', 'viewBox="58 30 124 146"');
+    txt.textContent = L.t; toast.className = 'on' + ((typeof BT!=='undefined' && BT.isOpen()) ? ' low' : ''); clearTimeout(hideT);
+    var a; try { a = new Audio('wp2/sensei-' + id + '.mp3'); } catch(e){ a = null; }
+    var self = {id:id, a:a, v:''};
+    var end = function(){ if (cur === self){ stop(); face.innerHTML = senseiSVG(mood).replace('viewBox="0 0 240 320"', 'viewBox="58 30 124 146"'); hide(); } };
+    if (!a){ setTimeout(end, 2600); cur = self; return true; }
+    cur = self; a.muted = muted(); a.onended = end; a.onerror = function(){ setTimeout(end, 2200); };
+    var p; try { p = a.play(); } catch(e){ p = null; }
+    if (p && p.catch) p.catch(function(){ setTimeout(end, 2600); });
+    if (!reduce()) tick();
+    return true;
+  }
+  /* celebrations map to lines: labelled big wins = level up, everything else = correct */
+  function celebrated(level, streak, label){ if (label==='YOU WON!' || label==='CHAMPION!') say('10-battle-win', true); else say('02-correct'); }
+  /* line 1 on the first tap of each session (sound needs a tap first) */
+  function first(){
+    document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true);
+    var seen = false; try { seen = sessionStorage.getItem('wpSenseiHi') === '1'; sessionStorage.setItem('wpSenseiHi', '1'); } catch(e){}
+    if (!seen) setTimeout(function(){ say('01-welcome'); }, 250);
+  }
+  document.addEventListener('pointerdown', first, true); document.addEventListener('keydown', first, true);
+  return {say:say, celebrated:celebrated, stop:stop, _log:log, _cur:function(){ return cur; }};
 })();
 
 /* ---------- Word Tag game ---------- */
@@ -1676,6 +1757,7 @@ const G = (()=>{
   }
   function miss(){
     misses++; drawMisses();
+    if (misses === 2 && !hint && !over && misses < TAG.length) SV.say('04-hint');
     const b = $('gBlanks'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
     if (misses >= TAG.length) finish(false);
   }
@@ -1702,11 +1784,12 @@ const G = (()=>{
     if (win){
       pts = Math.max(L.step, L.base - L.step*misses);
       score += pts; streak++; if (streak > best){ best = streak; store.set(KEY+'best', best); }
+      if (streak === 3) SV.say('05-streak');
       FX.celebrate(streak % 5 === 0 ? 3 : (misses===0 ? 2 : 1), streak);
       missedSet.delete(word.w);
       const wasLocked = lv < 2 && !open_(lv+1);
       wins[lv]++; store.set(KEY+'tagWins', wins);
-      if (wasLocked && open_(lv+1)) setTimeout(()=>{ $('gMsg').textContent += ` ${LEVELS[lv+1].name} level unlocked!`; }, 0);
+      if (wasLocked && open_(lv+1)) setTimeout(()=>{ $('gMsg').textContent += ` ${LEVELS[lv+1].name} level unlocked!`; SV.say('06-level-up', true); }, 0);
       drawLevels();
     } else {
       streak = 0; missedSet.add(word.w);
@@ -1874,7 +1957,7 @@ const BT = (()=>{
     $('bRvName').textContent = R.name; $('bRvTag').textContent = R.name; $('bRvTag').style.setProperty('--mcc', R.color);
     $('bMeAv').innerHTML = avatar('you', '#39ffbe'); $('bRvAv').innerHTML = avatar(R.look, R.color);
     $('bCrowd').innerHTML = Array.from({length:40}, (_,k)=>`<span class="${k%5===2?'up':''}" style="--h:${40+rnd(26)}px;--d:${(rnd(10)/20).toFixed(2)}s"></span>`).join('');
-    meters(); startBeat(); nextRound();
+    meters(); startBeat(); nextRound(); SV.say('09-battle-start', true);
   }
   function meters(){
     $('bMeBar').style.width = (meHp/3*100)+'%'; $('bMeHp').textContent = '♥'.repeat(meHp) || '0';
@@ -1938,7 +2021,7 @@ const BT = (()=>{
       $('bEndHead').className = 'win'; $('bEndHead').textContent = R === RIVALS[RIVALS.length-1] ? 'Champion!' : 'You won!';
       $('bEndMsg').textContent = (nextR ? `${R.name} is out of hype. ${nextR.name} is unlocked.` : `You beat The Thesaurus. Every rival is down.`) + (missed.length ? ' Words to review:' : '');
     } else {
-      $('bEndHead').className = 'lose'; $('bEndHead').textContent = 'Run it back';
+      SV.say('11-battle-lose', true); $('bEndHead').className = 'lose'; $('bEndHead').textContent = 'Run it back';
       $('bEndMsg').textContent = `${R.name} took this one. Study these, then try again:`;
     }
     $('bEndList').innerHTML = missed.map(r=>`<li><b>${esc(r.w)}</b> ${r.type==='same' ? 'means' : 'is the opposite of'} <b>${esc(r.correct)}</b></li>`).join('');
@@ -2464,7 +2547,7 @@ function senseiSVG(mood){
       ${eyes}
       <ellipse cx="86" cy="128" rx="7" ry="4" fill="#ff8fa0" opacity=".5"/><ellipse cx="154" cy="128" rx="7" ry="4" fill="#ff8fa0" opacity=".5"/>
       <ellipse cx="120" cy="126" rx="8" ry="7" fill="${skinD}" ${O}/>
-      ${mouth}
+      <g class="sn-mouth">${mouth}</g>
       <path d="M90 136 Q104 126 120 134 Q136 126 150 136 Q136 146 120 140 Q104 146 90 136 Z" fill="#fff" ${O}/>
       ${brows}
       <path d="M150 74 C170 64 204 66 214 80 C198 90 170 92 152 88 Z" fill="${lime}" ${O}/><path d="M160 76 C176 72 196 73 206 79" fill="none" stroke="#6fbf1d" stroke-width="3"/>
@@ -2592,8 +2675,9 @@ const TS = (()=>{
   }
   function start(n, kind){
     const qs = kind==='final' ? QB.finalTest() : kind==='practice' ? QB.practice(n) : kind==='mixed' ? QB.mixed(10) : QB.setTest(n, kind==='post');
-    run = {n, kind, qs, i:0, picks:[], firstTry:[], tries:0};
+    run = {n, kind, qs, i:0, picks:[], firstTry:[], tries:0, row:0};
     show();
+    if (kind==='pre' || kind==='post' || kind==='final') SV.say('07-test-start', true);
   }
   function title(){ return run.kind==='final' ? 'Culminating test' : run.kind==='mixed' ? 'Mixed practice' : run.kind==='practice' ? `Set ${run.n} practice` : `Set ${run.n} ${run.kind==='pre' ? 'pre-test' : 'post-test'}`; }
   function show(){
@@ -2621,12 +2705,13 @@ const TS = (()=>{
     const next = ()=>{ run.i++; if (run.i < run.qs.length) show(); else finish(); };
     if (right){
       btns[k].classList.add('right'); btns.forEach(b=>b.disabled = true);
-      if (run.tries===0) run.firstTry[run.i] = 1;
+      if (run.tries===0){ run.firstTry[run.i] = 1; run.row = (run.row||0) + 1; } else run.row = 0;
+      SV.say(run.row === 3 ? '05-streak' : '02-correct', run.row === 3);
       fb.innerHTML = `<b>Yes!</b> ${run.tries? 'You got it on the second try.' : ''} <button class="gbtn go" data-nextq>Next →</button>`;
       fb.querySelector('[data-nextq]').focus(); return;
     }
     run.tries++; btns[k].classList.add('wrong'); btns[k].disabled = true;
-    if (run.tries===1){ fb.innerHTML = `Not quite. ${hintFor(q)} Try again.`; return; }
+    if (run.tries===1){ fb.innerHTML = `Not quite. ${hintFor(q)} Try again.`; SV.say('03-try-again'); return; }
     btns.forEach((b,j)=>{ b.disabled = true; if (q.opts[j]===q.a) b.classList.add('right'); });
     fb.innerHTML = `The answer is <b>${esc(q.a)}</b>. <button class="gbtn go" data-nextq>Next →</button>`;
     fb.querySelector('[data-nextq]').focus();
@@ -2733,6 +2818,7 @@ const UN = (()=>{
     over = true; const S = st(), pts = win ? Math.max(1, 10 - misses - 0) : 0;
     if (win){ S.wins++; S.streak++; S.best = Math.max(S.best, S.streak); S.pts += pts; } else { S.streak = 0; queue.splice(Math.max(0, queue.length-4), 0, card); }
     store.set(KEY+'unscr', S);
+    if (win && S.streak % 3 === 0) SV.say('05-streak', true); else if (win && misses > 1) SV.say('02-correct');
     const c = card;
     body.innerHTML = `<div class="un-top"><span>Solved <b>${S.wins}</b></span><span>Streak <b>${S.streak}</b></span><span>Best streak <b>${S.best}</b></span><span>Points <b>${S.pts}</b></span></div>
       <div class="un-tag">${TAG.split('').map((ch,k)=>`<span class="${k<misses?'hit':''}">${ch}</span>`).join('')}</div>
@@ -2754,6 +2840,7 @@ const UN = (()=>{
     let right = 0;
     got.forEach((ch,k)=>{ if (ch===w[k]){ locked[k] = true; right++; } else { unplace(k); } });
     if (misses>=TAG.length){ result(false); return; }
+    SV.say(right ? '12-unscramble-close' : (misses>=2 && !hinted ? '04-hint' : '03-try-again'));
     const left = TAG.length - misses;
     play(`${right ? `${right} letter${right>1?'s are':' is'} in the right spot (green). ` : 'No letters are in the right spot yet. '}${left} chance${left>1?'s':''} left.`);
     const s = $('unSlots'); s.classList.add('un-shake');
