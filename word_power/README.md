@@ -9,7 +9,7 @@ Nothing here has been played by students yet, and none of it has been tested in 
 | `book1/workbook/` | **Word Power I printable workbook** (138-page letter PDF): coloring page + writing page per word, story pages after each set of 10, answer key | draft v1, awaiting director review |
 | `say-what/` | **Say What?!**: 42 idioms, Rebus Rush, Idiom Detective, story "The Thirteenth Hour", with the Book 1 upgrades | final copy, v2 of 2026-12-17 |
 | `book2/` | **Word Power II**: 60 new Tier 2 words, sequel story "The Lost Builder", DJ Sensei voice | final copy, voice build of 2026-12-20; painted story cover still to come |
-| `book3/` | **Word Power III**: 60 Computer Systems and Networks words, story "The Lost Signal", Mix-Up Battle, DJ Sensei voice | final copy, build 1 of 2026-12-29; painted story cover still to come |
+| `book3/` | **Word Power III**: 60 Computer Systems and Networks words, story "The Lost Signal", Mix-Up Battle, DJ Sensei voice | final copy, build 2 of 2026-12-29 (redesigned cards); painted story cover still to come |
 | `sensei-voice/` | DJ Sensei recordings and the scripts that add them to Books I and II | 2026-12-20 |
 | `word-climb/` | **Word Climb** (Book 1 words): class leaderboard game, Classic + Wall Dash. `server/` (Node, no npm deps) and `playtest/` (no install) | director said done 2026-12-16 |
 | `word-climb-2/` | **Word Climb II** (Book 2 words), port 8081, separate scores | v2.0, not played yet |
