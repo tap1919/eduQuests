@@ -1,4 +1,4 @@
-# Repairs made on COPIES of 10 cards for the book. The card repo is not touched. Usage: fix(word, PIL image) -> image
+# Repairs made on COPIES of 9 cards for the book. The card repo is not touched. Usage: fix(word, PIL image) -> image
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 NAVY=None
@@ -39,8 +39,4 @@ def fix(w,im):
         s=38
         while d.textlength(cap,font=ImageFont.truetype(F,s))>x1-x0-40: s-=1
         d.text(((x0+x1)/2,top+strip/2+1),cap,font=ImageFont.truetype(F,s),fill=(10,20,50),anchor='mm')
-    if w=='packet loss':
-        # stray empty box and "2" on the desk edge
-        W,H=im.size; box=(int(.565*W),int(.590*H),int(.635*W),int(.625*H))
-        src=im.crop((box[0]-int(.12*W),box[1],box[2]-int(.12*W),box[3])); im.paste(src,box[:2])
     return im
